@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.riyaniii.Conversations</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+
+  <name>Conversations</name>
+  <summary>Chat on WhatsApp</summary>
+  <description>
+    <p>Conversations is an unofficial WhatsApp client for GNOME. It links to your phone like WhatsApp Web, and keeps your chats in an encrypted archive on your computer.</p>
+    <ul>
+      <li>A libadwaita interface that works on desktops, tablets and phones</li>
+      <li>Link with a QR code or a pairing code</li>
+      <li>Replies, reactions, edits and deleting messages</li>
+      <li>Photos, videos and files</li>
+      <li>Groups, pinned, archived and muted chats</li>
+      <li>Search through all of your messages</li>
+      <li>Notifications, even while the window is closed</li>
+    </ul>
+    <p>Conversations is not made by or affiliated with WhatsApp or Meta.</p>
+  </description>
+
+  <developer id="io.github.riyaniii">
+    <name translate="no">Riyan Parvez</name>
+  </developer>
+
+  <url type="homepage">https://github.com/riyaniii/Conversations</url>
+  <url type="vcs-browser">https://github.com/riyaniii/Conversations</url>
+  <url type="bugtracker">https://github.com/riyaniii/Conversations/issues</url>
+  <url type="donation">https://buymeacoffee.com/riyanparvez</url>
+
+  <translation type="gettext">conversations</translation>
+  <launchable type="desktop-id">io.github.riyaniii.Conversations.desktop</launchable>
+  <content_rating type="oars-1.1">
+    <content_attribute id="social-chat">intense</content_attribute>
+    <content_attribute id="social-info">mild</content_attribute>
+  </content_rating>
+
+  <branding>
+    <color type="primary" scheme_preference="light">#B5E8C8</color>
+    <color type="primary" scheme_preference="dark">#1F3A2C</color>
+  </branding>
+
+  <requires>
+    <display_length compare="ge">360</display_length>
+  </requires>
+  <supports>
+    <control>pointing</control>
+    <control>keyboard</control>
+    <control>touch</control>
+  </supports>
+
+  <releases>
+    <release version="0.1.0" date="2026-12-02">
+      <description translate="no">
+        <p>First release.</p>
+      </description>
+    </release>
+  </releases>
+</component>

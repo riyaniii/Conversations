@@ -1,0 +1,148 @@
+{
+    "id": "io.github.riyaniii.Conversations",
+    "runtime": "org.gnome.Platform",
+    "runtime-version": "51",
+    "sdk": "org.gnome.Sdk",
+    "sdk-extensions": [
+        "org.freedesktop.Sdk.Extension.rust-stable",
+        "org.freedesktop.Sdk.Extension.llvm22"
+    ],
+    "command": "conversations",
+    "finish-args": [
+        "--share=network",
+        "--share=ipc",
+        "--socket=fallback-x11",
+        "--socket=wayland",
+        "--socket=pulseaudio",
+        "--filesystem=xdg-run/pipewire-0",
+        "--device=dri",
+        "--talk-name=org.freedesktop.secrets"
+    ],
+    "build-options": {
+        "append-path": "/usr/lib/sdk/rust-stable/bin:/usr/lib/sdk/llvm22/bin",
+        "prepend-ld-library-path": "/usr/lib/sdk/llvm22/lib",
+        "build-args": [
+            "--share=network"
+        ],
+        "env": {
+            "LIBCLANG_PATH": "/usr/lib/sdk/llvm22/lib",
+            "RUST_BACKTRACE": "1",
+            "RUST_LOG": "conversations=debug,whatsapp=info"
+        }
+    },
+    "cleanup": [
+        "/include",
+        "/lib/pkgconfig",
+        "/man",
+        "/share/doc",
+        "/share/gtk-doc",
+        "/share/man",
+        "/share/pkgconfig",
+        "*.la",
+        "*.a"
+    ],
+    "modules": [
+        {
+            "name": "x264",
+            "buildsystem": "autotools",
+            "config-opts": [
+                "--enable-static",
+                "--disable-cli",
+                "--enable-pic",
+                "--disable-opencl"
+            ],
+            "cleanup": [
+                "*"
+            ],
+            "sources": [
+                {
+                    "type": "git",
+                    "url": "https://code.videolan.org/videolan/x264.git",
+                    "commit": "b35605ace3ddf7c1a5d67a2eb553f034aef41d55"
+                }
+            ]
+        },
+        {
+            "name": "ffmpeg",
+            "buildsystem": "autotools",
+            "config-opts": [
+                "--bindir=/app/libexec/conversations",
+                "--disable-doc",
+                "--disable-ffplay",
+                "--disable-ffprobe",
+                "--disable-shared",
+                "--enable-static",
+                "--disable-network",
+                "--disable-autodetect",
+                "--enable-gpl",
+                "--enable-libx264",
+                "--enable-libwebp",
+                "--enable-libopus",
+                "--enable-libvpx",
+                "--pkg-config-flags=--static"
+            ],
+            "cleanup": [
+                "/include",
+                "/lib",
+                "/share/ffmpeg"
+            ],
+            "sources": [
+                {
+                    "type": "archive",
+                    "url": "https://ffmpeg.org/releases/ffmpeg-7.1.1.tar.xz",
+                    "sha256": "733984395e0dbbe5c046abda2dc49a5544e7e0e1e2366bba849222ae9e3a03b1"
+                }
+            ]
+        },
+        {
+            "name": "poppler",
+            "buildsystem": "cmake-ninja",
+            "config-opts": [
+                "-DCMAKE_BUILD_TYPE=Release",
+                "-DCMAKE_INSTALL_BINDIR=/app/libexec/conversations",
+                "-DBUILD_SHARED_LIBS=OFF",
+                "-DENABLE_UTILS=ON",
+                "-DENABLE_CPP=OFF",
+                "-DENABLE_GLIB=OFF",
+                "-DENABLE_GOBJECT_INTROSPECTION=OFF",
+                "-DENABLE_QT5=OFF",
+                "-DENABLE_QT6=OFF",
+                "-DENABLE_BOOST=OFF",
+                "-DENABLE_NSS3=OFF",
+                "-DENABLE_GPGME=OFF",
+                "-DENABLE_LIBCURL=OFF",
+                "-DENABLE_LIBTIFF=OFF",
+                "-DENABLE_HARFBUZZ=OFF",
+                "-DBUILD_GTK_TESTS=OFF",
+                "-DBUILD_MANUAL_TESTS=OFF",
+                "-DBUILD_CPP_TESTS=OFF"
+            ],
+            "post-install": [
+                "find /app/libexec/conversations -type f -name 'pdf*' ! -name pdftoppm -delete"
+            ],
+            "cleanup": [
+                "/include",
+                "/lib",
+                "/share/man"
+            ],
+            "sources": [
+                {
+                    "type": "archive",
+                    "url": "https://poppler.freedesktop.org/poppler-26.12.0.tar.xz",
+                    "sha256": "1c15f3b4ce790e30bc3c4d32d98efb068a4d48701820ea377d257ced083be024"
+                }
+            ]
+        },
+        {
+            "name": "conversations",
+            "builddir": true,
+            "buildsystem": "meson",
+            "sources": [
+                {
+                    "type": "dir",
+                    "path": "."
+                }
+            ]
+        }
+    ]
+}

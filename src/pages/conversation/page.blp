@@ -1,0 +1,570 @@
+using Gtk 4.0;
+using Adw 1;
+
+template $ConversationsConversationPage: Adw.Bin {
+  child: Adw.BreakpointBin {
+    width-request: 360;
+    height-request: 294;
+
+    Adw.Breakpoint {
+      condition ("max-width: 420sp")
+
+      setters {
+        call_buttons.visible: false;
+      }
+    }
+
+    child: Adw.ToolbarView toolbar {
+      [top]
+      Adw.HeaderBar selection_header {
+        visible: false;
+
+        title-widget: Adw.WindowTitle selection_title {};
+
+        [start]
+        Gtk.Button {
+          label: _("_Cancel");
+          use-underline: true;
+          clicked => $on_selection_cancel() swapped;
+        }
+      }
+
+      [top]
+      Adw.HeaderBar main_header {
+        title-widget: Gtk.Button {
+          styles [
+            "flat",
+            "chat-title",
+          ]
+
+          tooltip-text: _("Chat Info");
+          action-name: "conversation.info";
+
+          child: Adw.WindowTitle window_title {};
+        };
+
+        [end]
+        Gtk.MenuButton menu_button {
+          icon-name: "view-more-symbolic";
+          tooltip-text: _("Chat Menu");
+          visible: false;
+        }
+
+        [end]
+        Gtk.ToggleButton search_button {
+          icon-name: "system-search-symbolic";
+          tooltip-text: _("Search in Chat");
+          visible: false;
+        }
+
+        [end]
+        Gtk.Box call_buttons {
+          spacing: 6;
+
+          Gtk.Button voice_call_button {
+            icon-name: "call-start-symbolic";
+            tooltip-text: _("Voice Call");
+            action-name: "conversation.voice-call";
+            visible: false;
+          }
+
+          Gtk.Button video_call_button {
+            icon-name: "camera-video-symbolic";
+            tooltip-text: _("Video Call");
+            action-name: "conversation.video-call";
+            visible: false;
+          }
+        }
+      }
+
+      [top]
+      Gtk.SearchBar search_bar {
+        search-mode-enabled: bind search_button.active bidirectional;
+
+        child: Adw.Clamp {
+          maximum-size: 400;
+
+          child: Gtk.SearchEntry search_entry {
+            hexpand: true;
+            placeholder-text: _("Search messages");
+            search-changed => $on_search_changed() swapped;
+            stop-search => $on_stop_search() swapped;
+          };
+        };
+      }
+
+      [top]
+      Adw.Banner pin_banner {
+        button-label: _("_Show");
+        button-clicked => $on_pin_clicked() swapped;
+      }
+
+      content: Gtk.Stack stack {
+        transition-type: crossfade;
+
+        Gtk.StackPage {
+          name: "empty";
+
+          child: Adw.StatusPage {
+            icon-name: "media-record-symbolic";
+            title: _("No Chat Selected");
+            description: _("Pick a chat to read and reply");
+          };
+        }
+
+        Gtk.StackPage {
+          name: "search";
+
+          child: Gtk.ScrolledWindow {
+            hscrollbar-policy: never;
+
+            child: Gtk.ListBox search_results {
+              styles [
+                "navigation-sidebar",
+              ]
+
+              valign: start;
+              row-activated => $on_search_result_activated() swapped;
+            };
+          };
+        }
+
+        Gtk.StackPage {
+          name: "chat";
+
+          child: Gtk.Overlay {
+            child: Gtk.ScrolledWindow scrolled {
+              hscrollbar-policy: never;
+              vexpand: true;
+              edge-reached => $on_edge_reached() swapped;
+
+              child: Gtk.ListView list_view {
+                styles [
+                  "messages",
+                ]
+              };
+            };
+
+            [overlay]
+            Gtk.Revealer down_revealer {
+              halign: end;
+              valign: end;
+              margin-end: 18;
+              margin-bottom: 18;
+              transition-type: crossfade;
+
+              child: Gtk.Button {
+                styles [
+                  "circular",
+                  "osd",
+                ]
+
+                icon-name: "go-down-symbolic";
+                tooltip-text: _("Scroll to Newest");
+                width-request: 42;
+                height-request: 42;
+                clicked => $on_scroll_down_clicked() swapped;
+              };
+            }
+          };
+        }
+      };
+
+      [bottom]
+      Gtk.Box composer_area {
+        orientation: vertical;
+        visible: false;
+
+        Gtk.Box uploads_list {
+          styles [
+            "uploads",
+          ]
+
+          orientation: vertical;
+          visible: false;
+        }
+
+        Gtk.Revealer link_preview_bar {
+          transition-type: slide_up;
+
+          child: Gtk.Box {
+            margin-top: 6;
+            margin-start: 6;
+            margin-end: 6;
+
+            spacing: 12;
+
+            Gtk.Picture link_preview_picture {
+              styles [
+                "attachment-thumbnail",
+              ]
+
+              width-request: 48;
+              height-request: 48;
+              content-fit: cover;
+            }
+
+            Gtk.Box {
+              orientation: vertical;
+              hexpand: true;
+              valign: center;
+
+              Gtk.Label link_preview_title {
+                styles [
+                  "caption-heading",
+                ]
+
+                xalign: 0;
+                ellipsize: end;
+              }
+
+              Gtk.Label link_preview_text {
+                styles [
+                  "caption",
+                  "dimmed",
+                ]
+
+                xalign: 0;
+                ellipsize: end;
+                single-line-mode: true;
+              }
+            }
+
+            Gtk.Button {
+              styles [
+                "flat",
+                "circular",
+              ]
+
+              valign: center;
+              icon-name: "window-close-symbolic";
+              tooltip-text: _("Remove Preview");
+              clicked => $on_dismiss_preview_clicked() swapped;
+            }
+          };
+        }
+
+        Gtk.Revealer context_revealer {
+          transition-type: slide_up;
+
+          child: Gtk.Box {
+            margin-top: 6;
+            margin-start: 6;
+            margin-end: 6;
+
+            spacing: 6;
+
+            Gtk.Box {
+              styles [
+                "reply",
+                "composer-reply",
+              ]
+
+              hexpand: true;
+
+              Gtk.Box context_bar {
+                styles [
+                  "quote-bar",
+                ]
+              }
+
+              Gtk.Image context_icon {
+                styles [
+                  "dimmed",
+                ]
+
+                valign: center;
+              }
+
+              Gtk.Box {
+                orientation: vertical;
+                hexpand: true;
+                valign: center;
+                spacing: 1;
+                margin-top: 6;
+                margin-bottom: 6;
+
+                Gtk.Label context_title {
+                  styles [
+                    "quote-sender",
+                  ]
+
+                  xalign: 0;
+                  ellipsize: end;
+                }
+
+                Gtk.Label context_text {
+                  styles [
+                    "quote-text",
+                  ]
+
+                  xalign: 0;
+                  ellipsize: end;
+                  single-line-mode: true;
+                }
+              }
+            }
+
+            Gtk.Button {
+              styles [
+                "flat",
+                "circular",
+              ]
+
+              valign: center;
+              icon-name: "window-close-symbolic";
+              tooltip-text: _("Cancel");
+              clicked => $on_cancel_context_clicked() swapped;
+            }
+          };
+        }
+
+        Gtk.Stack composer_stack {
+          vhomogeneous: false;
+          interpolate-size: true;
+          transition-type: crossfade;
+
+          Gtk.StackPage {
+            name: "text";
+
+            child: Gtk.Box {
+              styles [
+                "toolbar",
+              ]
+
+              Gtk.MenuButton {
+                valign: end;
+                direction: up;
+                icon-name: "mail-attachment-symbolic";
+                tooltip-text: _("Attach");
+                menu-model: attach_menu;
+              }
+
+              Gtk.MenuButton {
+                valign: end;
+                icon-name: "face-smile-symbolic";
+                tooltip-text: _("Insert Emoji");
+
+                popover: Gtk.EmojiChooser {
+                  emoji-picked => $on_emoji_picked() swapped;
+                };
+              }
+
+              $ConversationsCustomEntry {
+                hexpand: true;
+
+                child: Gtk.Overlay {
+                  child: Gtk.ScrolledWindow {
+                    hexpand: true;
+                    vexpand: true;
+                    vscrollbar-policy: external;
+                    max-content-height: 200;
+                    propagate-natural-height: true;
+
+                    child: Gtk.TextView text_view {
+                      hexpand: true;
+                      wrap-mode: word_char;
+                      accepts-tab: false;
+                      top-margin: 7;
+                      bottom-margin: 7;
+                    };
+                  };
+
+                  [overlay]
+                  Gtk.Label placeholder {
+                    styles [
+                      "dimmed",
+                    ]
+
+                    label: _("Message");
+                    halign: start;
+                    valign: center;
+                    can-target: false;
+                  }
+                };
+              }
+
+              Gtk.Box picker_slot {}
+
+              Gtk.Button send_button {
+                styles [
+                  "suggested-action",
+                  "circular",
+                ]
+
+                valign: end;
+                icon-name: "mail-send-symbolic";
+                tooltip-text: _("Send");
+                visible: false;
+                clicked => $on_send_clicked() swapped;
+              }
+
+              Gtk.Button record_button {
+                styles [
+                  "suggested-action",
+                  "circular",
+                ]
+
+                valign: end;
+                icon-name: "audio-input-microphone-symbolic";
+                tooltip-text: _("Record Voice Message");
+                clicked => $on_record_clicked() swapped;
+              }
+            };
+          }
+
+          Gtk.StackPage {
+            name: "recording";
+
+            child: Gtk.Box {
+              margin-top: 3;
+              margin-bottom: 3;
+              margin-start: 6;
+              margin-end: 6;
+
+              spacing: 6;
+
+              Gtk.Button {
+                styles [
+                  "flat",
+                  "circular",
+                ]
+
+                valign: center;
+                icon-name: "user-trash-symbolic";
+                tooltip-text: _("Discard");
+                clicked => $on_discard_recording_clicked() swapped;
+              }
+
+              Gtk.Image {
+                styles [
+                  "error",
+                ]
+
+                icon-name: "media-record-symbolic";
+              }
+
+              Gtk.Label recording_time_label {
+                styles [
+                  "numeric",
+                ]
+
+                label: "0:00";
+              }
+
+              Gtk.DrawingArea recording_levels {
+                hexpand: true;
+                content-height: 28;
+              }
+
+              Gtk.Button {
+                styles [
+                  "suggested-action",
+                  "circular",
+                ]
+
+                valign: center;
+                icon-name: "mail-send-symbolic";
+                tooltip-text: _("Send Voice Message");
+                clicked => $on_send_recording_clicked() swapped;
+              }
+            };
+          }
+        }
+      }
+
+      [bottom]
+      Gtk.ActionBar selection_bar {
+        revealed: false;
+
+        [start]
+        Gtk.Button selection_copy_button {
+          icon-name: "edit-copy-symbolic";
+          tooltip-text: _("Copy");
+          clicked => $on_selection_copy() swapped;
+        }
+
+        [start]
+        Gtk.Button selection_star_button {
+          icon-name: "starred-symbolic";
+          tooltip-text: _("Star");
+          clicked => $on_selection_star() swapped;
+        }
+
+        [end]
+        Gtk.Button selection_delete_button {
+          styles [
+            "destructive-action",
+          ]
+
+          icon-name: "user-trash-symbolic";
+          tooltip-text: _("Delete");
+          clicked => $on_selection_delete() swapped;
+        }
+
+        [end]
+        Gtk.Button selection_forward_button {
+          icon-name: "mail-forward-symbolic";
+          tooltip-text: _("Forward");
+          clicked => $on_selection_forward() swapped;
+        }
+      }
+
+      [bottom]
+      Gtk.Label read_only_label {
+        styles [
+          "dimmed",
+        ]
+
+        margin-top: 12;
+        margin-bottom: 12;
+        margin-start: 12;
+        margin-end: 12;
+        wrap: true;
+        justify: center;
+        visible: false;
+      }
+    };
+  };
+}
+
+menu attach_menu {
+  section {
+    item {
+      label: _("_Photos and Videos…");
+      action: "conversation.attach-media";
+    }
+
+    item {
+      label: _("_Files…");
+      action: "conversation.attach";
+    }
+
+    item {
+      label: _("_Video Message…");
+      action: "conversation.video-note";
+    }
+  }
+
+  section {
+    item {
+      label: _("P_oll…");
+      action: "conversation.poll";
+    }
+
+    item {
+      label: _("_Location…");
+      action: "conversation.location";
+    }
+
+    item {
+      label: _("_Event…");
+      action: "conversation.event";
+    }
+
+    item {
+      label: _("_Contact…");
+      action: "conversation.contact";
+    }
+  }
+}

@@ -1,0 +1,574 @@
+using Gtk 4.0;
+using Adw 1;
+
+template $ConversationsPreferencesDialog: Adw.PreferencesDialog {
+  content-width: 820;
+  search-enabled: true;
+
+  Adw.PreferencesPage {
+    name: "general";
+    title: _("General");
+    icon-name: "preferences-system-symbolic";
+
+    Adw.PreferencesGroup {
+      title: _("Behavior");
+
+      Adw.SwitchRow background_row {
+        title: _("Run in Background");
+        subtitle: _("Keep receiving messages after closing the window");
+      }
+
+      Adw.SwitchRow startup_row {
+        title: _("Run on Startup");
+        subtitle: _("Start in the background when you log in");
+        sensitive: bind background_row.active;
+      }
+
+      Adw.SwitchRow enter_row {
+        title: _("Send With Enter");
+        subtitle: _("Use Shift+Enter for a new line. When off, Ctrl+Enter sends");
+      }
+
+      Adw.EntryRow giphy_row {
+        title: _("GIPHY API Key for GIF Search");
+        show-apply-button: true;
+        apply => $on_giphy_applied() swapped;
+      }
+
+      Adw.SwitchRow keep_archived_row {
+        title: _("Keep Chats Archived");
+        subtitle: _("New messages leave archived chats archived. Shared with your other devices");
+      }
+
+      Adw.SwitchRow history_row {
+        title: _("Get Older Messages");
+        subtitle: _("Fills in history in the background, starting with the open chat");
+      }
+
+      Adw.SwitchRow download_row {
+        title: _("Download Media Automatically");
+        subtitle: _("Following the rules on the Storage page");
+      }
+    }
+
+    Adw.PreferencesGroup {
+      title: _("Notifications");
+
+      Adw.SwitchRow notifications_row {
+        title: _("Notifications");
+        subtitle: _("Notify about new messages in chats that are not muted");
+      }
+
+      Adw.ComboRow sound_row {
+        title: _("Sound");
+
+        model: Gtk.StringList {
+          strings [
+            _("Receive"),
+            _("Alert"),
+            _("None"),
+            _("Custom…"),
+          ]
+        };
+      }
+
+      Adw.SwitchRow previews_row {
+        title: _("Show Message Previews");
+        subtitle: _("Show who wrote and what in notifications");
+        sensitive: bind notifications_row.active;
+      }
+
+      Adw.SwitchRow reactions_row {
+        title: _("Reaction Notifications");
+        subtitle: _("Notify when someone reacts to your messages");
+        sensitive: bind notifications_row.active;
+      }
+    }
+  }
+
+  Adw.PreferencesPage {
+    name: "privacy";
+    title: _("Privacy");
+    icon-name: "security-high-symbolic";
+
+    Adw.PreferencesGroup {
+      description: _("These apply to this computer only");
+
+      Adw.SwitchRow receipts_row {
+        title: _("Read Receipts");
+        subtitle: _("Let people see when you have read their messages");
+      }
+
+      Adw.SwitchRow typing_row {
+        title: _("Typing Indicator");
+        subtitle: _("Let people see when you are typing");
+      }
+
+      Adw.SwitchRow map_previews_row {
+        title: _("Map Previews");
+        subtitle: _("Show a map for shared locations. Loads map pictures from OpenStreetMap");
+      }
+    }
+
+    Adw.PreferencesGroup who_group {
+      title: _("Who Can See");
+      description: _("Your WhatsApp account settings, shared with your other devices");
+    }
+
+    Adw.PreferencesGroup {
+      title: _("Disappearing Messages");
+
+      Adw.ComboRow default_timer_row {
+        title: _("Default Message Timer");
+        subtitle: _("New chats you start will disappear after this time");
+
+        model: Gtk.StringList {
+          strings [
+            _("Off"),
+            _("24 Hours"),
+            _("7 Days"),
+            _("90 Days"),
+          ]
+        };
+      }
+    }
+
+    Adw.PreferencesGroup {
+      title: _("App Lock");
+
+      Adw.SwitchRow lock_row {
+        title: _("Lock Conversations");
+        subtitle: _("Ask for a PIN or password to open the app");
+      }
+
+      Adw.ComboRow lock_after_row {
+        title: _("Lock After");
+        sensitive: bind lock_row.active;
+
+        model: Gtk.StringList {
+          strings [
+            _("Only When Started"),
+            _("1 Minute Away"),
+            _("5 Minutes Away"),
+            _("15 Minutes Away"),
+            _("30 Minutes Away"),
+            _("1 Hour Away"),
+          ]
+        };
+      }
+
+      Adw.ActionRow lock_now_row {
+        title: _("Lock Now");
+        activatable: true;
+        sensitive: bind lock_row.active;
+        action-name: "app.lock";
+      }
+    }
+
+    Adw.PreferencesGroup {
+      Adw.ActionRow {
+        title: _("Blocked Contacts");
+        activatable: true;
+        activated => $on_blocked_activated() swapped;
+
+        [suffix]
+        Gtk.Image {
+          icon-name: "go-next-symbolic";
+        }
+      }
+    }
+  }
+
+  Adw.PreferencesPage {
+    name: "plus";
+    title: _("Extras");
+    icon-name: "starred-symbolic";
+
+    Adw.PreferencesGroup {
+      title: _("Privacy");
+      description: _("Hide what WhatsApp would otherwise tell people about you");
+
+      Adw.SwitchRow ghost_row {
+        title: _("Ghost Mode");
+        subtitle: _("Freeze last seen, hide typing, and send no read or status receipts. Delivery receipts still go out, as on every WhatsApp client");
+      }
+
+      Adw.SwitchRow freeze_row {
+        title: _("Freeze Last Seen");
+        subtitle: _("Do not show as online");
+      }
+
+      Adw.SwitchRow reply_receipts_row {
+        title: _("Read Receipts After Replying");
+        subtitle: _("Only mark a chat read once you reply to it");
+      }
+
+      Adw.SwitchRow dnd_row {
+        title: _("Do Not Disturb");
+        subtitle: _("Disconnect and silence notifications. Chats stay readable");
+      }
+    }
+
+    Adw.PreferencesGroup {
+      title: _("Deleted Messages and View Once");
+
+      Adw.SwitchRow anti_delete_row {
+        title: _("Keep Deleted Messages");
+        subtitle: _("Keep messages their senders deleted, marked as deleted");
+      }
+
+      Adw.SwitchRow anti_delete_status_row {
+        title: _("Keep Deleted Statuses");
+      }
+
+      Adw.SwitchRow anonymous_status_row {
+        title: _("View Statuses Anonymously");
+        subtitle: _("Send no view receipts for statuses");
+      }
+
+      Adw.SwitchRow view_once_row {
+        title: _("Keep View Once Media");
+        subtitle: _("Save view once photos, videos and voice messages when they arrive");
+      }
+
+      Adw.SwitchRow view_once_mask_row {
+        title: _("Hide View Once Until Clicked");
+        sensitive: bind view_once_row.active;
+      }
+    }
+
+    Adw.PreferencesGroup {
+      title: _("Notifications");
+
+      Adw.SwitchRow hide_sender_row {
+        title: _("Hide Sender");
+      }
+
+      Adw.SwitchRow hide_preview_row {
+        title: _("Hide Message Text");
+      }
+
+      Adw.SwitchRow hide_caller_row {
+        title: _("Hide Caller");
+      }
+
+      Adw.SwitchRow status_alerts_row {
+        title: _("New Status Alerts");
+      }
+    }
+
+    Adw.PreferencesGroup {
+      title: _("Calls");
+
+      Adw.SwitchRow block_unknown_row {
+        title: _("Reject Calls From Unknown Numbers");
+      }
+
+      Adw.SwitchRow confirm_call_row {
+        title: _("Ask Before Calling");
+      }
+
+      Adw.SwitchRow hide_calls_row {
+        title: _("Hide Call Buttons");
+      }
+    }
+
+    Adw.PreferencesGroup {
+      title: _("Messages");
+
+      Adw.SwitchRow alert_deleted_row {
+        title: _("Alert When Messages Are Deleted");
+        subtitle: _("With Keep Deleted Messages, say who deleted what");
+      }
+
+      Adw.EntryRow quick_reactions_row {
+        title: _("Quick Reactions");
+        show-apply-button: true;
+        apply => $on_quick_reactions_applied() swapped;
+      }
+
+      Adw.SwitchRow stamp_row {
+        title: _("Copy With Time and Sender");
+      }
+
+      Adw.SwitchRow strip_forward_row {
+        title: _("Forward Without “Forwarded” Label");
+      }
+
+      Adw.SwitchRow forward_voice_row {
+        title: _("Forward Audio as Voice Messages");
+      }
+
+      Adw.SwitchRow hd_row {
+        title: _("Send Photos in HD");
+      }
+
+      Adw.ActionRow {
+        title: _("Quick Replies");
+        subtitle: _("Type /shortcut and a space to insert a saved text");
+        activatable: true;
+        activated => $on_quick_replies_activated() swapped;
+
+        [suffix]
+        Gtk.Image {
+          icon-name: "go-next-symbolic";
+        }
+      }
+
+      Adw.ActionRow {
+        title: _("Reminders");
+        activatable: true;
+        activated => $on_scheduled_activated() swapped;
+
+        [suffix]
+        Gtk.Image {
+          icon-name: "go-next-symbolic";
+        }
+      }
+    }
+
+    Adw.PreferencesGroup {
+      title: _("Chat List");
+
+      Adw.SwitchRow tabs_row {
+        title: _("Filter Tabs");
+        subtitle: _("All, Unread, Groups and Favorites above the chats");
+      }
+
+      Adw.SwitchRow local_pins_row {
+        title: _("Unlimited Pins");
+        subtitle: _("Pin any number of chats on this computer");
+      }
+    }
+  }
+
+  Adw.PreferencesPage {
+    name: "storage";
+    title: _("Storage");
+    icon-name: "drive-harddisk-symbolic";
+
+    Adw.PreferencesGroup {
+      title: _("Media on This Computer");
+
+      Adw.ActionRow photos_row {
+        title: _("Photos");
+
+        styles [
+          "property",
+        ]
+      }
+
+      Adw.ActionRow videos_row {
+        title: _("Videos");
+
+        styles [
+          "property",
+        ]
+      }
+
+      Adw.ActionRow stickers_row {
+        title: _("Stickers");
+
+        styles [
+          "property",
+        ]
+      }
+
+      Adw.ActionRow other_row {
+        title: _("Other Files");
+
+        styles [
+          "property",
+        ]
+      }
+
+      Adw.ButtonRow {
+        styles [
+          "destructive-action",
+        ]
+
+        title: _("_Clear Media Cache…");
+        use-underline: true;
+        activated => $on_clear_cache_activated() swapped;
+      }
+
+      Adw.ButtonRow {
+        title: _("Clean _Up Old Messages…");
+        use-underline: true;
+        activated => $on_cleanup_activated() swapped;
+      }
+    }
+
+    Adw.PreferencesGroup {
+      title: _("Downloads");
+
+      Adw.ActionRow folder_row {
+        title: _("Download Folder");
+        activatable: true;
+        activated => $on_folder_activated() swapped;
+
+        [suffix]
+        Gtk.Image {
+          icon-name: "folder-open-symbolic";
+        }
+      }
+
+      Adw.SwitchRow auto_photos_row {
+        title: _("Download Photos Automatically");
+      }
+
+      Adw.SwitchRow auto_audio_row {
+        title: _("Download Voice Messages and Audio Automatically");
+      }
+
+      Adw.SwitchRow auto_videos_row {
+        title: _("Download Videos Automatically");
+      }
+
+      Adw.SwitchRow auto_documents_row {
+        title: _("Download Files Automatically");
+      }
+
+      Adw.SwitchRow auto_stickers_row {
+        title: _("Download Stickers Automatically");
+      }
+
+      Adw.SpinRow max_size_row {
+        title: _("Largest Automatic Download (MB)");
+
+        adjustment: Gtk.Adjustment {
+          lower: 1;
+          upper: 512;
+          step-increment: 8;
+        };
+      }
+
+      Adw.SpinRow concurrent_row {
+        title: _("Downloads at Once");
+
+        adjustment: Gtk.Adjustment {
+          lower: 1;
+          upper: 8;
+          step-increment: 1;
+        };
+      }
+
+      Adw.ActionRow {
+        title: _("Download Queue");
+        activatable: true;
+        activated => $on_queue_activated() swapped;
+
+        [suffix]
+        Gtk.Image {
+          icon-name: "go-next-symbolic";
+        }
+      }
+    }
+  }
+
+  Adw.PreferencesPage {
+    name: "account";
+    title: _("Account");
+    icon-name: "avatar-default-symbolic";
+
+    Adw.PreferencesGroup {
+      Gtk.Box {
+        orientation: vertical;
+        spacing: 6;
+
+        Adw.Avatar profile_avatar {
+          size: 96;
+          show-initials: true;
+          halign: center;
+        }
+
+        Gtk.Button {
+          styles [
+            "flat",
+          ]
+
+          halign: center;
+          label: _("_Change Picture…");
+          use-underline: true;
+          clicked => $on_picture_clicked() swapped;
+        }
+      }
+    }
+
+    Adw.PreferencesGroup {
+      Adw.EntryRow profile_name_row {
+        title: _("Name");
+        show-apply-button: true;
+        apply => $on_name_applied() swapped;
+      }
+
+      Adw.EntryRow profile_about_row {
+        title: _("About");
+        show-apply-button: true;
+        apply => $on_about_applied() swapped;
+      }
+
+      Adw.ActionRow name_row {
+        visible: false;
+        title: _("Name");
+
+        styles [
+          "property",
+        ]
+      }
+
+      Adw.ActionRow username_row {
+        visible: false;
+        title: _("Username");
+        subtitle-selectable: true;
+
+        styles [
+          "property",
+        ]
+      }
+
+      Adw.ActionRow username_key_row {
+        visible: false;
+        title: _("Username Key");
+        subtitle-selectable: true;
+
+        styles [
+          "property",
+        ]
+      }
+
+      Adw.ActionRow number_row {
+        title: _("Phone Number");
+        subtitle-selectable: true;
+
+        styles [
+          "property",
+        ]
+
+        [suffix]
+        Gtk.Button {
+          styles [
+            "flat",
+          ]
+
+          valign: center;
+          icon-name: "qr-code-symbolic";
+          tooltip-text: _("Show QR Code");
+          clicked => $on_qr_clicked() swapped;
+        }
+      }
+    }
+
+    Adw.PreferencesGroup {
+      Adw.ButtonRow unlink_row {
+        styles [
+          "destructive-action",
+        ]
+
+        title: _("_Unlink This Computer");
+        use-underline: true;
+        activated => $on_unlink_activated() swapped;
+      }
+    }
+  }
+}

@@ -1,0 +1,322 @@
+using Gtk 4.0;
+using Adw 1;
+
+template $ConversationsChatInfoDialog: Adw.Dialog {
+  content-width: 480;
+  content-height: 720;
+
+  child: Adw.NavigationView navigation {
+    Adw.NavigationPage {
+      title: _("Chat Info");
+      tag: "main";
+
+      child: Adw.ToolbarView {
+        [top]
+        Adw.HeaderBar {}
+
+        content: Adw.PreferencesPage {
+          Adw.PreferencesGroup {
+            Gtk.Box {
+              orientation: vertical;
+              spacing: 6;
+
+              Adw.Avatar avatar {
+                size: 96;
+                show-initials: true;
+                halign: center;
+              }
+
+              Gtk.Label name_label {
+                styles [
+                  "title-1",
+                ]
+
+                wrap: true;
+                justify: center;
+                margin-top: 6;
+              }
+
+              Gtk.Label subtitle_label {
+                styles [
+                  "dimmed",
+                ]
+
+                wrap: true;
+                justify: center;
+              }
+
+              Gtk.Label description_label {
+                wrap: true;
+                justify: center;
+                use-markup: true;
+                margin-top: 6;
+                visible: false;
+              }
+
+              Gtk.Box {
+                halign: center;
+                spacing: 12;
+                margin-top: 12;
+
+                Gtk.Button voice_button {
+                  styles [
+                    "circular",
+                  ]
+
+                  icon-name: "call-start-symbolic";
+                  tooltip-text: _("Voice Call");
+                  clicked => $on_voice_clicked() swapped;
+                }
+
+                Gtk.Button video_button {
+                  styles [
+                    "circular",
+                  ]
+
+                  icon-name: "camera-video-symbolic";
+                  tooltip-text: _("Video Call");
+                  clicked => $on_video_clicked() swapped;
+                }
+
+                Gtk.Button edit_button {
+                  styles [
+                    "circular",
+                  ]
+
+                  icon-name: "document-edit-symbolic";
+                  tooltip-text: _("Edit Group Info");
+                  clicked => $on_edit_clicked() swapped;
+                }
+              }
+            }
+          }
+
+          Adw.PreferencesGroup {
+            title: _("Media, Files and Links");
+
+            Adw.ActionRow media_row {
+              title: _("Media");
+              activatable: true;
+              activated => $on_media_activated() swapped;
+
+              [suffix]
+              Gtk.Image {
+                icon-name: "go-next-symbolic";
+              }
+            }
+
+            Adw.ActionRow files_row {
+              title: _("Files");
+              activatable: true;
+              activated => $on_files_activated() swapped;
+
+              [suffix]
+              Gtk.Image {
+                icon-name: "go-next-symbolic";
+              }
+            }
+
+            Adw.ActionRow links_row {
+              title: _("Links");
+              activatable: true;
+              activated => $on_links_activated() swapped;
+
+              [suffix]
+              Gtk.Image {
+                icon-name: "go-next-symbolic";
+              }
+            }
+          }
+
+          Adw.PreferencesGroup {
+            Adw.ComboRow mute_row {
+              title: _("Notifications");
+
+              model: Gtk.StringList {
+                strings [
+                  _("On"),
+                  _("Muted for 8 Hours"),
+                  _("Muted for a Week"),
+                  _("Muted"),
+                ]
+              };
+
+              notify::selected => $on_mute_changed() swapped;
+            }
+
+            Adw.ComboRow timer_row {
+              title: _("Disappearing Messages");
+
+              model: Gtk.StringList {
+                strings [
+                  _("Off"),
+                  _("24 Hours"),
+                  _("7 Days"),
+                  _("90 Days"),
+                ]
+              };
+
+              notify::selected => $on_timer_changed() swapped;
+            }
+
+            Adw.ComboRow sound_row {
+              title: _("Notification Sound");
+
+              model: Gtk.StringList {
+                strings [
+                  _("Default"),
+                  _("Receive"),
+                  _("Alert"),
+                  _("None"),
+                ]
+              };
+
+              notify::selected => $on_sound_changed() swapped;
+            }
+
+            Adw.SwitchRow online_alert_row {
+              title: _("Notify When Online");
+              notify::active => $on_online_alert_changed() swapped;
+            }
+
+            Adw.SwitchRow status_alert_row {
+              title: _("Watch Status Updates");
+              subtitle: _("Only watched contacts notify you about new status updates. With nobody watched, everyone does");
+              notify::active => $on_status_alert_changed() swapped;
+            }
+
+            Adw.ActionRow privacy_row {
+              title: _("Privacy");
+              subtitle: _("What this chat may see of you");
+              activatable: true;
+              activated => $on_privacy_activated() swapped;
+
+              [suffix]
+              Gtk.Image {
+                icon-name: "go-next-symbolic";
+              }
+            }
+          }
+
+          Adw.PreferencesGroup members_group {
+            title: _("Members");
+
+            header-suffix: Gtk.Button add_members_button {
+              styles [
+                "flat",
+              ]
+
+              icon-name: "list-add-symbolic";
+              tooltip-text: _("Add Members");
+              clicked => $on_add_members_clicked() swapped;
+            };
+          }
+
+          Adw.PreferencesGroup admin_group {
+            Adw.ActionRow invite_row {
+              title: _("Invite Link");
+              activatable: true;
+              activated => $on_invite_activated() swapped;
+
+              [suffix]
+              Gtk.Image {
+                icon-name: "go-next-symbolic";
+              }
+            }
+
+            Adw.ActionRow permissions_row {
+              title: _("Group Permissions");
+              activatable: true;
+              activated => $on_permissions_activated() swapped;
+
+              [suffix]
+              Gtk.Image {
+                icon-name: "go-next-symbolic";
+              }
+            }
+
+            Adw.ActionRow requests_row {
+              title: _("Join Requests");
+              activatable: true;
+              activated => $on_requests_activated() swapped;
+
+              [suffix]
+              Gtk.Image {
+                icon-name: "go-next-symbolic";
+              }
+            }
+          }
+
+          Adw.PreferencesGroup {
+            Adw.ButtonRow save_contact_row {
+              title: _("_Save Contact…");
+              use-underline: true;
+              activated => $on_save_contact_activated() swapped;
+            }
+
+            Adw.ButtonRow {
+              title: _("Save _All Media…");
+              use-underline: true;
+              activated => $on_save_media_activated() swapped;
+            }
+
+            Adw.ButtonRow export_row {
+              title: _("_Export Chat…");
+              use-underline: true;
+              activated => $on_export_activated() swapped;
+            }
+
+            Adw.ButtonRow clear_row {
+              styles [
+                "destructive-action",
+              ]
+
+              title: _("_Clear Chat…");
+              use-underline: true;
+              activated => $on_clear_activated() swapped;
+            }
+
+            Adw.ButtonRow report_row {
+              styles [
+                "destructive-action",
+              ]
+
+              title: _("Re_port…");
+              use-underline: true;
+              activated => $on_report_activated() swapped;
+            }
+
+            Adw.ButtonRow block_row {
+              styles [
+                "destructive-action",
+              ]
+
+              use-underline: true;
+              activated => $on_block_activated() swapped;
+            }
+
+            Adw.ButtonRow leave_row {
+              styles [
+                "destructive-action",
+              ]
+
+              title: _("_Leave Group…");
+              use-underline: true;
+              activated => $on_leave_activated() swapped;
+            }
+
+            Adw.ButtonRow delete_row {
+              styles [
+                "destructive-action",
+              ]
+
+              title: _("_Delete Chat…");
+              use-underline: true;
+              activated => $on_delete_activated() swapped;
+            }
+          }
+        };
+      };
+    }
+  };
+}

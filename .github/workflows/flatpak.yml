@@ -1,0 +1,38 @@
+name: Flatpak
+
+on:
+  workflow_dispatch:
+    inputs:
+      release:
+        description: "Attach the .flatpak bundle to this existing release tag (leave empty to skip)"
+        required: false
+        default: ""
+  push:
+  pull_request:
+
+permissions:
+  contents: write
+
+jobs:
+  flatpak:
+    name: Build the Flatpak bundle
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    container:
+      image: ghcr.io/flathub-infra/flatpak-github-actions:gnome-51
+      options: --privileged
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: flatpak/flatpak-github-actions/flatpak-builder@v6
+        with:
+          bundle: io.github.riyaniii.Conversations.flatpak
+          manifest-path: io.github.riyaniii.Conversations.json
+          cache-key: flatpak-builder-${{ hashFiles('io.github.riyaniii.Conversations.json', 'Cargo.lock') }}
+
+      - name: Attach to release
+        if: startsWith(github.ref, 'refs/tags/') || inputs.release != ''
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ inputs.release || github.ref_name }}
+          files: io.github.riyaniii.Conversations.flatpak

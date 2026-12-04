@@ -1,0 +1,1426 @@
+use std::collections::HashMap;
+use std::num::NonZero;
+use std::path::{Path, PathBuf};
+use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::{Arc, Mutex, mpsc};
+use std::time::{Duration, Instant};
+
+use rodio::Source;
+use rodio::buffer::SamplesBuffer;
+
+use crate::backend::Waker;
+use crate::voice;
+
+const LONGEST_RECORDING: Duration = Duration::from_secs(15 * 60);
+
+fn mono() -> NonZero<u16> {
+    NonZero::<u16>::MIN
+}
+
+fn rate() -> NonZero<u32> {
+    NonZero::new(voice::RATE).expect("48 kHz is not zero")
+}
+
+mod microphone;
+mod output;
+
+const CALL_STREAM: &str = "Call";
+
+pub use microphone::{Microphone, microphones};
+pub(crate) use output::{MixOutput, Monitor};
+pub use output::{Output, open_output};
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum State {
+    Idle,
+    Loading,
+    Playing,
+    Paused,
+}
+
+#[derive(Clone, Copy, Debug)]
+pub struct Status {
+    pub state: State,
+    pub position: Duration,
+    pub total: Duration,
+}
+
+impl Status {
+    const IDLE: Self = Self {
+        state: State::Idle,
+        position: Duration::ZERO,
+        total: Duration::ZERO,
+    };
+}
+
+pub const SPEEDS: [f32; 6] = [1.0, 1.25, 1.5, 1.75, 2.0, 2.5];
+
+pub const CYCLED_SPEEDS: [f32; 3] = [1.0, 1.5, 2.0];
+
+pub fn next_cycled_speed(speed: f32) -> f32 {
+    CYCLED_SPEEDS
+        .into_iter()
+        .find(|&candidate| candidate > speed)
+        .unwrap_or(CYCLED_SPEEDS[0])
+}
+
+pub fn next_speed(speed: f32, all_speeds: bool) -> f32 {
+    if all_speeds {
+        SPEEDS
+            .into_iter()
+            .find(|&candidate| candidate > speed + 0.01)
+            .unwrap_or(SPEEDS[0])
+    } else {
+        next_cycled_speed(speed)
+    }
+}
+
+pub fn supported_speed(speed: f32) -> f32 {
+    if !speed.is_finite() {
+        return SPEEDS[0];
+    }
+    SPEEDS
+        .into_iter()
+        .min_by(|a, b| (a - speed).abs().total_cmp(&(b - speed).abs()))
+        .unwrap_or(SPEEDS[0])
+}
+
+pub fn speed_label(speed: f32) -> String {
+    if speed.fract() == 0.0 {
+        format!("{}x", speed as i32)
+    } else {
+        let text = format!("{speed:.2}");
+        let text = text.trim_end_matches('0').trim_end_matches('.');
+        format!("{text}x")
+    }
+}
+
+type Decoded = Arc<Mutex<Option<Result<Vec<f32>, String>>>>;
+
+pub struct Player {
+    waker: Waker,
+    output: Option<(Output, rodio::Player)>,
+    output_failed: Option<Instant>,
+    loaded: Option<Loaded>,
+    decoding: Option<Decoding>,
+    speed: f32,
+    stretches: Vec<(f32, Arc<Vec<f32>>)>,
+    stretching: Option<Stretching>,
+    bars: HashMap<String, Vec<u8>>,
+    finished: Option<String>,
+}
+
+struct Loaded {
+    message: String,
+    samples: Arc<Vec<f32>>,
+    buffer: Arc<Vec<f32>>,
+    factor: f32,
+    base: Duration,
+    paused: bool,
+    done: bool,
+}
+
+struct Stretching {
+    factor: f32,
+    slot: StretchedSlot,
+    cancelled: Arc<AtomicBool>,
+}
+
+impl Drop for Stretching {
+    fn drop(&mut self) {
+        self.cancelled.store(true, Ordering::Relaxed);
+    }
+}
+
+type StretchedSlot = Arc<Mutex<Option<Arc<Vec<f32>>>>>;
+
+struct Decoding {
+    message: String,
+    start: f32,
+    slot: Decoded,
+}
+
+impl Player {
+    pub fn new(waker: Waker) -> Self {
+        Self {
+            waker,
+            output: None,
+            output_failed: None,
+            loaded: None,
+            decoding: None,
+            speed: SPEEDS[0],
+            stretches: Vec::new(),
+            stretching: None,
+            bars: HashMap::new(),
+            finished: None,
+        }
+    }
+
+    pub fn speed(&self) -> f32 {
+        self.speed
+    }
+
+    pub fn set_speed(&mut self, speed: f32) -> f32 {
+        self.speed = supported_speed(speed);
+        self.apply_speed();
+        self.ensure_stretch();
+        self.speed
+    }
+
+    pub fn preparing_speed(&self, message: &str) -> bool {
+        self.loaded.as_ref().is_some_and(|loaded| {
+            loaded.message == message && !loaded.done && loaded.factor != self.speed
+        })
+    }
+
+    fn buffer_for(
+        loaded: &Loaded,
+        stretches: &[(f32, Arc<Vec<f32>>)],
+        speed: f32,
+    ) -> (Arc<Vec<f32>>, f32) {
+        if speed <= 1.0 {
+            return (Arc::clone(&loaded.samples), 1.0);
+        }
+        match stretches.iter().find(|(factor, _)| *factor == speed) {
+            Some((factor, compressed)) => (Arc::clone(compressed), *factor),
+            None => (Arc::clone(&loaded.buffer), loaded.factor),
+        }
+    }
+
+    fn apply_speed(&mut self) {
+        let Some(loaded) = self.loaded.as_ref() else {
+            return;
+        };
+        let (wanted, factor) = Self::buffer_for(loaded, &self.stretches, self.speed);
+        if self.output.is_none() {
+            if let Some(loaded) = self.loaded.as_mut() {
+                loaded.buffer = wanted;
+                loaded.factor = factor;
+            }
+            return;
+        }
+        if Arc::ptr_eq(&wanted, &loaded.buffer) {
+            return;
+        }
+        let total = clip_length(loaded.samples.len());
+        let fraction = if total > Duration::ZERO {
+            (self.status(&loaded.message).position.as_secs_f64() / total.as_secs_f64()) as f32
+        } else {
+            0.0
+        }
+        .clamp(0.0, 1.0);
+        let paused = loaded.paused;
+        if self.restart(fraction).is_ok() && paused {
+            if let Some((_, sink)) = &self.output {
+                sink.pause();
+            }
+            if let Some(loaded) = self.loaded.as_mut() {
+                loaded.paused = true;
+            }
+        }
+    }
+
+    fn ensure_stretch(&mut self) {
+        let factor = self.speed;
+        if factor <= 1.0 {
+            self.stretching = None;
+            return;
+        }
+        if self.stretches.iter().any(|(built, _)| *built == factor)
+            || self
+                .stretching
+                .as_ref()
+                .is_some_and(|job| job.factor == factor)
+        {
+            return;
+        }
+        let Some(loaded) = &self.loaded else {
+            return;
+        };
+        let samples = Arc::clone(&loaded.samples);
+        let waker = self.waker.clone();
+        let slot: StretchedSlot = Default::default();
+        let cancelled = Arc::new(AtomicBool::new(false));
+        let thread_slot = Arc::clone(&slot);
+        let thread_cancelled = Arc::clone(&cancelled);
+        let spawned = std::thread::Builder::new()
+            .name("voice-stretch".to_owned())
+            .spawn(move || {
+                let Some(compressed) =
+                    crate::timestretch::speed_up_unless(&samples, factor, &thread_cancelled)
+                else {
+                    return;
+                };
+                *thread_slot.lock().unwrap_or_else(|p| p.into_inner()) = Some(Arc::new(compressed));
+                waker.wake();
+            });
+        if spawned.is_ok() {
+            self.stretching = Some(Stretching {
+                factor,
+                slot,
+                cancelled,
+            });
+        }
+    }
+
+    pub fn toggle(&mut self, message: &str, path: &Path) -> Result<(), String> {
+        match self.loaded.as_mut() {
+            Some(loaded) if loaded.message == message => {
+                if loaded.done {
+                    return self.restart(0.0);
+                }
+                if self.output.is_none() {
+                    let fraction = fraction_of(loaded.base, loaded.samples.len());
+                    return self.restart(fraction);
+                }
+                if let Some((_, sink)) = &self.output {
+                    sink.pause();
+                    loaded.base = (loaded.base + sink.get_pos().mul_f32(loaded.factor))
+                        .min(clip_length(loaded.samples.len()));
+                    loaded.paused = true;
+                }
+                self.output = None;
+                Ok(())
+            }
+            _ => self.load(message, path, 0.0),
+        }
+    }
+
+    pub fn seek(&mut self, message: &str, path: &Path, fraction: f32) -> Result<(), String> {
+        match &self.loaded {
+            Some(loaded) if loaded.message == message => self.restart(fraction),
+            _ => self.load(message, path, fraction),
+        }
+    }
+
+    pub fn stop(&mut self) {
+        self.output = None;
+        self.loaded = None;
+        self.decoding = None;
+        self.stretches.clear();
+        self.stretching = None;
+        self.finished = None;
+    }
+
+    pub fn current(&self) -> Option<&str> {
+        self.loaded
+            .as_ref()
+            .filter(|loaded| !loaded.done)
+            .map(|loaded| loaded.message.as_str())
+    }
+
+    pub fn toggle_current(&mut self) -> Result<(), String> {
+        match self.current().map(str::to_owned) {
+            Some(message) => self.toggle(&message, Path::new("")),
+            None => Ok(()),
+        }
+    }
+
+    #[cfg(any(test, feature = "demo"))]
+    pub fn hold_paused(&mut self, message: &str) {
+        let samples = Arc::new(vec![0.0; 48_000 * 4]);
+        self.loaded = Some(Loaded {
+            message: message.to_owned(),
+            buffer: samples.clone(),
+            samples,
+            factor: 1.0,
+            base: Duration::from_secs(1),
+            paused: true,
+            done: false,
+        });
+    }
+
+    pub fn take_finished(&mut self) -> Option<String> {
+        self.finished.take()
+    }
+
+    pub fn is_playing(&self) -> bool {
+        self.decoding.is_some()
+            || self
+                .loaded
+                .as_ref()
+                .is_some_and(|loaded| !loaded.paused && !loaded.done)
+    }
+
+    pub fn status(&self, message: &str) -> Status {
+        if let Some(decoding) = &self.decoding
+            && decoding.message == message
+        {
+            return Status {
+                state: State::Loading,
+                ..Status::IDLE
+            };
+        }
+        match &self.loaded {
+            Some(loaded) if loaded.message == message => {
+                let total = clip_length(loaded.samples.len());
+                if loaded.done {
+                    return Status {
+                        state: State::Idle,
+                        position: Duration::ZERO,
+                        total,
+                    };
+                }
+                let position = self
+                    .output
+                    .as_ref()
+                    .map(|(_, sink)| loaded.base + sink.get_pos().mul_f32(loaded.factor))
+                    .unwrap_or(loaded.base)
+                    .min(total);
+                Status {
+                    state: if loaded.paused {
+                        State::Paused
+                    } else {
+                        State::Playing
+                    },
+                    position,
+                    total,
+                }
+            }
+            _ => Status::IDLE,
+        }
+    }
+
+    pub fn bars(&self, message: &str) -> Option<&[u8]> {
+        self.bars.get(message).map(Vec::as_slice)
+    }
+
+    pub fn poll(&mut self) -> Result<(), String> {
+        let decoded = self.decoding.as_ref().and_then(|decoding| {
+            decoding
+                .slot
+                .lock()
+                .unwrap_or_else(|p| p.into_inner())
+                .take()
+        });
+        if let Some(result) = decoded {
+            let Decoding { message, start, .. } = self.decoding.take().expect("just seen");
+            let samples = result?;
+            if samples.is_empty() {
+                return Err("The clip is empty".to_owned());
+            }
+            let samples = Arc::new(samples);
+            self.bars
+                .entry(message.clone())
+                .or_insert_with(|| voice::waveform(&samples));
+            self.loaded = Some(Loaded {
+                message,
+                buffer: Arc::clone(&samples),
+                factor: 1.0,
+                samples,
+                base: Duration::ZERO,
+                paused: false,
+                done: false,
+            });
+            self.restart(start)?;
+            self.ensure_stretch();
+        }
+        let compressed = self
+            .stretching
+            .as_ref()
+            .and_then(|job| job.slot.lock().unwrap_or_else(|p| p.into_inner()).take());
+        if let Some(samples) = compressed {
+            let factor = self.stretching.take().expect("just seen").factor;
+            self.stretches.push((factor, samples));
+            self.apply_speed();
+            self.ensure_stretch();
+        }
+        self.recover_output()?;
+        let ended = match (&mut self.loaded, &self.output) {
+            (Some(loaded), Some((_, sink))) if !loaded.done && !loaded.paused && sink.empty() => {
+                loaded.done = true;
+                true
+            }
+            _ => false,
+        };
+        if ended {
+            self.output = None;
+            self.finished = self.loaded.as_ref().map(|loaded| loaded.message.clone());
+        }
+        Ok(())
+    }
+
+    fn recover_output(&mut self) -> Result<(), String> {
+        if !self
+            .output
+            .as_ref()
+            .is_some_and(|(output, _)| output.failed())
+        {
+            return Ok(());
+        }
+        let Some(message) = self.loaded.as_ref().map(|loaded| loaded.message.clone()) else {
+            self.output = None;
+            return Ok(());
+        };
+        let position = self.status(&message).position;
+        self.output = None;
+        let Some(loaded) = self.loaded.as_mut() else {
+            return Ok(());
+        };
+        loaded.base = position;
+        let paused = loaded.paused || loaded.done;
+        let fraction = fraction_of(position, loaded.samples.len());
+        let recent = self
+            .output_failed
+            .is_some_and(|at| at.elapsed() < OUTPUT_RETRY);
+        self.output_failed = Some(Instant::now());
+        if paused {
+            return Ok(());
+        }
+        if recent {
+            loaded.paused = true;
+            return Err("The sound output stopped working. Press play to try again".to_owned());
+        }
+        self.restart(fraction)
+    }
+
+    fn load(&mut self, message: &str, path: &Path, start: f32) -> Result<(), String> {
+        self.stop();
+        let slot: Decoded = Default::default();
+        let path = path.to_owned();
+        let waker = self.waker.clone();
+        let thread_slot = Arc::clone(&slot);
+        let spawned = std::thread::Builder::new()
+            .name("voice-decode".to_owned())
+            .spawn(move || {
+                let result = decode_file(&path);
+                *thread_slot.lock().unwrap_or_else(|p| p.into_inner()) = Some(result);
+                waker.wake();
+            });
+        if let Err(error) = spawned {
+            return Err(format!("Could not decode audio: {error}"));
+        }
+        self.decoding = Some(Decoding {
+            message: message.to_owned(),
+            start,
+            slot,
+        });
+        Ok(())
+    }
+
+    fn restart(&mut self, fraction: f32) -> Result<(), String> {
+        let Some(loaded) = self.loaded.as_mut() else {
+            return Ok(());
+        };
+        let (buffer, factor) = Self::buffer_for(loaded, &self.stretches, self.speed);
+        let total = clip_length(loaded.samples.len());
+        let offset = ((fraction.clamp(0.0, 1.0) * buffer.len() as f32) as usize).min(buffer.len());
+        if self.output.is_none() {
+            let waker = self.waker.clone();
+            let device = open_output(Some(Arc::new(move || waker.wake())))?;
+            let sink = rodio::Player::connect_new(device.mixer());
+            self.output = Some((device, sink));
+        }
+        let (_, sink) = self.output.as_ref().expect("just opened");
+        sink.clear();
+        sink.append(SamplesBuffer::new(
+            mono(),
+            rate(),
+            buffer[offset..].to_vec(),
+        ));
+        sink.play();
+        loaded.buffer = buffer;
+        loaded.factor = factor;
+        loaded.base =
+            Duration::from_secs_f64(fraction.clamp(0.0, 1.0) as f64 * total.as_secs_f64());
+        loaded.paused = false;
+        loaded.done = false;
+        Ok(())
+    }
+}
+
+const OUTPUT_RETRY: Duration = Duration::from_secs(10);
+
+fn fraction_of(position: Duration, samples: usize) -> f32 {
+    let total = clip_length(samples);
+    if total.is_zero() {
+        return 0.0;
+    }
+    (position.as_secs_f64() / total.as_secs_f64()).clamp(0.0, 1.0) as f32
+}
+
+fn clip_length(samples: usize) -> Duration {
+    Duration::from_secs_f64(samples as f64 / f64::from(voice::RATE))
+}
+
+fn decode_file(path: &Path) -> Result<Vec<f32>, String> {
+    let bytes =
+        std::fs::read(path).map_err(|error| format!("Could not read the audio: {error}"))?;
+    if bytes.starts_with(b"OggS")
+        && let Ok(samples) = voice::decode(&bytes)
+    {
+        return Ok(samples);
+    }
+    let file =
+        std::fs::File::open(path).map_err(|error| format!("Could not read the audio: {error}"))?;
+    let decoder = rodio::Decoder::try_from(file)
+        .map_err(|error| format!("Could not decode the audio: {error}"))?;
+    let channels = decoder.channels().get();
+    let rate = decoder.sample_rate().get();
+    let interleaved: Vec<f32> = decoder.collect();
+    Ok(voice::mono_at_rate(&interleaved, channels, rate))
+}
+
+type Outcome = Arc<Mutex<Option<Result<Vec<f32>, String>>>>;
+
+type Take = fn(&AtomicBool, &Live, &dyn Fn()) -> Result<Vec<f32>, String>;
+
+#[derive(Default)]
+struct Live {
+    levels: Mutex<Vec<f32>>,
+    began: std::sync::OnceLock<Instant>,
+}
+
+impl Live {
+    fn push(&self, level: f32) {
+        self.levels
+            .lock()
+            .unwrap_or_else(|p| p.into_inner())
+            .push(level);
+    }
+
+    fn begin(&self) {
+        let _ = self.began.set(Instant::now());
+    }
+}
+
+pub struct Recorder {
+    stop: Arc<AtomicBool>,
+    live: Arc<Live>,
+    stepped: Arc<AtomicBool>,
+    outcome: Outcome,
+    thread: Option<std::thread::JoinHandle<()>>,
+}
+
+impl Recorder {
+    pub fn start(waker: Waker) -> Self {
+        Self::spawn(waker, record)
+    }
+
+    #[cfg(any(test, feature = "demo"))]
+    pub fn simulated(waker: Waker) -> Self {
+        Self::spawn(waker, rehearse)
+    }
+
+    fn spawn(waker: Waker, body: Take) -> Self {
+        let stop = Arc::new(AtomicBool::new(false));
+        let live: Arc<Live> = Default::default();
+        let stepped = Arc::new(AtomicBool::new(false));
+        let outcome: Outcome = Default::default();
+        let spawned = {
+            let stop = Arc::clone(&stop);
+            let live = Arc::clone(&live);
+            let stepped = Arc::clone(&stepped);
+            let outcome = Arc::clone(&outcome);
+            std::thread::Builder::new()
+                .name("voice-record".to_owned())
+                .spawn(move || {
+                    let wake = || {
+                        if !stepped.load(Ordering::Relaxed) {
+                            waker.wake();
+                        }
+                    };
+                    let result = body(&stop, &live, &wake);
+                    *outcome.lock().unwrap_or_else(|p| p.into_inner()) = Some(result);
+                    waker.wake();
+                })
+        };
+        let thread = match spawned {
+            Ok(thread) => Some(thread),
+            Err(error) => {
+                *outcome.lock().unwrap_or_else(|p| p.into_inner()) = Some(Err(error.to_string()));
+                None
+            }
+        };
+        Self {
+            stop,
+            live,
+            stepped,
+            outcome,
+            thread,
+        }
+    }
+
+    #[cfg(any(test, feature = "demo"))]
+    pub fn rehearsal() -> Self {
+        let levels: Vec<f32> = (0..90)
+            .map(|index| 0.05 + 0.2 * ((index as f32 * 0.6).sin().abs()))
+            .collect();
+        let live = Live {
+            levels: Mutex::new(levels),
+            began: Instant::now()
+                .checked_sub(Duration::from_millis(4_500))
+                .map(std::sync::OnceLock::from)
+                .unwrap_or_default(),
+        };
+        Self {
+            stop: Arc::new(AtomicBool::new(true)),
+            live: Arc::new(live),
+            stepped: Default::default(),
+            outcome: Default::default(),
+            thread: None,
+        }
+    }
+
+    #[cfg(test)]
+    pub(crate) fn recorded_fixture(samples: Vec<f32>) -> Self {
+        let recorder = Self::rehearsal();
+        *recorder.outcome.lock().unwrap_or_else(|p| p.into_inner()) = Some(Ok(samples));
+        recorder
+    }
+
+    pub fn elapsed(&self) -> Duration {
+        self.live
+            .began
+            .get()
+            .map_or(Duration::ZERO, Instant::elapsed)
+    }
+
+    pub fn listening(&self) -> bool {
+        self.live.began.get().is_some()
+    }
+
+    pub fn set_stepped(&self, stepped: bool) {
+        self.stepped.store(stepped, Ordering::Relaxed);
+    }
+
+    #[cfg(test)]
+    pub(crate) fn is_stepped(&self) -> bool {
+        self.stepped.load(Ordering::Relaxed)
+    }
+
+    pub fn levels(&self) -> Vec<f32> {
+        self.live
+            .levels
+            .lock()
+            .unwrap_or_else(|p| p.into_inner())
+            .clone()
+    }
+
+    pub fn failure(&self) -> Option<String> {
+        match self
+            .outcome
+            .lock()
+            .unwrap_or_else(|p| p.into_inner())
+            .as_ref()
+        {
+            Some(Err(error)) => Some(error.clone()),
+            _ => None,
+        }
+    }
+
+    pub fn finish(mut self) -> Result<Vec<f32>, String> {
+        self.stop.store(true, Ordering::Relaxed);
+        if let Some(thread) = self.thread.take() {
+            let _ = thread.join();
+        }
+        self.outcome
+            .lock()
+            .unwrap_or_else(|p| p.into_inner())
+            .take()
+            .unwrap_or_else(|| Err("No audio was recorded".to_owned()))
+    }
+}
+
+impl Drop for Recorder {
+    fn drop(&mut self) {
+        self.stop.store(true, Ordering::Relaxed);
+    }
+}
+
+#[cfg(any(test, feature = "demo"))]
+fn rehearse(stop: &AtomicBool, live: &Live, wake: &dyn Fn()) -> Result<Vec<f32>, String> {
+    live.begin();
+    let segment = voice::RATE as usize / 20;
+    let mut samples = Vec::new();
+    while !stop.load(Ordering::Relaxed) {
+        let start = samples.len();
+        samples.extend((start..start + segment).map(|index| {
+            let t = index as f32 / voice::RATE as f32;
+            (t * 180.0 * std::f32::consts::TAU).sin()
+                * 0.35
+                * ((t * 2.3).sin() * (t * 0.9).cos()).abs()
+        }));
+        let peak = samples[start..]
+            .iter()
+            .fold(0.0_f32, |peak, sample| peak.max(sample.abs()));
+        live.push(peak * 0.7);
+        wake();
+        std::thread::sleep(Duration::from_millis(50));
+    }
+    Ok(samples)
+}
+
+fn record(stop: &AtomicBool, live: &Live, wake: &dyn Fn()) -> Result<Vec<f32>, String> {
+    record_from(open_microphone, STALLED_MICROPHONE, stop, live, wake)
+}
+
+fn open_microphone() -> Result<(Microphone, u16, u32), String> {
+    let microphone = Microphone::open(fastframe_audio::Device::Default, "voice recording", false)?;
+    let channels = microphone.channels();
+    let rate = microphone.rate();
+    Ok((microphone, channels, rate))
+}
+
+fn record_from<M: Iterator<Item = f32>>(
+    open: impl FnOnce() -> Result<(M, u16, u32), String> + Send + 'static,
+    stalled: Duration,
+    stop: &AtomicBool,
+    live: &Live,
+    wake: &dyn Fn(),
+) -> Result<Vec<f32>, String> {
+    let done = Arc::new(AtomicBool::new(false));
+    let (opened_tx, opened) = mpsc::channel();
+    let (samples_tx, samples) = mpsc::channel();
+    {
+        let done = Arc::clone(&done);
+        std::thread::Builder::new()
+            .name("voice-microphone".to_owned())
+            .spawn(move || {
+                let (mut microphone, channels, rate) = match open() {
+                    Ok(opened) => opened,
+                    Err(error) => {
+                        let _ = opened_tx.send(Err(error));
+                        return;
+                    }
+                };
+                let _ = opened_tx.send(Ok((channels, rate)));
+                let block = (chunk_len(channels, rate) / 5).max(1);
+                read_microphone(&mut microphone, block, &done, &samples_tx);
+            })
+            .map_err(|error| format!("Could not start recording: {error}"))?;
+    }
+    let outcome = loop {
+        match opened.recv_timeout(POLL_MICROPHONE) {
+            Ok(Ok((channels, rate))) => {
+                let chunk = chunk_len(channels, rate);
+                let heard = capture(&samples, chunk, stalled, stop, &done, live, wake);
+                break Ok((heard, channels, rate));
+            }
+            Ok(Err(error)) => break Err(error),
+            Err(mpsc::RecvTimeoutError::Timeout) if !stop.load(Ordering::Relaxed) => {}
+            Err(mpsc::RecvTimeoutError::Timeout) => break Ok((Vec::new(), 1, voice::RATE)),
+            Err(mpsc::RecvTimeoutError::Disconnected) => {
+                break Err("Could not open the microphone".to_owned());
+            }
+        }
+    };
+    done.store(true, Ordering::Relaxed);
+    let (heard, channels, rate) = outcome?;
+    if heard.is_empty() {
+        return Err("The microphone did not record any audio".to_owned());
+    }
+    Ok(voice::mono_at_rate(&heard, channels, rate))
+}
+
+fn chunk_len(channels: u16, rate: u32) -> usize {
+    (rate as usize * usize::from(channels) / 20).max(1)
+}
+
+const STALLED_MICROPHONE: Duration = Duration::from_secs(1);
+
+const POLL_MICROPHONE: Duration = Duration::from_millis(10);
+
+fn read_microphone(
+    microphone: &mut impl Iterator<Item = f32>,
+    block: usize,
+    done: &AtomicBool,
+    samples: &mpsc::Sender<Vec<f32>>,
+) {
+    while !done.load(Ordering::Relaxed) {
+        let read: Vec<f32> = microphone.by_ref().take(block).collect();
+        if read.is_empty() {
+            std::thread::sleep(POLL_MICROPHONE);
+        } else if samples.send(read).is_err() {
+            return;
+        }
+    }
+}
+
+fn capture(
+    samples: &mpsc::Receiver<Vec<f32>>,
+    chunk: usize,
+    stalled: Duration,
+    stop: &AtomicBool,
+    done: &AtomicBool,
+    live: &Live,
+    wake: &dyn Fn(),
+) -> Vec<f32> {
+    let started = Instant::now();
+    let mut last_sample: Option<Instant> = None;
+    let mut heard = Vec::new();
+    let mut pending = 0;
+    let mut take = |heard: &mut Vec<f32>, block: Vec<f32>| {
+        live.begin();
+        pending += block.len();
+        heard.extend(block);
+        let mut measured = false;
+        while pending >= chunk {
+            let end = heard.len() - (pending - chunk);
+            let samples = &heard[end - chunk..end];
+            let loudness = (samples.iter().map(|s| s * s).sum::<f32>() / chunk as f32).sqrt();
+            live.push(loudness);
+            pending -= chunk;
+            measured = true;
+        }
+        if measured {
+            wake();
+        }
+    };
+    while !stop.load(Ordering::Relaxed) && started.elapsed() < LONGEST_RECORDING {
+        match samples.recv_timeout(POLL_MICROPHONE) {
+            Ok(block) => {
+                last_sample = Some(Instant::now());
+                take(&mut heard, block);
+            }
+            Err(mpsc::RecvTimeoutError::Timeout) => {
+                if last_sample.is_some_and(|last| last.elapsed() >= stalled) {
+                    log::warn!("recording: the microphone stopped delivering audio");
+                    break;
+                }
+            }
+            Err(mpsc::RecvTimeoutError::Disconnected) => break,
+        }
+    }
+    done.store(true, Ordering::Relaxed);
+    for block in samples.try_iter() {
+        take(&mut heard, block);
+    }
+    heard
+}
+
+#[allow(dead_code)]
+pub fn recording_path(dir: &Path) -> PathBuf {
+    dir.join(format!("voice-{}.ogg", crate::util::now()))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    struct Script<'a> {
+        reads: std::collections::VecDeque<Option<f32>>,
+        stop_at_end: Option<&'a AtomicBool>,
+    }
+
+    impl Iterator for Script<'_> {
+        type Item = f32;
+
+        fn next(&mut self) -> Option<f32> {
+            match self.reads.pop_front() {
+                Some(read) => read,
+                None => {
+                    if let Some(stop) = self.stop_at_end {
+                        stop.store(true, Ordering::Relaxed);
+                    }
+                    None
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn a_stream_error_that_recovers_does_not_end_the_recording() {
+        let done = AtomicBool::new(false);
+        let mut microphone = Script {
+            reads: [Some(0.1), Some(0.2), None, Some(0.3), Some(0.4)].into(),
+            stop_at_end: Some(&done),
+        };
+        let (samples, read) = mpsc::channel();
+        read_microphone(&mut microphone, 2, &done, &samples);
+        drop(samples);
+        let blocks: Vec<Vec<f32>> = read.iter().collect();
+        assert_eq!(blocks, [vec![0.1, 0.2], vec![0.3, 0.4]]);
+    }
+
+    #[test]
+    fn a_microphone_that_goes_silent_ends_the_recording() {
+        let stop = AtomicBool::new(false);
+        let (samples, read) = mpsc::channel();
+        samples.send(vec![0.1, 0.2, 0.3]).unwrap();
+        samples.send(vec![0.4]).unwrap();
+        let levels = Live::default();
+        let started = Instant::now();
+        let heard = capture(
+            &read,
+            2,
+            Duration::from_millis(30),
+            &stop,
+            &AtomicBool::new(false),
+            &levels,
+            &|| {},
+        );
+        assert!(started.elapsed() >= Duration::from_millis(30));
+        assert_eq!(heard, [0.1, 0.2, 0.3, 0.4], "what was heard is kept");
+        assert_eq!(
+            levels.levels.lock().unwrap().len(),
+            2,
+            "one level per chunk"
+        );
+        assert!(!stop.load(Ordering::Relaxed));
+        drop(samples);
+    }
+
+    #[test]
+    fn stopping_keeps_audio_that_has_already_arrived() {
+        let stop = AtomicBool::new(true);
+        let (samples, read) = mpsc::channel();
+        samples.send(vec![0.1, 0.2]).unwrap();
+        samples.send(vec![0.3, 0.4, 0.5]).unwrap();
+        let levels = Live::default();
+        let heard = capture(
+            &read,
+            2,
+            STALLED_MICROPHONE,
+            &stop,
+            &AtomicBool::new(false),
+            &levels,
+            &|| {},
+        );
+        assert_eq!(heard, [0.1, 0.2, 0.3, 0.4, 0.5]);
+        assert_eq!(
+            levels.levels.lock().unwrap().len(),
+            2,
+            "one level per chunk"
+        );
+    }
+
+    #[test]
+    fn a_take_begins_when_the_first_sound_arrives() {
+        let stop = AtomicBool::new(true);
+        let (samples, read) = mpsc::channel::<Vec<f32>>();
+        let live = Live::default();
+        capture(
+            &read,
+            2,
+            STALLED_MICROPHONE,
+            &stop,
+            &AtomicBool::new(false),
+            &live,
+            &|| {},
+        );
+        assert!(live.began.get().is_none(), "nothing has arrived yet");
+        samples.send(vec![0.1, 0.2]).unwrap();
+        capture(
+            &read,
+            2,
+            STALLED_MICROPHONE,
+            &stop,
+            &AtomicBool::new(false),
+            &live,
+            &|| {},
+        );
+        assert!(live.began.get().is_some());
+    }
+
+    #[test]
+    fn a_recorder_shows_no_time_until_it_is_listening() {
+        let recorder = Recorder {
+            stop: Arc::new(AtomicBool::new(true)),
+            live: Arc::default(),
+            stepped: Default::default(),
+            outcome: Default::default(),
+            thread: None,
+        };
+        assert!(!recorder.listening());
+        assert_eq!(recorder.elapsed(), Duration::ZERO);
+        recorder.live.begin();
+        assert!(recorder.listening());
+    }
+
+    fn record_in_thread<M: Iterator<Item = f32>>(
+        open: impl FnOnce() -> Result<(M, u16, u32), String> + Send + 'static,
+        stalled: Duration,
+        stop_after: Option<Duration>,
+    ) -> Option<(Result<Vec<f32>, String>, Duration)> {
+        let stop = Arc::new(AtomicBool::new(false));
+        let started = Instant::now();
+        let (done, result) = mpsc::channel();
+        {
+            let stop = Arc::clone(&stop);
+            std::thread::spawn(move || {
+                let levels = Live::default();
+                let recorded = record_from(open, stalled, &stop, &levels, &|| {});
+                let _ = done.send((recorded, started.elapsed()));
+            });
+        }
+        if let Some(after) = stop_after {
+            std::thread::sleep(after);
+            stop.store(true, Ordering::Relaxed);
+        }
+        result.recv_timeout(Duration::from_secs(3)).ok()
+    }
+
+    struct Stalling {
+        left: usize,
+    }
+
+    impl Iterator for Stalling {
+        type Item = f32;
+
+        fn next(&mut self) -> Option<f32> {
+            if self.left == 0 {
+                loop {
+                    std::thread::park();
+                }
+            }
+            self.left -= 1;
+            Some(0.25)
+        }
+    }
+
+    fn stalling_microphone(
+        samples: usize,
+    ) -> impl FnOnce() -> Result<(Stalling, u16, u32), String> + Send + 'static {
+        move || Ok((Stalling { left: samples }, 1, voice::RATE))
+    }
+
+    #[test]
+    fn a_stalled_microphone_still_stops_when_asked() {
+        let (recorded, _) = record_in_thread(
+            stalling_microphone(4_800),
+            Duration::from_secs(60),
+            Some(Duration::from_millis(200)),
+        )
+        .expect("stopping returns although the microphone blocks");
+        assert_eq!(recorded.expect("what was heard is kept").len(), 4_800);
+    }
+
+    #[test]
+    fn a_microphone_that_blocks_ends_after_the_stall_limit() {
+        let (recorded, _) =
+            record_in_thread(stalling_microphone(4_800), Duration::from_millis(300), None)
+                .expect("the stall limit ends a read that never returns");
+        assert_eq!(recorded.expect("what was heard is kept").len(), 4_800);
+    }
+
+    #[test]
+    fn a_slow_first_sample_is_waited_for() {
+        let (recorded, after) = record_in_thread(
+            stalling_microphone(0),
+            Duration::from_millis(50),
+            Some(Duration::from_millis(300)),
+        )
+        .expect("stopping returns");
+        assert!(after >= Duration::from_millis(300), "{after:?}");
+        assert_eq!(
+            recorded.unwrap_err(),
+            "The microphone did not record any audio"
+        );
+    }
+
+    #[test]
+    fn a_microphone_that_will_not_open_reports_why() {
+        let open = || -> Result<(std::iter::Empty<f32>, u16, u32), String> {
+            Err("No microphone available".to_owned())
+        };
+        let (recorded, _) =
+            record_in_thread(open, STALLED_MICROPHONE, None).expect("returns at once");
+        assert_eq!(recorded.unwrap_err(), "No microphone available");
+        let open = || -> Result<(std::iter::Empty<f32>, u16, u32), String> {
+            panic!("the audio backend failed")
+        };
+        let (recorded, _) =
+            record_in_thread(open, STALLED_MICROPHONE, None).expect("returns at once");
+        assert_eq!(recorded.unwrap_err(), "Could not open the microphone");
+    }
+
+    #[test]
+    fn stopping_while_the_microphone_opens_returns() {
+        let open = || -> Result<(std::iter::Empty<f32>, u16, u32), String> {
+            loop {
+                std::thread::park();
+            }
+        };
+        let (recorded, _) =
+            record_in_thread(open, STALLED_MICROPHONE, Some(Duration::from_millis(100)))
+                .expect("stopping returns although opening never finishes");
+        assert!(recorded.is_err());
+    }
+
+    #[test]
+    fn stopping_ends_a_recording_the_microphone_still_feeds() {
+        let open = || {
+            let mut sent = 0;
+            let microphone = std::iter::from_fn(move || {
+                sent += 1;
+                if sent % 480 == 0 {
+                    std::thread::sleep(Duration::from_millis(10));
+                }
+                Some(0.5)
+            });
+            Ok((microphone, 1, voice::RATE))
+        };
+        let stop = Arc::new(AtomicBool::new(false));
+        let (done, result) = mpsc::channel();
+        {
+            let stop = Arc::clone(&stop);
+            std::thread::spawn(move || {
+                let levels = Live::default();
+                let recorded = record_from(open, STALLED_MICROPHONE, &stop, &levels, &|| {});
+                let _ = done.send((recorded, levels.levels.into_inner().unwrap().len()));
+            });
+        }
+        std::thread::sleep(Duration::from_millis(200));
+        stop.store(true, Ordering::Relaxed);
+        let (recorded, levels) = result
+            .recv_timeout(Duration::from_secs(3))
+            .expect("stopping ends the recording");
+        let heard = recorded.expect("something was heard");
+        assert!(!heard.is_empty());
+        assert_eq!(levels, heard.len() / 2_400, "one level per 50 ms");
+    }
+
+    #[test]
+    fn a_clip_that_finished_is_handed_back_once() {
+        let mut player = Player::new(crate::backend::Waker::default());
+        player.finished = Some("clip".into());
+        assert_eq!(player.take_finished().as_deref(), Some("clip"));
+        assert_eq!(player.take_finished(), None, "the app takes it once");
+        player.finished = Some("other".into());
+        player.stop();
+        assert_eq!(
+            player.take_finished(),
+            None,
+            "a clip the reader stopped is not one that played to its end"
+        );
+    }
+
+    #[test]
+    fn speed_labels_match_the_button() {
+        assert_eq!(speed_label(SPEEDS[0]), "1x");
+        assert_eq!(speed_label(SPEEDS[1]), "1.25x");
+        assert_eq!(speed_label(SPEEDS[2]), "1.5x");
+        assert_eq!(speed_label(SPEEDS[3]), "1.75x");
+        assert_eq!(speed_label(SPEEDS[4]), "2x");
+    }
+
+    #[test]
+    fn the_chip_cycles_like_the_phone() {
+        assert_eq!(next_cycled_speed(1.0), 1.5);
+        assert_eq!(next_cycled_speed(1.5), 2.0);
+        assert_eq!(next_cycled_speed(2.0), 1.0);
+        assert_eq!(next_cycled_speed(1.25), 1.5);
+        assert_eq!(next_cycled_speed(1.75), 2.0);
+    }
+
+    #[test]
+    fn unsupported_speeds_snap_to_the_nearest_supported_one() {
+        assert_eq!(supported_speed(1.3), 1.25);
+        assert_eq!(supported_speed(1.4), 1.5);
+        assert_eq!(supported_speed(1.8), 1.75);
+        assert_eq!(supported_speed(0.5), 1.0);
+        assert_eq!(supported_speed(4.0), 2.5);
+        assert_eq!(supported_speed(f32::INFINITY), 1.0);
+        for speed in SPEEDS {
+            assert_eq!(supported_speed(speed), speed);
+        }
+        let mut player = Player::new(Waker::default());
+        assert_eq!(player.set_speed(1.3), 1.25);
+        assert_eq!(player.speed(), 1.25);
+    }
+
+    #[test]
+    fn setting_a_speed_clamps_to_the_supported_range() {
+        let mut player = Player::new(Waker::default());
+        assert_eq!(player.speed(), SPEEDS[0]);
+        player.set_speed(1.75);
+        assert_eq!(player.speed(), 1.75);
+        player.set_speed(4.0);
+        assert_eq!(player.speed(), SPEEDS[SPEEDS.len() - 1]);
+        player.set_speed(f32::NAN);
+        assert_eq!(player.speed(), SPEEDS[0]);
+    }
+
+    #[test]
+    fn a_speed_still_building_keeps_the_queued_one() {
+        let samples = Arc::new(vec![0.0; 12]);
+        let one_and_a_half = Arc::new(vec![0.0; 8]);
+        let double = Arc::new(vec![0.0; 6]);
+        let loaded = Loaded {
+            message: "clip".to_owned(),
+            samples: Arc::clone(&samples),
+            buffer: Arc::clone(&one_and_a_half),
+            factor: 1.5,
+            base: Duration::ZERO,
+            paused: false,
+            done: false,
+        };
+        let mut stretches = vec![(1.5, Arc::clone(&one_and_a_half))];
+
+        let (buffer, factor) = Player::buffer_for(&loaded, &stretches, 2.0);
+        assert!(Arc::ptr_eq(&buffer, &one_and_a_half));
+        assert_eq!(factor, 1.5);
+
+        stretches.push((2.0, Arc::clone(&double)));
+        let (buffer, factor) = Player::buffer_for(&loaded, &stretches, 2.0);
+        assert!(Arc::ptr_eq(&buffer, &double));
+        assert_eq!(factor, 2.0);
+        let (buffer, _) = Player::buffer_for(&loaded, &stretches, 1.5);
+        assert!(Arc::ptr_eq(&buffer, &one_and_a_half));
+        let (buffer, factor) = Player::buffer_for(&loaded, &stretches, 1.0);
+        assert!(Arc::ptr_eq(&buffer, &samples));
+        assert_eq!(factor, 1.0);
+    }
+
+    #[test]
+    fn a_speed_is_preparing_until_the_clip_plays_at_it() {
+        let samples = Arc::new(vec![0.0; 12]);
+        let mut player = Player::new(Waker::default());
+        player.loaded = Some(Loaded {
+            message: "clip".to_owned(),
+            buffer: Arc::clone(&samples),
+            samples,
+            factor: 1.0,
+            base: Duration::ZERO,
+            paused: true,
+            done: false,
+        });
+        assert!(!player.preparing_speed("clip"));
+        player.speed = 2.0;
+        assert!(player.preparing_speed("clip"));
+        assert!(!player.preparing_speed("another clip"));
+        if let Some(loaded) = player.loaded.as_mut() {
+            loaded.factor = 2.0;
+        }
+        assert!(!player.preparing_speed("clip"));
+    }
+
+    #[test]
+    fn unusable_speeds_are_kept_in_range() {
+        let mut player = Player::new(Waker::default());
+        player.set_speed(f32::NAN);
+        assert_eq!(player.speed(), 1.0);
+        player.set_speed(f32::INFINITY);
+        assert_eq!(player.speed(), 1.0);
+        player.set_speed(50.0);
+        assert_eq!(player.speed(), 2.5);
+        player.set_speed(-3.0);
+        assert_eq!(player.speed(), 1.0);
+    }
+
+    #[test]
+    fn going_back_to_one_x_cancels_the_outstanding_compression() {
+        let mut player = Player::new(Waker::default());
+        let cancelled = Arc::new(AtomicBool::new(false));
+        player.set_speed(2.0);
+        player.stretching = Some(Stretching {
+            factor: 2.0,
+            slot: Default::default(),
+            cancelled: Arc::clone(&cancelled),
+        });
+        player.set_speed(1.0);
+        assert!(player.stretching.is_none());
+        assert!(cancelled.load(Ordering::Relaxed));
+    }
+
+    #[test]
+    #[ignore = "makes a sound on this machine"]
+    fn plays_a_clip_on_this_machine() {
+        let dir = std::env::temp_dir();
+        let path = dir.join("conversations-audio-test.ogg");
+        let tone: Vec<f32> = (0..voice::RATE)
+            .map(|i| (i as f32 * 330.0 * std::f32::consts::TAU / voice::RATE as f32).sin() * 0.3)
+            .collect();
+        std::fs::write(&path, voice::encode(&tone).expect("encodes")).expect("written");
+        let mut player = Player::new(Waker::default());
+        player.toggle("clip", &path).expect("starts decoding");
+        assert_eq!(player.status("clip").state, State::Loading);
+        let started = Instant::now();
+        let mut seen_playing = false;
+        while started.elapsed() < Duration::from_secs(3) {
+            player.poll().expect("plays");
+            let status = player.status("clip");
+            if status.state == State::Playing && status.position > Duration::from_millis(300) {
+                seen_playing = true;
+                eprintln!("playing at {:?} of {:?}", status.position, status.total);
+            }
+            if seen_playing && status.state == State::Idle {
+                break;
+            }
+            std::thread::sleep(Duration::from_millis(30));
+        }
+        assert!(seen_playing, "never heard it playing");
+        assert_eq!(player.status("clip").state, State::Idle, "ends on its own");
+        assert_eq!(player.bars("clip").map(<[u8]>::len), Some(voice::BARS));
+        let _ = std::fs::remove_file(path);
+    }
+
+    #[test]
+    #[ignore = "makes a sound on this machine"]
+    fn doubles_the_position_rate_on_this_machine() {
+        let dir = std::env::temp_dir();
+        let path = dir.join("conversations-audio-speed-test.ogg");
+        let tone: Vec<f32> = (0..voice::RATE * 2)
+            .map(|i| (i as f32 * 330.0 * std::f32::consts::TAU / voice::RATE as f32).sin() * 0.3)
+            .collect();
+        std::fs::write(&path, voice::encode(&tone).expect("encodes")).expect("written");
+        let mut player = Player::new(Waker::default());
+        player.set_speed(2.0);
+        player.toggle("clip", &path).expect("starts decoding");
+        let started = Instant::now();
+        let mut seen: Vec<(Duration, Duration)> = Vec::new();
+        while started.elapsed() < Duration::from_secs(6) {
+            player.poll().expect("plays");
+            let status = player.status("clip");
+            if status.state == State::Playing && status.position > Duration::from_millis(600) {
+                seen.push((started.elapsed(), status.position));
+            }
+            if status.state == State::Idle && !seen.is_empty() {
+                break;
+            }
+            std::thread::sleep(Duration::from_millis(30));
+        }
+        let (first_wall, first_position) = seen.first().expect("played");
+        let (last_wall, last_position) = seen.last().expect("played");
+        let wall = *last_wall - *first_wall;
+        let advanced = *last_position - *first_position;
+        assert!(wall > Duration::from_millis(200), "played for {wall:?}");
+        assert!(
+            advanced.as_secs_f32() >= 1.5 * wall.as_secs_f32(),
+            "position advanced {advanced:?} over {wall:?} of wall time"
+        );
+        let _ = std::fs::remove_file(path);
+    }
+
+    #[test]
+    #[ignore = "needs a microphone"]
+    fn records_a_second_on_this_machine() {
+        let recorder = Recorder::start(Waker::default());
+        let asked = Instant::now();
+        while !recorder.listening() && asked.elapsed() < Duration::from_secs(3) {
+            std::thread::sleep(Duration::from_millis(5));
+        }
+        eprintln!("listening after {:?}", asked.elapsed());
+        std::thread::sleep(Duration::from_millis(1_000));
+        assert!(recorder.failure().is_none(), "{:?}", recorder.failure());
+        let levels = recorder.levels();
+        let heard = recorder.finish().expect("something was heard");
+        eprintln!("{} samples, {} level readings", heard.len(), levels.len());
+        assert!(
+            heard.len() > voice::RATE as usize * 8 / 10,
+            "{}",
+            heard.len()
+        );
+        assert!(levels.len() >= 15, "{}", levels.len());
+    }
+
+    #[test]
+    #[ignore = "needs an audio fixture that is not in the tree"]
+    fn an_m4a_with_its_index_after_the_audio_decodes() {
+        let path = Path::new(concat!(
+            env!("CARGO_MANIFEST_DIR"),
+            "/tests/fixtures/audio/index-at-end.m4a"
+        ));
+        let bytes = std::fs::read(path).expect("fixture");
+        let at = |atom: &[u8]| bytes.windows(4).position(|window| window == atom);
+        assert!(
+            at(b"moov") > at(b"mdat"),
+            "the fixture keeps its index last"
+        );
+        let samples = decode_file(path).expect("decodes");
+        let seconds = samples.len() as f64 / f64::from(voice::RATE);
+        assert!((0.4..0.7).contains(&seconds), "{seconds}");
+        assert!(samples.iter().any(|sample| sample.abs() > 0.05));
+    }
+}

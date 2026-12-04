@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist gettext-domain="conversations">
+  <schema id="io.github.riyaniii.Conversations" path="/io/github/riyaniii/Conversations/">
+    <key name="window-width" type="i">
+      <default>1000</default>
+      <summary>Window width</summary>
+    </key>
+    <key name="window-height" type="i">
+      <default>700</default>
+      <summary>Window height</summary>
+    </key>
+    <key name="window-maximized" type="b">
+      <default>false</default>
+      <summary>Window maximized</summary>
+    </key>
+    <key name="run-in-background" type="b">
+      <default>true</default>
+      <summary>Run in the background</summary>
+      <description>Keep receiving messages and notifications after the window is closed.</description>
+    </key>
+    <key name="run-on-startup" type="b">
+      <default>false</default>
+      <summary>Run on startup</summary>
+      <description>Start in the background when you log in.</description>
+    </key>
+    <key name="enter-sends" type="b">
+      <default>true</default>
+      <summary>Enter sends messages</summary>
+      <description>Send with Enter and start a new line with Shift+Enter. When off, Ctrl+Enter sends.</description>
+    </key>
+    <key name="send-read-receipts" type="b">
+      <default>true</default>
+      <summary>Read receipts</summary>
+      <description>Let people see when you have read their messages.</description>
+    </key>
+    <key name="send-typing" type="b">
+      <default>true</default>
+      <summary>Typing indicator</summary>
+      <description>Let people see when you are typing.</description>
+    </key>
+    <key name="notifications" type="b">
+      <default>true</default>
+      <summary>Notifications</summary>
+      <description>Show a notification for new messages in chats that are not muted.</description>
+    </key>
+    <key name="map-previews" type="b">
+      <default>true</default>
+      <summary>Map previews</summary>
+      <description>Load map pictures from OpenStreetMap for shared locations that came without one.</description>
+    </key>
+    <key name="notify-reactions" type="b">
+      <default>true</default>
+      <summary>Reaction notifications</summary>
+      <description>Notify when someone reacts to your messages.</description>
+    </key>
+    <key name="notification-previews" type="b">
+      <default>true</default>
+      <summary>Notification previews</summary>
+      <description>Show the sender and the message in notifications.</description>
+    </key>
+    <key name="auto-download" type="b">
+      <default>true</default>
+      <summary>Download media automatically</summary>
+      <description>Download photos as they arrive instead of when they are opened.</description>
+    </key>
+    <key name="giphy-key" type="s">
+      <default>''</default>
+      <summary>GIPHY API key</summary>
+      <description>The key GIF search uses. GIPHY gives one for free at developers.giphy.com.</description>
+    </key>
+    <key name="proxy" type="s">
+      <default>''</default>
+      <summary>Proxy</summary>
+      <description>A socks5:// or http:// proxy for the WhatsApp connection, or empty for none.</description>
+    </key>
+    <key name="download-folder" type="s">
+      <default>''</default>
+      <summary>Download folder</summary>
+      <description>Where downloaded files are kept, or empty for the app's own folder.</description>
+    </key>
+    <key name="app-lock" type="s">
+      <default>''</default>
+      <summary>App lock</summary>
+      <description>The app lock code as salt$hash (PBKDF2-HMAC-SHA256), or empty when off.</description>
+    </key>
+    <key name="app-lock-kind" type="s">
+      <choices>
+        <choice value="password"/>
+        <choice value="pin"/>
+      </choices>
+      <default>'pin'</default>
+      <summary>App lock kind</summary>
+    </key>
+    <key name="app-lock-after" type="i">
+      <range min="0" max="60"/>
+      <default>5</default>
+      <summary>Lock after</summary>
+      <description>Minutes away from the window before the app locks again; 0 locks only at start.</description>
+    </key>
+    <key name="alert-deleted" type="b">
+      <default>true</default>
+      <summary>Alert when messages are deleted</summary>
+      <description>Notify when someone deletes a message that was kept because Keep Deleted Messages is on.</description>
+    </key>
+    <key name="quick-reactions" type="s">
+      <default>'👍❤️😂😮😢🙏'</default>
+      <summary>Quick reactions</summary>
+      <description>The reactions offered at the top of a message's menu.</description>
+    </key>
+    <key name="stamp-copies" type="b">
+      <default>false</default>
+      <summary>Stamp copied messages</summary>
+      <description>Copy messages with their time and sender, as "[time] Name: text".</description>
+    </key>
+    <key name="keep-chats-archived" type="b">
+      <default>true</default>
+      <summary>Keep chats archived</summary>
+      <description>Archived chats stay archived when new messages arrive. Your phone's own setting wins once it has sent one.</description>
+    </key>
+    <key name="history-prefetch" type="b">
+      <default>false</default>
+      <summary>Get older messages from the phone</summary>
+      <description>Ask the phone for older history in the background, starting with the open chat.</description>
+    </key>
+    <key name="notification-sound" type="s">
+      <default>'receive'</default>
+      <summary>Notification sound</summary>
+      <description>"receive", "alert", "none", or the path of a sound file.</description>
+    </key>
+    <key name="last-chat" type="s">
+      <default>''</default>
+      <summary>Last chat</summary>
+      <description>The chat that was open last, reopened at startup on wide windows.</description>
+    </key>
+    <key name="donate-reminder-at" type="x">
+      <default>0</default>
+      <summary>Donation reminder last shown</summary>
+      <description>When the donation dialog was last shown, in seconds since 1970. It is shown again after 30 days.</description>
+    </key>
+  </schema>
+</schemalist>

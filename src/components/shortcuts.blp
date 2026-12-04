@@ -1,0 +1,82 @@
+using Gtk 4.0;
+using Adw 1;
+
+Adw.ShortcutsDialog shortcuts_dialog {
+  Adw.ShortcutsSection {
+    title: _("General");
+
+    Adw.ShortcutsItem {
+      title: _("Search");
+      accelerator: "<Control>f";
+    }
+
+    Adw.ShortcutsItem {
+      title: _("Lock Conversations");
+      accelerator: "<Control>l";
+    }
+
+    Adw.ShortcutsItem {
+      title: _("Preferences");
+      action-name: "app.preferences";
+    }
+
+    Adw.ShortcutsItem {
+      title: _("Show Shortcuts");
+      action-name: "app.shortcuts";
+    }
+
+    Adw.ShortcutsItem {
+      title: _("Close Window");
+      accelerator: "<Control>w";
+    }
+
+    Adw.ShortcutsItem {
+      title: _("Quit");
+      action-name: "app.quit";
+    }
+  }
+
+  Adw.ShortcutsSection {
+    title: _("Chats");
+
+    Adw.ShortcutsItem {
+      title: _("Next Chat");
+      accelerator: "<Control>Page_Down";
+    }
+
+    Adw.ShortcutsItem {
+      title: _("Previous Chat");
+      accelerator: "<Control>Page_Up";
+    }
+
+    Adw.ShortcutsItem {
+      title: _("Search in Chat");
+      accelerator: "<Control><Shift>f";
+    }
+
+    Adw.ShortcutsItem {
+      title: _("Edit Last Message");
+      accelerator: "Up";
+    }
+
+    Adw.ShortcutsItem {
+      title: _("Attach Files");
+      accelerator: "<Control>o";
+    }
+
+    Adw.ShortcutsItem {
+      title: _("Send Message");
+      accelerator: "Return";
+    }
+
+    Adw.ShortcutsItem {
+      title: _("New Line");
+      accelerator: "<Shift>Return";
+    }
+
+    Adw.ShortcutsItem {
+      title: _("Cancel Reply or Edit");
+      accelerator: "Escape";
+    }
+  }
+}

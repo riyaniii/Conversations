@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<gresources>
+  <gresource prefix="/io/github/riyaniii/Conversations">
+    <file>style.css</file>
+    <file>io.github.riyaniii.Conversations.metainfo.xml</file>
+
+    <file>icons/archive-symbolic.svg</file>
+    <file>icons/io.github.riyaniii.Chelsea.svg</file>
+    <file>icons/io.github.riyaniii.Kaori.svg</file>
+    <file>icons/chat-bubble-symbolic.svg</file>
+    <file>icons/check-double-symbolic.svg</file>
+    <file>icons/check-plain-symbolic.svg</file>
+    <file>icons/clock-symbolic.svg</file>
+    <file>icons/heart-filled-symbolic.svg</file>
+    <file>icons/qr-code-symbolic.svg</file>
+    <file>icons/link-symbolic.svg</file>
+    <file>icons/megaphone-symbolic.svg</file>
+    <file>icons/message-pending-symbolic.svg</file>
+    <file>icons/message-failed-symbolic.svg</file>
+
+    <file>components/call_dialog.ui</file>
+    <file>components/chat_picker.ui</file>
+    <file>components/chat_row.ui</file>
+    <file>components/donate.ui</file>
+    <file>components/media_viewer.ui</file>
+    <file>components/message_row.ui</file>
+    <file>components/shortcuts.ui</file>
+    <file>components/window.ui</file>
+    <file>pages/calls/page.ui</file>
+    <file>pages/communities/page.ui</file>
+    <file>pages/chats/page.ui</file>
+    <file>pages/conversation/page.ui</file>
+    <file>pages/chat_info/dialog.ui</file>
+    <file>pages/login/page.ui</file>
+    <file>pages/preferences/dialog.ui</file>
+    <file>pages/updates/page.ui</file>
+    <file>pages/updates/viewer.ui</file>
+  </gresource>
+</gresources>

@@ -1,0 +1,21 @@
+[Desktop Entry]
+Name=Conversations
+Exec=conversations
+Icon=io.github.riyaniii.Conversations
+Terminal=false
+Type=Application
+Comment=Chat on WhatsApp
+Categories=Network;InstantMessaging;Chat;GTK;
+Keywords=whatsapp;chat;messages;messaging;im;
+StartupNotify=true
+DBusActivatable=true
+X-Purism-FormFactor=Workstation;Mobile;
+Actions=new-chat;show-calls;
+
+[Desktop Action new-chat]
+Name=New Chat
+Exec=conversations
+
+[Desktop Action show-calls]
+Name=Calls
+Exec=conversations

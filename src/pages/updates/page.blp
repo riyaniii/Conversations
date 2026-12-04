@@ -1,0 +1,258 @@
+using Gtk 4.0;
+using Adw 1;
+
+template $ConversationsUpdatesPage: Adw.Bin {
+  child: Adw.ToolbarView {
+    [top]
+    Adw.HeaderBar {
+      title-widget: Adw.WindowTitle {
+        title: _("Updates");
+      };
+
+      [end]
+      Gtk.MenuButton {
+        primary: true;
+        icon-name: "open-menu-symbolic";
+        tooltip-text: _("Main Menu");
+        menu-model: primary_menu;
+      }
+    }
+
+    content: Gtk.Overlay {
+      [overlay]
+      Gtk.Box {
+        margin-top: 18;
+        margin-bottom: 18;
+        margin-start: 18;
+        margin-end: 18;
+
+        orientation: vertical;
+        spacing: 12;
+        halign: end;
+        valign: end;
+
+        Gtk.Button {
+          styles [
+            "circular",
+          ]
+
+          halign: center;
+          icon-name: "document-edit-symbolic";
+          tooltip-text: _("Text Status");
+          action-name: "updates.new-text";
+        }
+
+        Gtk.Button {
+          styles [
+            "suggested-action",
+            "circular",
+            "fab",
+          ]
+
+          icon-name: "camera-photo-symbolic";
+          tooltip-text: _("Photo or Video Status");
+          action-name: "updates.new-media";
+        }
+      }
+
+      child: Gtk.ScrolledWindow {
+        hscrollbar-policy: never;
+
+        child: Gtk.Box {
+          orientation: vertical;
+
+          Gtk.Label {
+            styles [
+              "heading",
+            ]
+
+            label: _("Status");
+            xalign: 0;
+            margin-start: 18;
+            margin-top: 6;
+            margin-bottom: 2;
+          }
+
+          Gtk.ListBox my_status_list {
+            styles [
+              "navigation-sidebar",
+            ]
+
+            row-activated => $on_my_status_activated() swapped;
+          }
+
+          Gtk.Label recent_heading {
+            styles [
+              "caption-heading",
+              "dimmed",
+            ]
+
+            label: _("Recent Updates");
+            xalign: 0;
+            margin-start: 18;
+            margin-top: 6;
+            margin-bottom: 2;
+          }
+
+          Gtk.ListBox recent_list {
+            styles [
+              "navigation-sidebar",
+            ]
+
+            row-activated => $on_row_activated() swapped;
+          }
+
+          Gtk.Label viewed_heading {
+            styles [
+              "caption-heading",
+              "dimmed",
+            ]
+
+            label: _("Viewed Updates");
+            xalign: 0;
+            margin-start: 18;
+            margin-top: 6;
+            margin-bottom: 2;
+          }
+
+          Gtk.ListBox viewed_list {
+            styles [
+              "navigation-sidebar",
+            ]
+
+            row-activated => $on_row_activated() swapped;
+          }
+
+          Gtk.Expander muted_expander {
+            margin-top: 6;
+            visible: false;
+
+            label-widget: Gtk.Label {
+              styles [
+                "caption-heading",
+                "dimmed",
+              ]
+
+              label: _("Muted Updates");
+            };
+
+            child: Gtk.ListBox muted_list {
+              styles [
+                "navigation-sidebar",
+              ]
+
+              row-activated => $on_row_activated() swapped;
+            };
+          }
+
+          Gtk.Box {
+            margin-start: 18;
+            margin-end: 12;
+            margin-top: 12;
+            margin-bottom: 2;
+
+            Gtk.Label channels_heading {
+              styles [
+                "heading",
+              ]
+
+              label: _("Channels");
+              xalign: 0;
+              hexpand: true;
+            }
+
+            Gtk.MenuButton {
+              styles [
+                "flat",
+                "circular",
+              ]
+
+              icon-name: "list-add-symbolic";
+              tooltip-text: _("Channels");
+              menu-model: channels_menu;
+            }
+          }
+
+          Gtk.Box channels_hint {
+            orientation: vertical;
+            spacing: 12;
+            margin-start: 18;
+            margin-end: 18;
+            margin-bottom: 12;
+
+            Gtk.Label {
+              styles [
+                "dimmed",
+              ]
+
+              label: _("Stay updated on topics that matter to you. Channels you follow show up here.");
+              wrap: true;
+              xalign: 0;
+            }
+          }
+
+          Gtk.ListBox channels_list {
+            styles [
+              "navigation-sidebar",
+            ]
+
+            margin-bottom: 120;
+            row-activated => $on_channel_activated() swapped;
+          }
+        };
+      };
+    };
+  };
+}
+
+menu primary_menu {
+  section {
+    item {
+      label: _("Status _Privacy");
+      action: "updates.privacy";
+    }
+  }
+
+  section {
+    item {
+      label: _("_Preferences");
+      action: "app.preferences";
+    }
+
+    item {
+      label: _("_Keyboard Shortcuts");
+      action: "app.shortcuts";
+    }
+
+    item {
+      label: _("_Support Conversations");
+      action: "app.donate";
+    }
+
+    item {
+      label: _("_About Conversations");
+      action: "app.about";
+    }
+  }
+
+  section {
+    item {
+      label: _("_Quit");
+      action: "app.quit";
+    }
+  }
+}
+
+menu channels_menu {
+  section {
+    item {
+      label: _("_Create Channel…");
+      action: "updates.new-channel";
+    }
+
+    item {
+      label: _("_Follow by Link…");
+      action: "updates.follow-channel";
+    }
+  }
+}

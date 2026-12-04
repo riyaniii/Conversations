@@ -1,0 +1,381 @@
+using Gtk 4.0;
+using Adw 1;
+
+template $ConversationsCallDialog: Adw.Window {
+  default-width: 380;
+  default-height: 640;
+  title: _("Call");
+  close-request => $on_close_request() swapped;
+
+  content: Adw.ToolbarView {
+    styles [
+      "call",
+    ]
+
+    [top]
+    Adw.HeaderBar {
+      show-title: false;
+
+      [end]
+      Gtk.Button add_button {
+        icon-name: "contact-new-symbolic";
+        tooltip-text: _("Add People");
+        clicked => $on_add_clicked() swapped;
+      }
+    }
+
+    content: Gtk.Overlay {
+      child: Gtk.Stack view_stack {
+        transition-type: crossfade;
+
+        Gtk.StackPage {
+          name: "voice";
+
+          child: Gtk.Box {
+            orientation: vertical;
+            spacing: 12;
+            valign: center;
+
+            Adw.Avatar avatar {
+              size: 128;
+              show-initials: true;
+              halign: center;
+            }
+
+            Gtk.Label name_label {
+              styles [
+                "title-1",
+              ]
+
+              wrap: true;
+              justify: center;
+            }
+
+            Gtk.Label status_label {
+              styles [
+                "dimmed",
+                "numeric",
+              ]
+            }
+
+            Gtk.FlowBox participants_box {
+              halign: center;
+              selection-mode: none;
+              homogeneous: true;
+              max-children-per-line: 4;
+              column-spacing: 12;
+              row-spacing: 12;
+              margin-top: 12;
+              visible: false;
+            }
+
+            Gtk.Box {
+              halign: center;
+              spacing: 6;
+
+              styles [
+                "dimmed",
+                "caption",
+              ]
+
+              Gtk.Image {
+                icon-name: "channel-secure-symbolic";
+                pixel-size: 12;
+              }
+
+              Gtk.Label {
+                label: _("End-to-end encrypted");
+              }
+            }
+          };
+        }
+
+        Gtk.StackPage {
+          name: "video";
+
+          child: Gtk.Picture remote_picture {
+            content-fit: contain;
+            hexpand: true;
+            vexpand: true;
+          };
+        }
+      };
+
+      [overlay]
+      Gtk.Picture local_picture {
+        styles [
+          "self-view",
+        ]
+
+        overflow: hidden;
+
+        halign: end;
+        valign: start;
+        width-request: 108;
+        height-request: 144;
+        margin-end: 12;
+        margin-top: 12;
+        content-fit: cover;
+        visible: false;
+      }
+    };
+
+    [bottom]
+    Gtk.Stack controls_stack {
+      margin-top: 18;
+      margin-bottom: 24;
+
+      Gtk.StackPage {
+        name: "incoming";
+
+        child: Gtk.Box {
+          halign: center;
+          spacing: 48;
+
+          Gtk.Box {
+            orientation: vertical;
+            spacing: 6;
+            visible: bind decline_button.visible;
+
+            Gtk.Button decline_button {
+              styles [
+                "circular",
+                "destructive-action",
+                "call-button",
+              ]
+
+              icon-name: "call-stop-symbolic";
+              tooltip-text: _("Decline");
+              clicked => $on_decline_clicked() swapped;
+            }
+
+            Gtk.Label {
+              styles [
+                "caption",
+              ]
+
+              label: _("Decline");
+            }
+          }
+
+          Gtk.Box {
+            orientation: vertical;
+            spacing: 6;
+            visible: bind answer_button.visible;
+
+            Gtk.Button answer_button {
+              styles [
+                "circular",
+                "success",
+                "call-button",
+              ]
+
+              icon-name: "call-start-symbolic";
+              tooltip-text: _("Answer");
+              clicked => $on_answer_clicked() swapped;
+            }
+
+            Gtk.Label {
+              styles [
+                "caption",
+              ]
+
+              label: _("Accept");
+            }
+          }
+        };
+      }
+
+      Gtk.StackPage {
+        name: "active";
+
+        child: Gtk.Box {
+          styles [
+            "call-tray",
+          ]
+
+          halign: center;
+          spacing: 18;
+
+          Gtk.Box {
+            orientation: vertical;
+            spacing: 6;
+            visible: bind devices_button.visible;
+
+            Gtk.MenuButton devices_button {
+              styles [
+                "circular",
+                "call-button",
+              ]
+
+              icon-name: "audio-speakers-symbolic";
+              tooltip-text: _("Devices");
+              direction: up;
+            }
+
+            Gtk.Label {
+              styles [
+                "caption",
+              ]
+
+              label: _("Audio");
+            }
+          }
+
+          Gtk.Box {
+            orientation: vertical;
+            spacing: 6;
+            visible: bind mute_button.visible;
+
+            Gtk.ToggleButton mute_button {
+              styles [
+                "circular",
+                "call-button",
+              ]
+
+              icon-name: "microphone-sensitivity-muted-symbolic";
+              tooltip-text: _("Mute");
+              toggled => $on_mute_toggled() swapped;
+            }
+
+            Gtk.Label {
+              styles [
+                "caption",
+              ]
+
+              label: _("Mute");
+            }
+          }
+
+          Gtk.Box {
+            orientation: vertical;
+            spacing: 6;
+            visible: bind camera_button.visible;
+
+            Gtk.ToggleButton camera_button {
+              styles [
+                "circular",
+                "call-button",
+              ]
+
+              icon-name: "camera-video-symbolic";
+              tooltip-text: _("Camera");
+              toggled => $on_camera_toggled() swapped;
+            }
+
+            Gtk.Label {
+              styles [
+                "caption",
+              ]
+
+              label: _("Camera");
+            }
+          }
+
+          Gtk.Box {
+            orientation: vertical;
+            spacing: 6;
+            visible: bind screen_button.visible;
+
+            Gtk.ToggleButton screen_button {
+              styles [
+                "circular",
+                "call-button",
+              ]
+
+              icon-name: "screen-shared-symbolic";
+              tooltip-text: _("Share Screen");
+              toggled => $on_screen_toggled() swapped;
+            }
+
+            Gtk.Label {
+              styles [
+                "caption",
+              ]
+
+              label: _("Share");
+            }
+          }
+
+          Gtk.Box {
+            orientation: vertical;
+            spacing: 6;
+            visible: bind hand_button.visible;
+
+            Gtk.ToggleButton hand_button {
+              styles [
+                "circular",
+                "call-button",
+              ]
+
+              label: "✋";
+              tooltip-text: _("Raise Hand");
+              visible: false;
+              toggled => $on_hand_toggled() swapped;
+            }
+
+            Gtk.Label {
+              styles [
+                "caption",
+              ]
+
+              label: _("Raise");
+            }
+          }
+
+          Gtk.Box {
+            orientation: vertical;
+            spacing: 6;
+            visible: bind reactions_button.visible;
+
+            Gtk.MenuButton reactions_button {
+              styles [
+                "circular",
+                "call-button",
+              ]
+
+              icon-name: "face-smile-symbolic";
+              tooltip-text: _("React");
+              direction: up;
+              visible: false;
+            }
+
+            Gtk.Label {
+              styles [
+                "caption",
+              ]
+
+              label: _("React");
+            }
+          }
+
+          Gtk.Box {
+            orientation: vertical;
+            spacing: 6;
+            visible: bind hangup_button.visible;
+
+            Gtk.Button hangup_button {
+              styles [
+                "circular",
+                "destructive-action",
+                "call-button",
+              ]
+
+              icon-name: "call-stop-symbolic";
+              tooltip-text: _("Hang Up");
+              clicked => $on_hangup_clicked() swapped;
+            }
+
+            Gtk.Label {
+              styles [
+                "caption",
+              ]
+
+              label: _("End");
+            }
+          }
+        };
+      }
+    }
+  };
+}

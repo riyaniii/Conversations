@@ -1,0 +1,120 @@
+using Gtk 4.0;
+using Adw 1;
+
+template $ConversationsCommunitiesPage: Adw.Bin {
+  child: Adw.ToolbarView {
+    [top]
+    Adw.HeaderBar {
+      title-widget: Adw.WindowTitle {
+        title: _("Communities");
+      };
+
+      [end]
+      Gtk.MenuButton {
+        primary: true;
+        icon-name: "open-menu-symbolic";
+        tooltip-text: _("Main Menu");
+        menu-model: primary_menu;
+      }
+    }
+
+    content: Gtk.Overlay {
+      [overlay]
+      Gtk.Button {
+        styles [
+          "suggested-action",
+          "circular",
+          "fab",
+        ]
+
+        margin-top: 18;
+        margin-bottom: 18;
+        margin-start: 18;
+        margin-end: 18;
+
+        halign: end;
+        valign: end;
+        icon-name: "list-add-symbolic";
+        tooltip-text: _("New Community");
+        action-name: "communities.new";
+      }
+
+      child: Gtk.Stack stack {
+        transition-type: crossfade;
+
+        Gtk.StackPage {
+          name: "loading";
+
+          child: Adw.Spinner {
+            width-request: 32;
+            height-request: 32;
+            halign: center;
+            valign: center;
+          };
+        }
+
+        Gtk.StackPage {
+          name: "empty";
+
+          child: Adw.StatusPage empty_page {
+            styles [
+              "compact",
+            ]
+
+            icon-name: "system-users-symbolic";
+            title: _("No Communities");
+            description: _("Communities bring related groups together. Ones you join show up here");
+          };
+        }
+
+        Gtk.StackPage {
+          name: "list";
+
+          child: Gtk.ScrolledWindow {
+            hscrollbar-policy: never;
+
+            child: Gtk.ListView list {
+              styles [
+                "navigation-sidebar",
+              ]
+
+              single-click-activate: true;
+              activate => $on_activate() swapped;
+            };
+          };
+        }
+      };
+    };
+  };
+}
+
+menu primary_menu {
+  section {
+    item {
+      label: _("_Preferences");
+      action: "app.preferences";
+    }
+
+    item {
+      label: _("_Keyboard Shortcuts");
+      action: "app.shortcuts";
+    }
+
+    item {
+      label: _("_Support Conversations");
+      action: "app.donate";
+    }
+
+    item {
+      label: _("_About Conversations");
+      action: "app.about";
+    }
+  }
+
+  section {
+    item {
+      label: _("_Quit");
+      action: "app.quit";
+    }
+  }
+}

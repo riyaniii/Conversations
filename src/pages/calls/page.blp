@@ -1,0 +1,115 @@
+using Gtk 4.0;
+using Adw 1;
+
+template $ConversationsCallsPage: Adw.Bin {
+  child: Adw.ToolbarView {
+    [top]
+    Adw.HeaderBar {
+      title-widget: Adw.WindowTitle {
+        title: _("Calls");
+      };
+
+      [start]
+      Gtk.Button {
+        icon-name: "link-symbolic";
+        tooltip-text: _("Create Call Link");
+        action-name: "calls.new-link";
+      }
+
+      [end]
+      Gtk.MenuButton {
+        primary: true;
+        icon-name: "open-menu-symbolic";
+        tooltip-text: _("Main Menu");
+        menu-model: primary_menu;
+      }
+    }
+
+    content: Gtk.Overlay {
+      [overlay]
+      Gtk.Button {
+        styles [
+          "suggested-action",
+          "circular",
+          "fab",
+        ]
+
+        margin-top: 18;
+        margin-bottom: 18;
+        margin-start: 18;
+        margin-end: 18;
+
+        halign: end;
+        valign: end;
+        icon-name: "call-start-symbolic";
+        tooltip-text: _("New Call");
+        action-name: "calls.new-call";
+      }
+
+      child: Gtk.Stack stack {
+        transition-type: crossfade;
+
+        Gtk.StackPage {
+          name: "empty";
+
+          child: Adw.StatusPage {
+            styles [
+              "compact",
+            ]
+
+            icon-name: "call-start-symbolic";
+            title: _("No Recent Calls");
+            description: _("Calls you make and receive show up here");
+          };
+        }
+
+        Gtk.StackPage {
+          name: "list";
+
+          child: Gtk.ScrolledWindow {
+            hscrollbar-policy: never;
+
+            child: Gtk.ListBox list {
+              styles [
+                "navigation-sidebar",
+              ]
+
+              row-activated => $on_row_activated() swapped;
+            };
+          };
+        }
+      };
+    };
+  };
+}
+
+menu primary_menu {
+  section {
+    item {
+      label: _("_Preferences");
+      action: "app.preferences";
+    }
+
+    item {
+      label: _("_Keyboard Shortcuts");
+      action: "app.shortcuts";
+    }
+
+    item {
+      label: _("_Support Conversations");
+      action: "app.donate";
+    }
+
+    item {
+      label: _("_About Conversations");
+      action: "app.about";
+    }
+  }
+
+  section {
+    item {
+      label: _("_Quit");
+      action: "app.quit";
+    }
+  }
+}

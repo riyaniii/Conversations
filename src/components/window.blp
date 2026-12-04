@@ -1,0 +1,276 @@
+using Gtk 4.0;
+using Adw 1;
+
+template $ConversationsWindow: Adw.ApplicationWindow {
+  title: _("Conversations");
+  width-request: 360;
+  height-request: 294;
+
+  Adw.Breakpoint {
+    condition ("max-width: 640sp")
+
+    setters {
+      split_view.collapsed: true;
+    }
+  }
+
+  content: Adw.ToastOverlay toast_overlay {
+    child: Gtk.Stack stack {
+      transition-type: crossfade;
+
+      Gtk.StackPage {
+        name: "loading";
+
+        child: Adw.ToolbarView {
+          [top]
+          Adw.HeaderBar {
+            show-title: false;
+          }
+
+          content: Gtk.Box {
+            orientation: vertical;
+            margin-bottom: 24;
+
+            Gtk.Box {
+              orientation: vertical;
+              spacing: 24;
+              valign: center;
+              halign: center;
+              vexpand: true;
+
+              Gtk.Image {
+                icon-name: "io.github.riyaniii.Conversations";
+                pixel-size: 96;
+              }
+
+              Gtk.Label {
+                styles [
+                  "title-2",
+                ]
+
+                label: _("Conversations");
+              }
+
+              Adw.Spinner {
+                width-request: 24;
+                height-request: 24;
+                halign: center;
+              }
+            }
+
+            Gtk.Box {
+              styles [
+                "dimmed",
+              ]
+
+              spacing: 6;
+              halign: center;
+
+              Gtk.Image {
+                icon-name: "system-lock-screen-symbolic";
+                pixel-size: 12;
+              }
+
+              Gtk.Label {
+                styles [
+                  "caption",
+                ]
+
+                label: _("End-to-end encrypted");
+              }
+            }
+          };
+        };
+      }
+
+      Gtk.StackPage {
+        name: "login";
+
+        child: $ConversationsLoginPage login_page {};
+      }
+
+      Gtk.StackPage {
+        name: "main";
+
+        child: Adw.NavigationSplitView split_view {
+          min-sidebar-width: 360;
+          max-sidebar-width: 360;
+
+          sidebar: Adw.NavigationPage {
+            title: _("Conversations");
+            tag: "sidebar";
+
+            child: Adw.NavigationView sidebar_navigation {
+              Adw.NavigationPage {
+                title: _("Conversations");
+                tag: "main";
+
+                child: Adw.ToolbarView {
+                  content: Adw.ViewStack sidebar_stack {
+                    Adw.ViewStackPage chats_stack_page {
+                      name: "chats";
+                      title: _("Chats");
+                      icon-name: "chat-bubble-symbolic";
+
+                      child: $ConversationsChatsPage chats_page {
+                        chat-activated => $on_chat_activated() swapped;
+                      };
+                    }
+
+                    Adw.ViewStackPage updates_stack_page {
+                      name: "updates";
+                      title: _("Updates");
+                      icon-name: "media-record-symbolic";
+
+                      child: $ConversationsUpdatesPage updates_page {};
+                    }
+
+                    Adw.ViewStackPage {
+                      name: "communities";
+                      title: _("Communities");
+                      icon-name: "system-users-symbolic";
+
+                      child: $ConversationsCommunitiesPage communities_page {
+                        chat-activated => $on_chat_activated() swapped;
+                      };
+                    }
+
+                    Adw.ViewStackPage {
+                      name: "calls";
+                      title: _("Calls");
+                      icon-name: "call-start-symbolic";
+
+                      child: $ConversationsCallsPage calls_page {
+                        chat-activated => $on_chat_activated() swapped;
+                      };
+                    }
+                  };
+
+                  [bottom]
+                  Adw.ViewSwitcherBar {
+                    stack: sidebar_stack;
+                    reveal: true;
+                  }
+                };
+              }
+            };
+          };
+
+          content: Adw.NavigationPage content_page {
+            title: _("Chat");
+            tag: "conversation";
+
+            child: Gtk.Stack content_stack {
+              Gtk.StackPage {
+                name: "conversation";
+
+                child: $ConversationsConversationPage conversation_page {};
+              }
+
+              Gtk.StackPage {
+                name: "detail";
+
+                child: Adw.Bin detail_bin {};
+              }
+            };
+          };
+        };
+      }
+
+      Gtk.StackPage {
+        name: "locked";
+
+        child: Adw.ToolbarView {
+          [top]
+          Adw.HeaderBar {
+            show-title: false;
+          }
+
+          content: Adw.StatusPage {
+            icon-name: "system-lock-screen-symbolic";
+            title: _("Conversations Is Locked");
+
+            child: Adw.Clamp {
+              maximum-size: 320;
+
+              child: Gtk.Box {
+                orientation: vertical;
+                spacing: 18;
+
+                Gtk.ListBox {
+                  styles [
+                    "boxed-list",
+                  ]
+
+                  selection-mode: none;
+
+                  Adw.PasswordEntryRow unlock_entry {
+                    title: _("Code");
+                    activates-default: true;
+                    entry-activated => $on_unlock_activated() swapped;
+                  }
+                }
+
+                Gtk.Button {
+                  styles [
+                    "pill",
+                    "suggested-action",
+                  ]
+
+                  halign: center;
+                  label: _("_Unlock");
+                  use-underline: true;
+                  clicked => $on_unlock_activated() swapped;
+                }
+              };
+            };
+          };
+        };
+      }
+
+      Gtk.StackPage {
+        name: "failed";
+
+        child: Adw.ToolbarView {
+          [top]
+          Adw.HeaderBar {
+            show-title: false;
+          }
+
+          content: Adw.StatusPage failed_page {
+            icon-name: "dialog-warning-symbolic";
+            title: _("Could Not Open Your Chats");
+
+            child: Gtk.Box {
+              orientation: vertical;
+              spacing: 12;
+              halign: center;
+
+              Gtk.Button {
+                styles [
+                  "pill",
+                  "suggested-action",
+                ]
+
+                label: _("_Try Again");
+                use-underline: true;
+                clicked => $on_retry_clicked() swapped;
+              }
+
+              Gtk.Button start_over_button {
+                styles [
+                  "pill",
+                ]
+
+                label: _("_Start Over…");
+                use-underline: true;
+                visible: false;
+                clicked => $on_start_over_clicked() swapped;
+              }
+            };
+          };
+        };
+      }
+    };
+  };
+}

@@ -1,0 +1,169 @@
+using Gtk 4.0;
+using Adw 1;
+
+template $ConversationsMediaViewer: Adw.Dialog {
+  content-width: 960;
+  content-height: 720;
+
+  child: Adw.ToolbarView {
+    [top]
+    Adw.HeaderBar {
+      title-widget: Adw.WindowTitle window_title {};
+
+      [start]
+      Gtk.Button save_button {
+        icon-name: "document-save-symbolic";
+        tooltip-text: _("Save As…");
+        action-name: "viewer.save";
+      }
+
+      [start]
+      Gtk.Button forward_button {
+        icon-name: "mail-forward-symbolic";
+        tooltip-text: _("Forward…");
+        action-name: "viewer.forward";
+      }
+
+      [end]
+      Gtk.Button open_button {
+        icon-name: "document-open-symbolic";
+        tooltip-text: _("Open With Another App");
+        action-name: "viewer.open";
+      }
+
+      [end]
+      Gtk.Button copy_button {
+        icon-name: "edit-copy-symbolic";
+        tooltip-text: _("Copy");
+        action-name: "viewer.copy";
+      }
+    }
+
+    content: Gtk.Overlay {
+      child: Adw.Carousel carousel {
+        allow-mouse-drag: false;
+        allow-scroll-wheel: false;
+        page-changed => $on_page_changed() swapped;
+      };
+
+      [overlay]
+      Gtk.Box navigation_box {
+        styles [
+          "osd",
+          "toolbar",
+        ]
+
+        margin-top: 18;
+        margin-bottom: 18;
+        margin-start: 18;
+        margin-end: 18;
+
+        halign: start;
+        valign: end;
+        spacing: 6;
+
+        Gtk.Button previous_button {
+          styles [
+            "flat",
+          ]
+
+          icon-name: "go-previous-symbolic";
+          tooltip-text: _("Previous");
+          action-name: "viewer.previous";
+        }
+
+        Gtk.Button next_button {
+          styles [
+            "flat",
+          ]
+
+          icon-name: "go-next-symbolic";
+          tooltip-text: _("Next");
+          action-name: "viewer.next";
+        }
+      }
+
+      [overlay]
+      Gtk.Box zoom_box {
+        styles [
+          "osd",
+          "toolbar",
+        ]
+
+        margin-top: 18;
+        margin-bottom: 18;
+        margin-start: 18;
+        margin-end: 18;
+
+        halign: end;
+        valign: end;
+        spacing: 6;
+
+        Gtk.Revealer zoom_revealer {
+          transition-type: slide_left;
+
+          child: Gtk.Box {
+            spacing: 6;
+
+            Gtk.Button {
+              styles [
+                "flat",
+              ]
+
+              icon-name: "zoom-out-symbolic";
+              tooltip-text: _("Zoom Out");
+              action-name: "viewer.zoom-out";
+            }
+
+            Gtk.Button {
+              styles [
+                "flat",
+              ]
+
+              icon-name: "zoom-in-symbolic";
+              tooltip-text: _("Zoom In");
+              action-name: "viewer.zoom-in";
+            }
+          };
+        }
+
+        Gtk.Button zoom_toggle {
+          styles [
+            "flat",
+          ]
+
+          icon-name: "zoom-in-symbolic";
+          tooltip-text: _("Toggle Zoom");
+          action-name: "viewer.zoom-toggle";
+        }
+
+        Gtk.Button {
+          styles [
+            "flat",
+          ]
+
+          icon-name: "object-rotate-right-symbolic";
+          tooltip-text: _("Rotate");
+          action-name: "viewer.rotate-right";
+        }
+      }
+
+      [overlay]
+      Gtk.Label caption_label {
+        styles [
+          "osd",
+          "viewer-caption",
+        ]
+
+        halign: center;
+        valign: end;
+        margin-bottom: 78;
+        margin-start: 24;
+        margin-end: 24;
+        wrap: true;
+        justify: center;
+        visible: false;
+      }
+    };
+  };
+}

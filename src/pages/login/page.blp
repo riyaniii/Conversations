@@ -1,0 +1,620 @@
+using Gtk 4.0;
+using Adw 1;
+
+template $ConversationsLoginPage: Adw.Bin {
+  child: Adw.BreakpointBin {
+    width-request: 360;
+    height-request: 294;
+
+    Adw.Breakpoint {
+      condition ("max-width: 640sp")
+
+      setters {
+        qr_columns.orientation: vertical;
+        qr_columns.spacing: 24;
+        qr_steps.halign: center;
+        qr_steps.width-request: 0;
+        code_box.orientation: vertical;
+        code_dash.visible: false;
+      }
+    }
+
+    child: Adw.ToolbarView {
+      [top]
+      Adw.HeaderBar {
+        show-title: false;
+
+        [end]
+        Gtk.MenuButton {
+          primary: true;
+          icon-name: "open-menu-symbolic";
+          tooltip-text: _("Main Menu");
+          menu-model: login_menu;
+        }
+      }
+
+      content: Gtk.ScrolledWindow {
+        hscrollbar-policy: never;
+
+        child: Gtk.Box {
+          orientation: vertical;
+          spacing: 36;
+          margin-start: 24;
+          margin-end: 24;
+          margin-bottom: 24;
+
+          Gtk.Stack stack {
+            transition-type: crossfade;
+            vhomogeneous: false;
+            hhomogeneous: false;
+            vexpand: true;
+            valign: center;
+
+            Gtk.StackPage {
+              name: "qr";
+
+              child: Adw.Clamp {
+                maximum-size: 760;
+
+                child: Gtk.Box {
+                  orientation: vertical;
+                  spacing: 36;
+
+                  Gtk.Box qr_columns {
+                    spacing: 48;
+                    halign: center;
+
+                    Gtk.Box qr_steps {
+                      orientation: vertical;
+                      spacing: 24;
+                      valign: center;
+                      width-request: 300;
+
+                      Gtk.Label {
+                        styles [
+                          "title-1",
+                        ]
+
+                        label: _("Steps to Link");
+                        wrap: true;
+                        xalign: 0;
+                      }
+
+                      Gtk.Grid {
+                        row-spacing: 18;
+                        column-spacing: 12;
+
+                        Gtk.Label {
+                          styles [
+                            "title-4",
+                            "accent",
+                            "numeric",
+                          ]
+
+                          label: "1";
+                          valign: start;
+
+                          layout {
+                            column: 0;
+                            row: 0;
+                          }
+                        }
+
+                        Gtk.Label {
+                          label: _("Open WhatsApp on your phone");
+                          wrap: true;
+                          width-chars: 24;
+                          max-width-chars: 40;
+                          xalign: 0;
+
+                          layout {
+                            column: 1;
+                            row: 0;
+                          }
+                        }
+
+                        Gtk.Label {
+                          styles [
+                            "title-4",
+                            "accent",
+                            "numeric",
+                          ]
+
+                          label: "2";
+                          valign: start;
+
+                          layout {
+                            column: 0;
+                            row: 1;
+                          }
+                        }
+
+                        Gtk.Label {
+                          label: _("On Android tap Menu, on iPhone tap Settings");
+                          wrap: true;
+                          width-chars: 24;
+                          max-width-chars: 40;
+                          xalign: 0;
+
+                          layout {
+                            column: 1;
+                            row: 1;
+                          }
+                        }
+
+                        Gtk.Label {
+                          styles [
+                            "title-4",
+                            "accent",
+                            "numeric",
+                          ]
+
+                          label: "3";
+                          valign: start;
+
+                          layout {
+                            column: 0;
+                            row: 2;
+                          }
+                        }
+
+                        Gtk.Label {
+                          label: _("Tap Linked Devices, then Link a Device");
+                          wrap: true;
+                          width-chars: 24;
+                          max-width-chars: 40;
+                          xalign: 0;
+
+                          layout {
+                            column: 1;
+                            row: 2;
+                          }
+                        }
+
+                        Gtk.Label {
+                          styles [
+                            "title-4",
+                            "accent",
+                            "numeric",
+                          ]
+
+                          label: "4";
+                          valign: start;
+
+                          layout {
+                            column: 0;
+                            row: 3;
+                          }
+                        }
+
+                        Gtk.Label {
+                          label: _("Point your phone at this screen to scan the code");
+                          wrap: true;
+                          width-chars: 24;
+                          max-width-chars: 40;
+                          xalign: 0;
+
+                          layout {
+                            column: 1;
+                            row: 3;
+                          }
+                        }
+                      }
+                    }
+
+                    Gtk.Stack qr_stack {
+                      halign: center;
+                      valign: center;
+
+                      Gtk.StackPage {
+                        name: "waiting";
+
+                        child: Adw.Spinner {
+                          width-request: 264;
+                          height-request: 264;
+                        };
+                      }
+
+                      Gtk.StackPage {
+                        name: "code";
+
+                        child: Gtk.Image qr_picture {
+                          styles [
+                            "qr-code",
+                          ]
+
+                          pixel-size: 264;
+                          overflow: hidden;
+                          accessible-role: img;
+
+                          accessibility {
+                            label: _("QR code to link this computer");
+                          }
+                        };
+                      }
+                    }
+                  }
+
+                  Gtk.Button {
+                    styles [
+                      "flat",
+                    ]
+
+                    halign: center;
+                    label: _("Link With _Phone Number");
+                    use-underline: true;
+                    clicked => $on_use_phone_clicked() swapped;
+                  }
+                };
+              };
+            }
+
+            Gtk.StackPage {
+              name: "phone";
+
+              child: Adw.Clamp {
+                maximum-size: 400;
+
+                child: Gtk.Box {
+                  orientation: vertical;
+                  spacing: 24;
+
+                  Gtk.Box {
+                    orientation: vertical;
+                    spacing: 12;
+
+                    Gtk.Label {
+                      styles [
+                        "title-1",
+                      ]
+
+                      label: _("Enter Phone Number");
+                      wrap: true;
+                      justify: center;
+                    }
+
+                    Gtk.Label {
+                      label: _("Enter your phone number with its country code");
+                      wrap: true;
+                      justify: center;
+                    }
+                  }
+
+                  Gtk.ListBox {
+                    styles [
+                      "boxed-list",
+                    ]
+
+                    selection-mode: none;
+
+                    Adw.EntryRow phone_row {
+                      title: _("Phone Number");
+                      input-purpose: phone;
+                      activates-default: true;
+                      entry-activated => $on_get_code_clicked() swapped;
+                      changed => $on_phone_changed() swapped;
+
+                      [prefix]
+                      Gtk.Label {
+                        styles [
+                          "dimmed",
+                        ]
+
+                        label: "+";
+                      }
+                    }
+                  }
+
+                  Gtk.Box {
+                    orientation: vertical;
+                    spacing: 12;
+                    halign: center;
+
+                    Gtk.Button code_button {
+                      styles [
+                        "pill",
+                        "suggested-action",
+                      ]
+
+                      label: _("_Next");
+                      use-underline: true;
+                      sensitive: false;
+                      clicked => $on_get_code_clicked() swapped;
+                    }
+
+                    Gtk.Button {
+                      styles [
+                        "flat",
+                      ]
+
+                      label: _("Link With _QR Code");
+                      use-underline: true;
+                      clicked => $on_use_qr_clicked() swapped;
+                    }
+                  }
+                };
+              };
+            }
+
+            Gtk.StackPage {
+              name: "code";
+
+              child: Adw.Clamp {
+                maximum-size: 760;
+
+                child: Gtk.Box {
+                  orientation: vertical;
+                  spacing: 36;
+
+                  Gtk.Box {
+                    orientation: vertical;
+                    spacing: 12;
+
+                    Gtk.Label {
+                      styles [
+                        "title-1",
+                      ]
+
+                      label: _("Enter Code on Phone");
+                      wrap: true;
+                      justify: center;
+                    }
+
+                    Gtk.Box {
+                      spacing: 6;
+                      halign: center;
+
+                      Gtk.Label number_label {
+                        wrap: true;
+                        justify: center;
+                      }
+
+                      Gtk.Button {
+                        styles [
+                          "flat",
+                          "circular",
+                        ]
+
+                        icon-name: "document-edit-symbolic";
+                        tooltip-text: _("Change Phone Number");
+                        valign: center;
+                        clicked => $on_use_phone_clicked() swapped;
+                      }
+                    }
+                  }
+
+                  Gtk.Stack code_stack {
+                    Gtk.StackPage {
+                      name: "waiting";
+
+                      child: Adw.Spinner {
+                        width-request: 48;
+                        height-request: 48;
+                        halign: center;
+                      };
+                    }
+
+                    Gtk.StackPage {
+                      name: "code";
+
+                      child: Gtk.Box code_box {
+                        spacing: 6;
+                        halign: center;
+
+                        Gtk.Box code_first {
+                          spacing: 6;
+                          halign: center;
+                        }
+
+                        Gtk.Label code_dash {
+                          styles [
+                            "title-1",
+                            "dimmed",
+                          ]
+
+                          label: "–";
+                        }
+
+                        Gtk.Box code_second {
+                          spacing: 6;
+                          halign: center;
+                        }
+                      };
+                    }
+                  }
+
+                  Gtk.Grid {
+                    halign: center;
+                      row-spacing: 18;
+                      column-spacing: 12;
+
+                      Gtk.Label {
+                        styles [
+                          "title-4",
+                          "accent",
+                          "numeric",
+                        ]
+
+                        label: "1";
+                        valign: start;
+
+                        layout {
+                          column: 0;
+                          row: 0;
+                        }
+                      }
+
+                      Gtk.Label {
+                        label: _("Open WhatsApp on your phone");
+                        wrap: true;
+                        width-chars: 24;
+                        max-width-chars: 40;
+                        xalign: 0;
+
+                        layout {
+                          column: 1;
+                          row: 0;
+                        }
+                      }
+
+                      Gtk.Label {
+                        styles [
+                          "title-4",
+                          "accent",
+                          "numeric",
+                        ]
+
+                        label: "2";
+                        valign: start;
+
+                        layout {
+                          column: 0;
+                          row: 1;
+                        }
+                      }
+
+                      Gtk.Label {
+                        label: _("On Android tap Menu, on iPhone tap Settings");
+                        wrap: true;
+                        width-chars: 24;
+                        max-width-chars: 40;
+                        xalign: 0;
+
+                        layout {
+                          column: 1;
+                          row: 1;
+                        }
+                      }
+
+                      Gtk.Label {
+                        styles [
+                          "title-4",
+                          "accent",
+                          "numeric",
+                        ]
+
+                        label: "3";
+                        valign: start;
+
+                        layout {
+                          column: 0;
+                          row: 2;
+                        }
+                      }
+
+                      Gtk.Label {
+                        label: _("Tap Linked Devices, then Link a Device");
+                        wrap: true;
+                        width-chars: 24;
+                        max-width-chars: 40;
+                        xalign: 0;
+
+                        layout {
+                          column: 1;
+                          row: 2;
+                        }
+                      }
+
+                      Gtk.Label {
+                        styles [
+                          "title-4",
+                          "accent",
+                          "numeric",
+                        ]
+
+                        label: "4";
+                        valign: start;
+
+                        layout {
+                          column: 0;
+                          row: 3;
+                        }
+                      }
+
+                      Gtk.Label {
+                        label: _("Tap Link With Phone Number Instead and enter this code");
+                        wrap: true;
+                        width-chars: 24;
+                        max-width-chars: 40;
+                        xalign: 0;
+
+                        layout {
+                          column: 1;
+                          row: 3;
+                        }
+                      }
+                  }
+
+                  Gtk.Button {
+                    styles [
+                      "flat",
+                    ]
+
+                    halign: center;
+                    label: _("Link With _QR Code");
+                    use-underline: true;
+                    clicked => $on_use_qr_clicked() swapped;
+                  }
+                };
+              };
+            }
+          }
+
+          Gtk.Box {
+            orientation: vertical;
+            spacing: 6;
+            halign: center;
+
+            Gtk.Box {
+              styles [
+                "dimmed",
+              ]
+
+              spacing: 6;
+              halign: center;
+
+              Gtk.Image {
+                icon-name: "system-lock-screen-symbolic";
+                pixel-size: 12;
+              }
+
+              Gtk.Label {
+                styles [
+                  "caption",
+                ]
+
+                label: _("Your personal messages are end-to-end encrypted");
+                wrap: true;
+              }
+            }
+
+            Gtk.Label {
+              styles [
+                "caption",
+                "dimmed",
+              ]
+
+              label: _("Conversations is not affiliated with WhatsApp or Meta");
+              wrap: true;
+              justify: center;
+            }
+          }
+        };
+      };
+    };
+  };
+}
+
+menu login_menu {
+  section {
+    item {
+      label: _("_Preferences");
+      action: "app.preferences";
+    }
+
+    item {
+      label: _("_About Conversations");
+      action: "app.about";
+    }
+  }
+}

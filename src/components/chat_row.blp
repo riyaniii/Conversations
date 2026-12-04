@@ -1,0 +1,113 @@
+using Gtk 4.0;
+using Adw 1;
+template $ConversationsChatRow: Gtk.Grid {
+  column-spacing: 12;
+  row-spacing: 4;
+  margin-top: 9;
+  margin-bottom: 9;
+
+  Adw.Avatar avatar {
+    size: 48;
+    show-initials: true;
+    valign: center;
+
+    layout {
+      column: 0;
+      row: 0;
+      row-span: 2;
+    }
+  }
+
+  Gtk.Box {
+    spacing: 6;
+    valign: end;
+
+    layout {
+      column: 1;
+      row: 0;
+    }
+
+    Gtk.Inscription title_label {
+      hexpand: true;
+      xalign: 0;
+      text-overflow: ellipsize_end;
+      nat-chars: 999;
+    }
+
+    Gtk.Image muted_icon {
+      styles [
+        "dimmed",
+      ]
+
+      icon-name: "notifications-disabled-symbolic";
+      tooltip-text: _("Muted");
+      visible: false;
+    }
+
+    Gtk.Image pinned_icon {
+      styles [
+        "dimmed",
+      ]
+
+      icon-name: "view-pin-symbolic";
+      tooltip-text: _("Pinned");
+      visible: false;
+    }
+
+    Gtk.Label time_label {
+      styles [
+        "caption",
+        "dimmed",
+        "numeric",
+      ]
+
+      xalign: 1;
+    }
+  }
+
+  Gtk.Box {
+    spacing: 6;
+    valign: start;
+
+    layout {
+      column: 1;
+      row: 1;
+    }
+
+    Gtk.Image status_icon {
+      styles [
+        "status",
+      ]
+
+      visible: false;
+      pixel-size: 18;
+    }
+
+    Gtk.Inscription preview_label {
+      hexpand: true;
+      xalign: 0;
+      text-overflow: ellipsize_end;
+    }
+
+    Gtk.Image online_icon {
+      styles [
+        "accent",
+      ]
+
+      icon-name: "media-record-symbolic";
+      pixel-size: 10;
+      tooltip-text: _("Online");
+      visible: false;
+    }
+
+    Gtk.Label unread_label {
+      styles [
+        "counter",
+        "numeric",
+      ]
+
+      valign: center;
+      visible: false;
+    }
+  }
+}

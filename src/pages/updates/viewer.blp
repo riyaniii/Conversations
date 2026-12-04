@@ -1,0 +1,239 @@
+using Gtk 4.0;
+using Adw 1;
+
+template $ConversationsStatusViewer: Adw.Bin {
+  focusable: true;
+
+  child: Adw.ToastOverlay toasts {
+    child: Adw.ToolbarView {
+      styles [
+        "status-viewer",
+      ]
+
+      extend-content-to-top-edge: true;
+
+      [top]
+      Gtk.Box {
+        styles [
+          "status-top",
+        ]
+
+        orientation: vertical;
+
+        Gtk.Box segments {
+          margin-top: 8;
+          margin-start: 10;
+          margin-end: 10;
+
+          homogeneous: true;
+          spacing: 4;
+        }
+
+        Adw.HeaderBar {
+          styles [
+            "flat",
+          ]
+
+          show-title: false;
+
+          [start]
+          Gtk.Box {
+            spacing: 10;
+
+            Adw.Avatar avatar {
+              size: 36;
+            }
+
+            Gtk.Box {
+              orientation: vertical;
+              valign: center;
+
+              Gtk.Label name_label {
+                styles [
+                  "heading",
+                ]
+
+                xalign: 0;
+                ellipsize: end;
+              }
+
+              Gtk.Label time_label {
+                styles [
+                  "caption",
+                ]
+
+                xalign: 0;
+                opacity: 0.8;
+              }
+            }
+          }
+
+          [end]
+          Gtk.Button save_button {
+            icon-name: "document-save-symbolic";
+            tooltip-text: _("Save As…");
+            clicked => $on_save_clicked() swapped;
+          }
+
+          [end]
+          Gtk.Button mute_button {
+            icon-name: "audio-volume-high-symbolic";
+            tooltip-text: _("Mute");
+            clicked => $on_mute_clicked() swapped;
+          }
+
+          [end]
+          Gtk.Button pause_button {
+            icon-name: "media-playback-pause-symbolic";
+            tooltip-text: _("Pause");
+            clicked => $on_pause_clicked() swapped;
+          }
+        }
+      }
+
+      content: Gtk.Overlay stage {
+        child: Gtk.Stack stack {
+          transition-type: crossfade;
+          transition-duration: 150;
+
+          Gtk.StackPage {
+            name: "text";
+
+            child: Gtk.Label text_label {
+              styles [
+                "status-text",
+              ]
+
+              wrap: true;
+              wrap-mode: word_char;
+              justify: center;
+              hexpand: true;
+              vexpand: true;
+            };
+          }
+
+          Gtk.StackPage {
+            name: "picture";
+
+            child: Gtk.Picture picture {
+              content-fit: contain;
+            };
+          }
+
+          Gtk.StackPage {
+            name: "loading";
+
+            child: Adw.Spinner {
+              halign: center;
+              valign: center;
+              width-request: 32;
+              height-request: 32;
+            };
+          }
+        };
+
+        [overlay]
+        Gtk.Button previous_button {
+          styles [
+            "osd",
+            "circular",
+          ]
+
+          halign: start;
+          valign: center;
+          margin-start: 12;
+          icon-name: "go-previous-symbolic";
+          tooltip-text: _("Previous");
+          clicked => $on_previous_clicked() swapped;
+        }
+
+        [overlay]
+        Gtk.Button next_button {
+          styles [
+            "osd",
+            "circular",
+          ]
+
+          halign: end;
+          valign: center;
+          margin-end: 12;
+          icon-name: "go-next-symbolic";
+          tooltip-text: _("Next");
+          clicked => $on_next_clicked() swapped;
+        }
+
+        [overlay]
+        Gtk.Label caption_label {
+          styles [
+            "status-caption",
+          ]
+
+          halign: center;
+          valign: end;
+          margin-bottom: 18;
+          margin-start: 24;
+          margin-end: 24;
+          wrap: true;
+          wrap-mode: word_char;
+          justify: center;
+          visible: false;
+        }
+      };
+
+      [bottom]
+      Gtk.Button views_button {
+        styles [
+          "flat",
+        ]
+
+        halign: center;
+        margin-bottom: 6;
+        visible: false;
+        clicked => $on_views_clicked() swapped;
+
+        Adw.ButtonContent views_content {
+          icon-name: "view-reveal-symbolic";
+          label: _("No Views Yet");
+        }
+      }
+
+      [bottom]
+      Gtk.Box reply_bar {
+        margin-top: 10;
+        margin-bottom: 14;
+        margin-start: 12;
+        margin-end: 12;
+
+        orientation: vertical;
+        spacing: 8;
+
+        Gtk.Box reactions {
+          halign: center;
+          spacing: 4;
+        }
+
+        Gtk.Box {
+          spacing: 6;
+
+          Gtk.Entry reply_entry {
+            hexpand: true;
+            placeholder-text: _("Reply…");
+            activate => $on_reply_activated() swapped;
+          }
+
+          Gtk.Button send_button {
+            styles [
+              "suggested-action",
+              "circular",
+            ]
+
+            icon-name: "mail-send-symbolic";
+            tooltip-text: _("Send");
+            sensitive: false;
+            clicked => $on_reply_activated() swapped;
+          }
+        }
+      }
+    };
+  };
+}

@@ -1,0 +1,348 @@
+using Gtk 4.0;
+using Adw 1;
+
+template $ConversationsChatsPage: Adw.Bin {
+  child: Adw.ToolbarView {
+    [top]
+    Adw.HeaderBar {
+      title-widget: Adw.WindowTitle window_title {
+        title: _("Conversations");
+      };
+
+      [end]
+      Gtk.MenuButton menu_button {
+        primary: true;
+        icon-name: "open-menu-symbolic";
+        tooltip-text: _("Main Menu");
+        menu-model: primary_menu;
+      }
+
+      [end]
+      Gtk.ToggleButton search_button {
+        icon-name: "system-search-symbolic";
+        tooltip-text: _("Search");
+      }
+    }
+
+    [top]
+    Gtk.SearchBar search_bar {
+      search-mode-enabled: bind search_button.active bidirectional;
+      key-capture-widget: template;
+
+      child: Adw.Clamp {
+        maximum-size: 400;
+
+        child: Gtk.SearchEntry search_entry {
+          hexpand: true;
+          placeholder-text: _("Search chats and messages");
+          search-changed => $on_search_changed() swapped;
+          activate => $on_search_activate() swapped;
+          stop-search => $on_stop_search() swapped;
+        };
+      };
+    }
+
+    [top]
+    Adw.WrapBox search_kinds_box {
+      visible: bind search_bar.search-mode-enabled;
+      margin-top: 2;
+      margin-bottom: 2;
+      margin-start: 6;
+      margin-end: 6;
+      child-spacing: 6;
+      line-spacing: 6;
+    }
+
+    [top]
+    Adw.Banner banner {}
+
+    [top]
+    Gtk.ScrolledWindow {
+      visible: bind filter_group.visible;
+      vscrollbar-policy: never;
+      hscrollbar-policy: external;
+      margin-start: 12;
+      margin-end: 12;
+      margin-bottom: 6;
+
+      child: Adw.ToggleGroup filter_group {
+        visible: false;
+        halign: start;
+        active-name: "all";
+        notify::active-name => $on_filter_changed() swapped;
+
+        Adw.Toggle {
+          name: "all";
+          label: _("All");
+        }
+
+        Adw.Toggle {
+          name: "unread";
+          label: _("Unread");
+        }
+
+        Adw.Toggle {
+          name: "groups";
+          label: _("Groups");
+        }
+
+        Adw.Toggle {
+          name: "favorites";
+          label: _("Favorites");
+        }
+      };
+    }
+
+    content: Gtk.Overlay {
+      [overlay]
+      Gtk.Button new_chat_button {
+        styles [
+          "suggested-action",
+          "circular",
+          "fab",
+        ]
+
+        margin-top: 18;
+        margin-bottom: 18;
+        margin-start: 18;
+        margin-end: 18;
+
+        halign: end;
+        valign: end;
+        icon-name: "chat-message-new-symbolic";
+        tooltip-text: _("New Chat");
+        action-name: "chats.new-chat";
+      }
+
+      child: Gtk.Stack stack {
+        transition-type: crossfade;
+
+        Gtk.StackPage {
+          name: "loading";
+
+          child: Adw.Spinner {
+            width-request: 32;
+            height-request: 32;
+            halign: center;
+            valign: center;
+          };
+        }
+
+        Gtk.StackPage {
+          name: "empty";
+
+          child: Adw.StatusPage empty_page {
+            styles [
+              "compact",
+            ]
+
+            icon-name: "io.github.riyaniii.Conversations-symbolic";
+            title: _("No Chats");
+          };
+        }
+
+        Gtk.StackPage {
+          name: "list";
+
+          child: Gtk.Box {
+            orientation: vertical;
+
+            Gtk.ListBox archived_list {
+              styles [
+                "navigation-sidebar",
+                "archived-list",
+              ]
+
+              selection-mode: none;
+              visible: false;
+              row-activated => $on_archived_activated() swapped;
+
+              Gtk.ListBoxRow {
+                child: Gtk.Box {
+                  styles [
+                    "archived-row",
+                  ]
+
+                  margin-top: 9;
+                  margin-bottom: 9;
+                  spacing: 12;
+
+                  Gtk.Image {
+                    styles [
+                      "dimmed",
+                    ]
+
+                    icon-name: "archive-symbolic";
+                    width-request: 48;
+                    height-request: 24;
+                  }
+
+                  Gtk.Label {
+                    label: _("Archived");
+                    hexpand: true;
+                    xalign: 0;
+                  }
+
+                  Gtk.Label archived_count {
+                    styles [
+                      "caption",
+                      "dimmed",
+                      "numeric",
+                    ]
+                  }
+                };
+              }
+            }
+
+            Gtk.ScrolledWindow {
+              hscrollbar-policy: never;
+              vexpand: true;
+
+              child: Gtk.ListView list_view {
+                styles [
+                  "navigation-sidebar",
+                ]
+              };
+            }
+          };
+        }
+
+        Gtk.StackPage {
+          name: "search";
+
+          child: Gtk.ScrolledWindow {
+            hscrollbar-policy: never;
+
+            child: Gtk.Box {
+              orientation: vertical;
+
+              Gtk.Label chats_heading {
+                styles [
+                  "heading",
+                  "dimmed",
+                ]
+
+                label: _("Chats");
+                xalign: 0;
+                margin-start: 18;
+                margin-top: 12;
+                margin-bottom: 6;
+              }
+
+              Gtk.ListBox chat_results {
+                styles [
+                  "navigation-sidebar",
+                ]
+
+                row-activated => $on_chat_result_activated() swapped;
+              }
+
+              Gtk.Label messages_heading {
+                styles [
+                  "heading",
+                  "dimmed",
+                ]
+
+                label: _("Messages");
+                xalign: 0;
+                margin-start: 18;
+                margin-top: 12;
+                margin-bottom: 6;
+              }
+
+              Gtk.ListBox message_results {
+                styles [
+                  "navigation-sidebar",
+                ]
+
+                row-activated => $on_message_result_activated() swapped;
+              }
+            };
+          };
+        }
+
+        Gtk.StackPage {
+          name: "no-results";
+
+          child: Adw.StatusPage {
+            styles [
+              "compact",
+            ]
+
+            icon-name: "edit-find-symbolic";
+            title: _("No Results Found");
+            description: _("Try a different search");
+          };
+        }
+      };
+    };
+  };
+}
+
+menu primary_menu {
+  section {
+    item {
+      label: _("_New Chat…");
+      action: "chats.new-chat";
+    }
+
+    item {
+      label: _("_Join Group by Link…");
+      action: "chats.join-link";
+    }
+
+    item {
+      label: _("New _Broadcast…");
+      action: "chats.broadcast";
+    }
+
+    item {
+      label: _("_Starred Messages");
+      action: "chats.starred";
+    }
+
+    item {
+      label: _("_Labels");
+      action: "chats.labels";
+    }
+
+    item {
+      label: _("_Make a Sticker…");
+      action: "chats.make-sticker";
+    }
+
+    item {
+      label: _("Loc_ked Chats");
+      action: "chats.locked";
+    }
+  }
+
+  section {
+    item {
+      label: _("_Preferences");
+      action: "app.preferences";
+    }
+
+    item {
+      label: _("_Keyboard Shortcuts");
+      action: "app.shortcuts";
+    }
+
+    item {
+      label: _("_Support Conversations");
+      action: "app.donate";
+    }
+
+    item {
+      label: _("_About Conversations");
+      action: "app.about";
+    }
+  }
+
+  section {
+    item {
+      label: _("_Quit");
+      action: "app.quit";
+    }
+  }
+}

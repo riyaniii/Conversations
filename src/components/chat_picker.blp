@@ -1,0 +1,87 @@
+using Gtk 4.0;
+using Adw 1;
+
+template $ConversationsChatPicker: Adw.Dialog {
+  content-width: 420;
+  content-height: 600;
+
+  child: Adw.ToolbarView {
+    [top]
+    Adw.HeaderBar {
+      show-start-title-buttons: false;
+      show-end-title-buttons: false;
+
+      [start]
+      Gtk.Button {
+        label: _("_Cancel");
+        use-underline: true;
+        clicked => $on_cancel_clicked() swapped;
+      }
+
+      [end]
+      Gtk.Button done_button {
+        styles [
+          "suggested-action",
+        ]
+
+        use-underline: true;
+        sensitive: false;
+        clicked => $on_done_clicked() swapped;
+      }
+    }
+
+    [top]
+    Gtk.SearchBar {
+      search-mode-enabled: true;
+
+      child: Gtk.SearchEntry search_entry {
+        hexpand: true;
+        placeholder-text: _("Search chats");
+        search-changed => $on_search_changed() swapped;
+      };
+    }
+
+    content: Gtk.ScrolledWindow {
+      hscrollbar-policy: never;
+
+      child: Adw.Clamp {
+        margin-start: 12;
+        margin-end: 12;
+        margin-top: 6;
+        margin-bottom: 12;
+
+        child: Gtk.Box {
+          orientation: vertical;
+          spacing: 18;
+
+          Gtk.ListBox options_list {
+            styles [
+              "boxed-list",
+            ]
+
+            selection-mode: none;
+
+            Adw.EntryRow message_row {
+              title: _("Message");
+              visible: false;
+              changed => $on_message_changed() swapped;
+            }
+
+            Adw.SwitchRow strip_row {
+              title: _("Remove “Forwarded” Label");
+              visible: false;
+            }
+          }
+
+          Gtk.ListBox chats_list {
+            styles [
+              "boxed-list",
+            ]
+
+            selection-mode: none;
+          }
+        };
+      };
+    };
+  };
+}

@@ -1,0 +1,40 @@
+[workspace]
+members = [".", "src/integrations/whatsapp"]
+resolver = "3"
+
+[package]
+name = "conversations"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.98"
+license = "GPL-3.0-or-later"
+
+[dependencies]
+whatsapp = { package = "conversations-whatsapp", path = "src/integrations/whatsapp" }
+gettext-rs = { version = "0.7", features = ["gettext-system"] }
+gtk = { version = "0.11", package = "gtk4", features = ["v4_18"] }
+adw = { version = "0.9", package = "libadwaita", features = ["v1_8"] }
+gio = { version = "0.22", features = ["v2_70"] }
+log = "0.4"
+ring = "0.17"
+serde = "1"
+serde_json = "1"
+env_logger = { version = "0.11", default-features = false, features = ["auto-color", "humantime"] }
+qrcode = { version = "0.14", default-features = false }
+jiff = "0.2"
+unicode-segmentation = "1"
+async-channel = "2.5"
+gst = { package = "gstreamer", version = "0.25" }
+image = { version = "0.25", default-features = false, features = ["jpeg", "png", "webp", "gif"] }
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = true
+
+[profile.dev]
+debug = "line-tables-only"
+
+[profile.dev.package."*"]
+opt-level = 1
+debug = false

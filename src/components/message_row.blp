@@ -1,0 +1,511 @@
+using Gtk 4.0;
+using Adw 1;
+
+template $ConversationsMessageRow: Gtk.Box {
+  styles [
+    "message-row",
+  ]
+
+  spacing: 12;
+  margin-start: 12;
+  margin-end: 12;
+  margin-top: 1;
+  margin-bottom: 1;
+
+  Gtk.Box content {
+    orientation: vertical;
+    spacing: 2;
+    hexpand: true;
+
+    Gtk.Label notice_label {
+      styles [
+        "notice",
+        "caption",
+      ]
+
+      halign: center;
+      wrap: true;
+      justify: center;
+      visible: false;
+    }
+
+    Gtk.Box bubble {
+      styles [
+        "bubble",
+      ]
+
+      orientation: vertical;
+      spacing: 4;
+
+      Gtk.Label sender_label {
+        styles [
+          "heading",
+          "sender",
+        ]
+
+        xalign: 0;
+        ellipsize: end;
+        visible: false;
+      }
+
+      Gtk.Box forwarded_box {
+        styles [
+          "dimmed",
+        ]
+
+        spacing: 4;
+        visible: false;
+
+        Gtk.Image forwarded_icon {
+          icon-name: "mail-forward-symbolic";
+          pixel-size: 12;
+          visible: false;
+        }
+
+        Gtk.Label forwarded_label {
+          styles [
+            "caption",
+          ]
+
+          label: _("Forwarded");
+        }
+      }
+
+      Gtk.Box quote_box {
+        styles [
+          "reply",
+        ]
+
+        visible: false;
+
+        Gtk.Box quote_bar {
+          styles [
+            "quote-bar",
+          ]
+        }
+
+        Gtk.Box {
+          orientation: vertical;
+          hexpand: true;
+          valign: center;
+          spacing: 1;
+          margin-top: 5;
+          margin-bottom: 5;
+
+          Gtk.Label quote_sender {
+            styles [
+              "quote-sender",
+            ]
+
+            xalign: 0;
+            ellipsize: end;
+          }
+
+          Gtk.Label quote_text {
+            styles [
+              "quote-text",
+            ]
+
+            xalign: 0;
+            wrap: true;
+            wrap-mode: word_char;
+            lines: 2;
+            ellipsize: end;
+            max-width-chars: 40;
+          }
+        }
+
+        Gtk.Picture quote_picture {
+          styles [
+            "quote-picture",
+          ]
+
+          content-fit: cover;
+          width-request: 44;
+          height-request: 44;
+          valign: center;
+          margin-top: 5;
+          margin-bottom: 5;
+          visible: false;
+        }
+      }
+
+      Gtk.Overlay media_overlay {
+        visible: false;
+        halign: start;
+
+        Adw.Clamp media_clamp {
+          child: Gtk.Picture picture {
+            styles [
+              "media",
+            ]
+
+            content-fit: cover;
+            can-shrink: true;
+          };
+        }
+
+        [overlay]
+        Gtk.Button media_button {
+          styles [
+            "osd",
+            "circular",
+          ]
+
+          halign: center;
+          valign: center;
+          width-request: 48;
+          height-request: 48;
+          clicked => $on_media_clicked() swapped;
+        }
+
+        [overlay]
+        Gtk.Box media_indicators {
+          styles [
+            "osd-indicators",
+            "caption",
+            "numeric",
+          ]
+
+          halign: end;
+          valign: end;
+          margin-end: 6;
+          margin-bottom: 6;
+          spacing: 4;
+          visible: false;
+
+          Gtk.Label media_time_label {}
+
+          Gtk.Image media_status_icon {
+            styles [
+              "status",
+            ]
+
+            pixel-size: 16;
+          }
+        }
+
+        [overlay]
+        Gtk.Label media_duration {
+          styles [
+            "numeric",
+            "osd-indicators",
+            "caption",
+          ]
+
+          halign: start;
+          valign: end;
+          margin-start: 6;
+          margin-bottom: 6;
+          visible: false;
+        }
+
+        [overlay]
+        Adw.Spinner media_spinner {
+          width-request: 32;
+          height-request: 32;
+          halign: center;
+          valign: center;
+          visible: false;
+        }
+      }
+
+      Gtk.Grid album_grid {
+        styles [
+          "album",
+        ]
+
+        row-spacing: 2;
+        column-spacing: 2;
+        halign: start;
+        visible: false;
+      }
+
+      Gtk.Picture document_preview {
+        styles [
+          "document-preview",
+        ]
+
+        content-fit: cover;
+        can-shrink: true;
+        height-request: 120;
+        visible: false;
+      }
+
+      Gtk.Box link_card {
+        styles [
+          "link-card",
+        ]
+
+        spacing: 10;
+        visible: false;
+
+        Gtk.Picture link_picture {
+          styles [
+            "link-picture",
+          ]
+
+          content-fit: cover;
+          can-shrink: true;
+          width-request: 64;
+          height-request: 64;
+          valign: center;
+        }
+
+        Gtk.Box {
+          orientation: vertical;
+          valign: center;
+          hexpand: true;
+          spacing: 2;
+
+          Gtk.Label link_title {
+            styles [
+              "heading",
+            ]
+
+            xalign: 0;
+            wrap: true;
+            wrap-mode: word_char;
+            lines: 2;
+            ellipsize: end;
+            max-width-chars: 36;
+          }
+
+          Gtk.Label link_description {
+            styles [
+              "dimmed",
+            ]
+
+            xalign: 0;
+            wrap: true;
+            wrap-mode: word_char;
+            lines: 2;
+            ellipsize: end;
+            max-width-chars: 36;
+          }
+
+          Gtk.Label link_site {
+            styles [
+              "dimmed",
+            ]
+
+            xalign: 0;
+            ellipsize: end;
+            max-width-chars: 36;
+          }
+        }
+      }
+
+      Gtk.Box file_box {
+        styles [
+          "file",
+        ]
+
+        spacing: 12;
+        visible: false;
+
+        Gtk.Image file_icon {
+          pixel-size: 32;
+        }
+
+        Gtk.Box {
+          orientation: vertical;
+          valign: center;
+          hexpand: true;
+
+          Gtk.Label file_name {
+            xalign: 0;
+            ellipsize: middle;
+            max-width-chars: 30;
+          }
+
+          Gtk.Label file_details {
+            styles [
+              "caption",
+              "dimmed",
+            ]
+
+            xalign: 0;
+          }
+        }
+
+        Gtk.Button file_button {
+          styles [
+            "flat",
+            "circular",
+          ]
+
+          valign: center;
+          clicked => $on_media_clicked() swapped;
+        }
+      }
+
+      Gtk.Box voice_box {
+        spacing: 6;
+        visible: false;
+
+        Gtk.Button voice_play_button {
+          styles [
+            "circular",
+            "flat",
+          ]
+
+          valign: center;
+          icon-name: "media-playback-start-symbolic";
+          tooltip-text: _("Play");
+          clicked => $on_voice_play_clicked() swapped;
+        }
+
+        Gtk.Box {
+          orientation: vertical;
+          valign: center;
+
+          Gtk.DrawingArea waveform {
+            content-width: 180;
+            content-height: 26;
+          }
+
+          Gtk.Label voice_time_label {
+            styles [
+              "caption",
+              "dimmed",
+              "numeric",
+            ]
+
+            xalign: 0;
+          }
+        }
+
+        Gtk.Button voice_speed_button {
+          styles [
+            "flat",
+            "caption-heading",
+            "voice-speed",
+          ]
+
+          valign: center;
+          tooltip-text: _("Playback Speed");
+          clicked => $on_voice_speed_clicked() swapped;
+        }
+      }
+
+      Gtk.MediaControls audio_controls {
+        visible: false;
+        width-request: 240;
+      }
+
+      Gtk.Box poll_box {
+        styles [
+          "poll",
+        ]
+
+        orientation: vertical;
+        spacing: 2;
+        visible: false;
+      }
+
+      Gtk.Label body_label {
+        styles [
+          "body",
+        ]
+
+        xalign: 0;
+        wrap: true;
+        wrap-mode: word_char;
+        max-width-chars: 60;
+        use-markup: true;
+        visible: false;
+      }
+
+      Gtk.Label read_more_button {
+        label: _("<a href=\"read-more\">Read more</a>");
+        use-markup: true;
+        halign: start;
+        visible: false;
+        activate-link => $on_read_more_activated() swapped;
+      }
+
+      Gtk.Box buttons_box {
+        styles [
+          "interactive-buttons",
+        ]
+
+        orientation: vertical;
+        spacing: 4;
+        visible: false;
+      }
+
+      Gtk.Box footer {
+        styles [
+          "indicators",
+          "caption",
+          "numeric",
+          "dimmed",
+        ]
+
+        halign: end;
+        spacing: 4;
+
+        Gtk.Image star_icon {
+          styles [
+          ]
+
+          icon-name: "starred-symbolic";
+          pixel-size: 12;
+          tooltip-text: _("Starred");
+          visible: false;
+        }
+
+        Gtk.Label deleted_label {
+          styles [
+            "error",
+          ]
+
+          label: _("Deleted by sender");
+          visible: false;
+        }
+
+        Gtk.Label view_once_label {
+          styles [
+            "accent",
+          ]
+
+          label: _("View once");
+          visible: false;
+        }
+
+        Gtk.Label edited_label {
+          styles [
+          ]
+
+          label: _("Edited");
+          visible: false;
+        }
+
+        Gtk.Label time_label {
+          styles [
+            "numeric",
+          ]
+        }
+
+        Gtk.Image status_icon {
+          styles [
+            "status",
+          ]
+
+          pixel-size: 18;
+          visible: false;
+        }
+      }
+    }
+
+    Gtk.FlowBox reactions_box {
+      margin-top: 2;
+      selection-mode: none;
+      max-children-per-line: 100;
+      column-spacing: 4;
+      row-spacing: 4;
+      visible: false;
+    }
+  }
+}
