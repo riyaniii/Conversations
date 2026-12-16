@@ -2037,7 +2037,10 @@ impl ConversationPage {
         if members.is_empty() {
             return hide();
         }
-        let popover = imp.mention_popover.borrow().clone().unwrap_or_else(|| {
+        // Copy the popover out first so the RefCell is no longer borrowed when
+        // the closure below stores a new one (storing while borrowed panics).
+        let existing = imp.mention_popover.borrow().clone();
+        let popover = existing.unwrap_or_else(|| {
             let popover = gtk::Popover::new();
             popover.set_parent(&*imp.text_view);
             popover.set_autohide(false);
