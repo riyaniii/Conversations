@@ -1,0 +1,4824 @@
+# Brazilian Portuguese translation for Conversations.
+# Copyright (C) 2026 the Conversations authors.
+# This file is distributed under the same license as the Conversations package.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: conversations 0.1.0\n"
+"Report-Msgid-Bugs-To: https://github.com/riyaniii/Conversations/issues\n"
+"POT-Creation-Date: 2026-12-10 12:00+0000\n"
+"PO-Revision-Date: 2026-12-16 12:00+0000\n"
+"Last-Translator: amlkpc\n"
+"Language-Team: Brazilian Portuguese\n"
+"Language: pt_BR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: data/io.github.riyaniii.Conversations.desktop.in:2
+#: data/io.github.riyaniii.Conversations.metainfo.xml.in:7
+#: src/components/window.blp:5 src/components/window.blp:51
+#: src/components/window.blp:100 src/components/window.blp:105
+#: src/pages/chats/page.blp:9 src/pages/chats/page.rs:38
+msgid "Conversations"
+msgstr "Conversas"
+
+#: data/io.github.riyaniii.Conversations.desktop.in:7
+#: data/io.github.riyaniii.Conversations.metainfo.xml.in:8
+msgid "Chat on WhatsApp"
+msgstr "Converse no WhatsApp"
+
+#: data/io.github.riyaniii.Conversations.desktop.in:9
+msgid "whatsapp;chat;messages;messaging;im;"
+msgstr "whatsapp;chat;mensagens;mensageria;im;conversa;"
+
+#: data/io.github.riyaniii.Conversations.desktop.in:16 src/actions.rs:73
+#: src/pages/chats/page.blp:113 src/pages/new_chat/dialog.rs:195
+msgid "New Chat"
+msgstr "Nova conversa"
+
+#: data/io.github.riyaniii.Conversations.desktop.in:20 src/actions.rs:195
+#: src/components/window.blp:140 src/pages/calls/page.blp:9
+#: src/pages/preferences/dialog.blp:277
+msgid "Calls"
+msgstr "Chamadas"
+
+#: data/io.github.riyaniii.Conversations.gschema.xml:6
+msgid "Window width"
+msgstr "Largura da janela"
+
+#: data/io.github.riyaniii.Conversations.gschema.xml:10
+msgid "Window height"
+msgstr "Altura da janela"
+
+#: data/io.github.riyaniii.Conversations.gschema.xml:14
+msgid "Window maximized"
+msgstr "Janela maximizada"
+
+#: data/io.github.riyaniii.Conversations.gschema.xml:18
+msgid "Run in the background"
+msgstr "Executar em segundo plano"
+
+#: data/io.github.riyaniii.Conversations.gschema.xml:19
+msgid "Keep receiving messages and notifications after the window is closed."
+msgstr "Continue recebendo mensagens e notificações depois que a janela for fechada."
+
+#: data/io.github.riyaniii.Conversations.gschema.xml:23
+msgid "Run on startup"
+msgstr "Executar ao iniciar"
+
+#: data/io.github.riyaniii.Conversations.gschema.xml:24
+msgid "Start in the background when you log in."
+msgstr "Inicia em segundo plano quando você entra na sessão."
+
+#: data/io.github.riyaniii.Conversations.gschema.xml:28
+msgid "Enter sends messages"
+msgstr "Enter envia mensagens"
+
+#: data/io.github.riyaniii.Conversations.gschema.xml:29
+msgid ""
+"Send with Enter and start a new line with Shift+Enter. When off, Ctrl+Enter "
+"sends."
+msgstr "Envie com Enter e comece uma nova linha com Shift+Enter. Quando desativado, Ctrl+Enter envia."
+
+#: data/io.github.riyaniii.Conversations.gschema.xml:33
+msgid "Read receipts"
+msgstr "Confirmações de leitura"
+
+#: data/io.github.riyaniii.Conversations.gschema.xml:34
+msgid "Let people see when you have read their messages."
+msgstr "Permita que as pessoas vejam quando você leu as mensagens delas."
+
+#: data/io.github.riyaniii.Conversations.gschema.xml:38
+msgid "Typing indicator"
+msgstr "Indicador de digitação"
+
+#: data/io.github.riyaniii.Conversations.gschema.xml:39
+msgid "Let people see when you are typing."
+msgstr "Permita que as pessoas vejam quando você está digitando."
+
+#: data/io.github.riyaniii.Conversations.gschema.xml:43
+#: src/pages/chat_info/dialog.blp:145 src/pages/preferences/dialog.blp:55
+#: src/pages/preferences/dialog.blp:58 src/pages/preferences/dialog.blp:257
+msgid "Notifications"
+msgstr "Notificações"
+
+#: data/io.github.riyaniii.Conversations.gschema.xml:44
+msgid "Show a notification for new messages in chats that are not muted."
+msgstr "Mostra uma notificação para novas mensagens em conversas que não estão silenciadas."
+
+#: data/io.github.riyaniii.Conversations.gschema.xml:48
+msgid "Map previews"
+msgstr "Pré-visualizações de mapa"
+
+#: data/io.github.riyaniii.Conversations.gschema.xml:49
+msgid ""
+"Load map pictures from OpenStreetMap for shared locations that came without "
+"one."
+msgstr "Carrega imagens de mapa do OpenStreetMap para locais compartilhados que vieram sem imagem."
+
+#: data/io.github.riyaniii.Conversations.gschema.xml:53
+msgid "Reaction notifications"
+msgstr "Notificações de reações"
+
+#: data/io.github.riyaniii.Conversations.gschema.xml:54
+msgid "Notify when someone reacts to your messages."
+msgstr "Notifica quando alguém reage às suas mensagens."
+
+#: data/io.github.riyaniii.Conversations.gschema.xml:58
+msgid "Notification previews"
+msgstr "Pré-visualização nas notificações"
+
+#: data/io.github.riyaniii.Conversations.gschema.xml:59
+msgid "Show the sender and the message in notifications."
+msgstr "Mostra o remetente e a mensagem nas notificações."
+
+#: data/io.github.riyaniii.Conversations.gschema.xml:63
+msgid "Download media automatically"
+msgstr "Baixar mídia automaticamente"
+
+#: data/io.github.riyaniii.Conversations.gschema.xml:64
+msgid "Download photos as they arrive instead of when they are opened."
+msgstr "Baixa fotos assim que chegam, em vez de quando são abertas."
+
+#: data/io.github.riyaniii.Conversations.gschema.xml:68
+msgid "GIPHY API key"
+msgstr "Chave de API do GIPHY"
+
+#: data/io.github.riyaniii.Conversations.gschema.xml:69
+msgid ""
+"The key GIF search uses. GIPHY gives one for free at developers.giphy.com."
+msgstr "A chave usada pela busca de GIFs. O GIPHY fornece uma gratuitamente em developers.giphy.com."
+
+#: data/io.github.riyaniii.Conversations.gschema.xml:73
+msgid "Proxy"
+msgstr "Proxy"
+
+#: data/io.github.riyaniii.Conversations.gschema.xml:74
+msgid ""
+"A socks5:// or http:// proxy for the WhatsApp connection, or empty for none."
+msgstr "Um proxy socks5:// ou http:// para a conexão do WhatsApp, ou vazio para nenhum."
+
+#: data/io.github.riyaniii.Conversations.gschema.xml:78
+msgid "Download folder"
+msgstr "Pasta de downloads"
+
+#: data/io.github.riyaniii.Conversations.gschema.xml:79
+msgid "Where downloaded files are kept, or empty for the app's own folder."
+msgstr "Onde os arquivos baixados são mantidos, ou vazio para a própria pasta do aplicativo."
+
+#: data/io.github.riyaniii.Conversations.gschema.xml:83
+msgid "App lock"
+msgstr "Bloqueio do aplicativo"
+
+#: data/io.github.riyaniii.Conversations.gschema.xml:84
+msgid "The app lock code as salt$hash (PBKDF2-HMAC-SHA256), or empty when off."
+msgstr "O código de bloqueio do aplicativo como salt$hash (PBKDF2-HMAC-SHA256), ou vazio quando desativado."
+
+#: data/io.github.riyaniii.Conversations.gschema.xml:92
+msgid "App lock kind"
+msgstr "Tipo de bloqueio do aplicativo"
+
+#: data/io.github.riyaniii.Conversations.gschema.xml:97
+msgid "Lock after"
+msgstr "Bloquear após"
+
+#: data/io.github.riyaniii.Conversations.gschema.xml:98
+msgid ""
+"Minutes away from the window before the app locks again; 0 locks only at "
+"start."
+msgstr "Minutos longe da janela antes de o aplicativo bloquear novamente; 0 bloqueia apenas ao iniciar."
+
+#: data/io.github.riyaniii.Conversations.gschema.xml:102
+msgid "Alert when messages are deleted"
+msgstr "Alertar quando mensagens forem apagadas"
+
+#: data/io.github.riyaniii.Conversations.gschema.xml:103
+msgid ""
+"Notify when someone deletes a message that was kept because Keep Deleted "
+"Messages is on."
+msgstr "Notifica quando alguém apaga uma mensagem que foi mantida porque \"Manter mensagens apagadas\" está ativado."
+
+#: data/io.github.riyaniii.Conversations.gschema.xml:107
+msgid "Quick reactions"
+msgstr "Reações rápidas"
+
+#: data/io.github.riyaniii.Conversations.gschema.xml:108
+msgid "The reactions offered at the top of a message's menu."
+msgstr "As reações oferecidas no topo do menu de uma mensagem."
+
+#: data/io.github.riyaniii.Conversations.gschema.xml:112
+msgid "Stamp copied messages"
+msgstr "Carimbar mensagens copiadas"
+
+#: data/io.github.riyaniii.Conversations.gschema.xml:113
+msgid "Copy messages with their time and sender, as \"[time] Name: text\"."
+msgstr "Copia mensagens com o horário e o remetente, como \"[horário] Nome: texto\"."
+
+#: data/io.github.riyaniii.Conversations.gschema.xml:117
+msgid "Keep chats archived"
+msgstr "Manter conversas arquivadas"
+
+#: data/io.github.riyaniii.Conversations.gschema.xml:118
+msgid ""
+"Archived chats stay archived when new messages arrive. Your phone's own "
+"setting wins once it has sent one."
+msgstr "Conversas arquivadas permanecem arquivadas quando novas mensagens chegam. A configuração do seu telefone prevalece assim que ele enviar uma."
+
+#: data/io.github.riyaniii.Conversations.gschema.xml:122
+msgid "Get older messages from the phone"
+msgstr "Obter mensagens antigas do telefone"
+
+#: data/io.github.riyaniii.Conversations.gschema.xml:123
+msgid ""
+"Ask the phone for older history in the background, starting with the open "
+"chat."
+msgstr "Pede ao telefone o histórico mais antigo em segundo plano, começando pela conversa aberta."
+
+#: data/io.github.riyaniii.Conversations.gschema.xml:127
+msgid "Notification sound"
+msgstr "Som de notificação"
+
+#: data/io.github.riyaniii.Conversations.gschema.xml:128
+msgid "\"receive\", \"alert\", \"none\", or the path of a sound file."
+msgstr "\"receive\", \"alert\", \"none\" ou o caminho de um arquivo de som."
+
+#: data/io.github.riyaniii.Conversations.gschema.xml:132
+msgid "Last chat"
+msgstr "Última conversa"
+
+#: data/io.github.riyaniii.Conversations.gschema.xml:133
+msgid "The chat that was open last, reopened at startup on wide windows."
+msgstr "A conversa que estava aberta por último, reaberta na inicialização em janelas largas."
+
+#: data/io.github.riyaniii.Conversations.gschema.xml:137
+msgid "Donation reminder last shown"
+msgstr "Última exibição do lembrete de doação"
+
+#: data/io.github.riyaniii.Conversations.gschema.xml:138
+msgid ""
+"When the donation dialog was last shown, in seconds since 1970. It is shown "
+"again after 30 days."
+msgstr "Quando a caixa de diálogo de doação foi exibida pela última vez, em segundos desde 1970. Ela é exibida novamente após 30 dias."
+
+#: data/io.github.riyaniii.Conversations.metainfo.xml.in:10
+msgid ""
+"Conversations is an unofficial WhatsApp client for GNOME. It links to your "
+"phone like WhatsApp Web, and keeps your chats in an encrypted archive on "
+"your computer."
+msgstr "O Conversas é um cliente não oficial do WhatsApp para GNOME. Ele se vincula ao seu telefone como o WhatsApp Web e mantém suas conversas em um arquivo criptografado no seu computador."
+
+#: data/io.github.riyaniii.Conversations.metainfo.xml.in:12
+msgid "A libadwaita interface that works on desktops, tablets and phones"
+msgstr "Uma interface libadwaita que funciona em desktops, tablets e telefones"
+
+#: data/io.github.riyaniii.Conversations.metainfo.xml.in:13
+msgid "Link with a QR code or a pairing code"
+msgstr "Vincule com um código QR ou um código de pareamento"
+
+#: data/io.github.riyaniii.Conversations.metainfo.xml.in:14
+msgid "Replies, reactions, edits and deleting messages"
+msgstr "Respostas, reações, edições e exclusão de mensagens"
+
+#: data/io.github.riyaniii.Conversations.metainfo.xml.in:15
+msgid "Photos, videos and files"
+msgstr "Fotos, vídeos e arquivos"
+
+#: data/io.github.riyaniii.Conversations.metainfo.xml.in:16
+msgid "Groups, pinned, archived and muted chats"
+msgstr "Grupos e conversas fixadas, arquivadas e silenciadas"
+
+#: data/io.github.riyaniii.Conversations.metainfo.xml.in:17
+msgid "Search through all of your messages"
+msgstr "Pesquise em todas as suas mensagens"
+
+#: data/io.github.riyaniii.Conversations.metainfo.xml.in:18
+msgid "Notifications, even while the window is closed"
+msgstr "Notificações, mesmo quando a janela estiver fechada"
+
+#: data/io.github.riyaniii.Conversations.metainfo.xml.in:20
+msgid "Conversations is not made by or affiliated with WhatsApp or Meta."
+msgstr "O Conversas não é feito nem afiliado ao WhatsApp ou à Meta."
+
+#: data/io.github.riyaniii.Conversations.metainfo.xml.in:56
+msgid "First release."
+msgstr "Primeira versão."
+
+#: src/actions.rs:32 src/pages/updates/page.rs:175
+msgid "_Unmute"
+msgstr "_Reativar som"
+
+#: src/actions.rs:35
+msgid "For 8 _Hours"
+msgstr "Por 8 _horas"
+
+#: src/actions.rs:36
+msgid "For a _Week"
+msgstr "Por uma _semana"
+
+#: src/actions.rs:37
+msgid "_Always"
+msgstr "_Sempre"
+
+#: src/actions.rs:61
+msgid "Start Video Call?"
+msgstr "Iniciar videochamada?"
+
+#: src/actions.rs:61
+msgid "Start Voice Call?"
+msgstr "Iniciar chamada de voz?"
+
+#: src/actions.rs:62
+#, rust-format
+msgid "Call {}"
+msgstr "Ligar para {}"
+
+#: src/actions.rs:63 src/actions.rs:84 src/actions.rs:129 src/actions.rs:299
+#: src/components/attachments.rs:33 src/components/chat_picker.blp:16
+#: src/components/chat_picker.rs:186 src/components/picture_editor.rs:92
+#: src/components/window.rs:108 src/pages/calls/page.rs:194
+#: src/pages/chat_info/dialog.rs:301 src/pages/chat_info/dialog.rs:327
+#: src/pages/chat_info/dialog.rs:795 src/pages/chat_info/dialog.rs:851
+#: src/pages/chat_info/dialog.rs:892 src/pages/chat_info/dialog.rs:904
+#: src/pages/chats/page.rs:655 src/pages/chats/page.rs:989
+#: src/pages/communities/page.rs:255 src/pages/conversation/page.blp:26
+#: src/pages/conversation/page.rs:1196 src/pages/conversation/page.rs:2239
+#: src/pages/conversation/page.rs:2336 src/pages/conversation/page.rs:2385
+#: src/pages/conversation/page.rs:2602 src/pages/new_chat/dialog.rs:384
+#: src/pages/new_chat/dialog.rs:417 src/pages/preferences/dialog.rs:202
+#: src/pages/preferences/dialog.rs:709 src/pages/preferences/dialog.rs:762
+#: src/pages/preferences/dialog.rs:834 src/pages/sticker_packs.rs:159
+#: src/pages/sticker_packs.rs:182
+#: src/pages/updates/composer/media_status.rs:339
+#: src/pages/updates/privacy.rs:111
+msgid "_Cancel"
+msgstr "_Cancelar"
+
+#: src/actions.rs:63
+msgid "_Call"
+msgstr "_Ligar"
+
+#: src/actions.rs:74
+msgid "Enter a phone number with its country code, or a username"
+msgstr "Digite um número de telefone com o código do país ou um nome de usuário"
+
+#: src/actions.rs:80 src/pages/new_chat/dialog.rs:121
+msgid "Phone Number or Username"
+msgstr "Número de telefone ou nome de usuário"
+
+#: src/actions.rs:84 src/actions.rs:129
+msgid "_Open Chat"
+msgstr "_Abrir conversa"
+
+#: src/actions.rs:101
+msgid "That is not a phone number or a username"
+msgstr "Isso não é um número de telefone nem um nome de usuário"
+
+#: src/actions.rs:117
+msgid "Username Key Needed"
+msgstr "Chave de nome de usuário necessária"
+
+#: src/actions.rs:118
+#, rust-format
+msgid "@{} only accepts new chats from people who know their username key"
+msgstr "@{} só aceita novas conversas de pessoas que conhecem a chave de nome de usuário dele(a)"
+
+#: src/actions.rs:124 src/pages/preferences/dialog.blp:548
+msgid "Username Key"
+msgstr "Chave de nome de usuário"
+
+#: src/actions.rs:146
+#, rust-format
+msgid "Sending to {} chats, a few seconds apart"
+msgstr "Enviando para {} conversas, com alguns segundos de intervalo"
+
+#: src/actions.rs:156
+#, rust-format
+msgid "Forwarded to {} chats"
+msgstr "Encaminhado para {} conversas"
+
+#: src/actions.rs:169
+#, rust-format
+msgid "Privacy for {}"
+msgstr "Privacidade para {}"
+
+#: src/actions.rs:173
+msgid "These override the Extras settings for this chat only."
+msgstr "Estas configurações substituem as do Extras apenas para esta conversa."
+
+#: src/actions.rs:182 src/pages/preferences/dialog.blp:208
+msgid "Ghost Mode"
+msgstr "Modo fantasma"
+
+#: src/actions.rs:182
+msgid "Hide everything below from this chat"
+msgstr "Oculta tudo abaixo desta conversa"
+
+#: src/actions.rs:183
+msgid "Hide Read Receipts"
+msgstr "Ocultar confirmações de leitura"
+
+#: src/actions.rs:184
+msgid "Hide Typing and Recording"
+msgstr "Ocultar digitação e gravação"
+
+#: src/actions.rs:185
+msgid "Hide Status Views"
+msgstr "Ocultar visualizações de status"
+
+#: src/actions.rs:187 src/pages/preferences/dialog.blp:246
+msgid "Keep View Once Media"
+msgstr "Manter mídia de visualização única"
+
+#: src/actions.rs:197
+msgid "Allow"
+msgstr "Permitir"
+
+#: src/actions.rs:198
+msgid "Reject"
+msgstr "Rejeitar"
+
+#: src/actions.rs:199
+msgid "Silence"
+msgstr "Silenciar"
+
+#: src/actions.rs:208 src/pages/chat_info/dialog.blp:190
+msgid "Notify When Online"
+msgstr "Notificar quando estiver online"
+
+#: src/actions.rs:284
+#, rust-format
+msgid "Reminder set for {}"
+msgstr "Lembrete definido para {}"
+
+#: src/actions.rs:292
+msgid "This message will be sent to WhatsApp. The sender is not notified."
+msgstr "Esta mensagem será enviada ao WhatsApp. O remetente não será notificado."
+
+#: src/actions.rs:294
+msgid ""
+"The most recent message in this group will be sent to WhatsApp. No one in "
+"the group is notified."
+msgstr "A mensagem mais recente deste grupo será enviada ao WhatsApp. Ninguém no grupo será notificado."
+
+#: src/actions.rs:296
+msgid ""
+"The most recent message from this contact will be sent to WhatsApp. They are "
+"not notified."
+msgstr "A mensagem mais recente deste contato será enviada ao WhatsApp. O contato não será notificado."
+
+#: src/actions.rs:298
+msgid "Report to WhatsApp?"
+msgstr "Denunciar ao WhatsApp?"
+
+#: src/actions.rs:302
+msgid "Report and _Leave"
+msgstr "Denunciar e _sair"
+
+#: src/actions.rs:304
+msgid "Report and _Block"
+msgstr "Denunciar e _bloquear"
+
+#: src/actions.rs:306
+msgid "_Report"
+msgstr "_Denunciar"
+
+#: src/application.rs:69
+msgid "Start without opening a window"
+msgstr "Iniciar sem abrir uma janela"
+
+#: src/application.rs:419 src/components/call_dialog.rs:429
+msgid "Incoming Video Call"
+msgstr "Videochamada recebida"
+
+#: src/application.rs:419 src/components/call_dialog.rs:430
+msgid "Incoming Voice Call"
+msgstr "Chamada de voz recebida"
+
+#: src/application.rs:426 src/components/call_dialog.blp:148
+#: src/components/call_dialog.blp:157
+msgid "Decline"
+msgstr "Recusar"
+
+#: src/application.rs:427 src/components/call_dialog.blp:174
+msgid "Answer"
+msgstr "Atender"
+
+#: src/application.rs:524
+msgid "New Message"
+msgstr "Nova mensagem"
+
+#: src/application.rs:538 src/inline_reply.rs:87
+msgid "Mark as Read"
+msgstr "Marcar como lida"
+
+#: src/application.rs:553
+msgid "A call is in progress"
+msgstr "Uma chamada está em andamento"
+
+#: src/application.rs:573
+#, rust-format
+msgid "{} unread chat"
+msgid_plural "{} unread chats"
+msgstr[0] "{} conversa não lida"
+msgstr[1] "{} conversas não lidas"
+
+#: src/application.rs:575
+msgid "Connected"
+msgstr "Conectado"
+
+#: src/application.rs:576 src/components/call_dialog.rs:431
+#: src/pages/chats/page.rs:740
+msgid "Connecting…"
+msgstr "Conectando…"
+
+#: src/application.rs:577
+msgid "Waiting for network"
+msgstr "Aguardando rede"
+
+#: src/application.rs:578
+msgid "Not linked to WhatsApp"
+msgstr "Não vinculado ao WhatsApp"
+
+#: src/application.rs:579
+msgid "Could not open your chats"
+msgstr "Não foi possível abrir suas conversas"
+
+#: src/application.rs:613
+msgid "New Reaction"
+msgstr "Nova reação"
+
+#: src/application.rs:621
+#, rust-format
+msgid "Reacted {emoji} to your message"
+msgstr "Reagiu com {emoji} à sua mensagem"
+
+#: src/application.rs:623
+#, rust-format
+msgid "Reacted {emoji} to: {text}"
+msgstr "Reagiu com {emoji} a: {text}"
+
+#: src/application.rs:679
+msgid "translator-credits"
+msgstr "amlkpc"
+
+#: src/application.rs:681 src/components/donate.blp:59
+msgid "Buy Me a Coffee"
+msgstr "Pague-me um café"
+
+#: src/application.rs:682
+msgid "A home for your shows."
+msgstr "Um lar para suas séries."
+
+#: src/application.rs:683
+msgid "Read and discover comics."
+msgstr "Leia e descubra quadrinhos."
+
+#: src/background.rs:19
+msgid "Receive messages and calls while the window is closed"
+msgstr "Receba mensagens e chamadas enquanto a janela estiver fechada"
+
+#: src/components/attachments.rs:35 src/components/chat_picker.rs:104
+#: src/pages/conversation/page.rs:2208 src/pages/conversation/page.rs:2239
+#: src/pages/conversation/page.rs:2336 src/pages/conversation/page.rs:2385
+#: src/pages/conversation/sharing.rs:120
+msgid "_Send"
+msgstr "_Enviar"
+
+#: src/components/attachments.rs:49
+msgid "Caption"
+msgstr "Legenda"
+
+#: src/components/attachments.rs:53
+msgid "View Once"
+msgstr "Visualização única"
+
+#: src/components/attachments.rs:54
+msgid "The photo or video can be opened only once"
+msgstr "A foto ou o vídeo pode ser aberto apenas uma vez"
+
+#: src/components/attachments.rs:82
+#, rust-format
+msgid "Send {} File"
+msgid_plural "Send {} Files"
+msgstr[0] "Enviar {} arquivo"
+msgstr[1] "Enviar {} arquivos"
+
+#: src/components/attachments.rs:111
+#: src/pages/updates/composer/media_status.rs:219
+msgid "Crop and Rotate"
+msgstr "Cortar e girar"
+
+#: src/components/attachments.rs:129
+msgid "Remove"
+msgstr "Remover"
+
+#: src/components/call_dialog.blp:7 src/pages/conversation/sharing.rs:70
+msgid "Call"
+msgstr "Ligar"
+
+#: src/components/call_dialog.blp:22
+msgid "Add People"
+msgstr "Adicionar pessoas"
+
+#: src/components/call_dialog.blp:87 src/components/window.blp:79
+msgid "End-to-end encrypted"
+msgstr "Criptografia de ponta a ponta"
+
+#: src/components/call_dialog.blp:183
+msgid "Accept"
+msgstr "Aceitar"
+
+#: src/components/call_dialog.blp:212
+msgid "Devices"
+msgstr "Dispositivos"
+
+#: src/components/call_dialog.blp:221 src/pages/chats/page.rs:773
+msgid "Audio"
+msgstr "Áudio"
+
+#: src/components/call_dialog.blp:237 src/components/call_dialog.blp:246
+#: src/components/video_player.rs:61 src/pages/updates/viewer.blp:81
+#: src/pages/updates/viewer.rs:635
+msgid "Mute"
+msgstr "Silenciar"
+
+#: src/components/call_dialog.blp:262 src/components/call_dialog.blp:271
+#: src/components/call_dialog.rs:257
+msgid "Camera"
+msgstr "Câmera"
+
+#: src/components/call_dialog.blp:287
+msgid "Share Screen"
+msgstr "Compartilhar tela"
+
+#: src/components/call_dialog.blp:296
+msgid "Share"
+msgstr "Compartilhar"
+
+#: src/components/call_dialog.blp:312
+msgid "Raise Hand"
+msgstr "Levantar a mão"
+
+#: src/components/call_dialog.blp:322
+msgid "Raise"
+msgstr "Levantar"
+
+#: src/components/call_dialog.blp:338 src/components/call_dialog.blp:348
+msgid "React"
+msgstr "Reagir"
+
+#: src/components/call_dialog.blp:365
+msgid "Hang Up"
+msgstr "Desligar"
+
+#: src/components/call_dialog.blp:374
+msgid "End"
+msgstr "Encerrar"
+
+#: src/components/call_dialog.rs:90
+msgid "Add to Call"
+msgstr "Adicionar à chamada"
+
+#: src/components/call_dialog.rs:90 src/pages/chat_info/members.rs:178
+#: src/pages/updates/composer/media_status.rs:339
+msgid "_Add"
+msgstr "_Adicionar"
+
+#: src/components/call_dialog.rs:244
+msgid "System Default"
+msgstr "Padrão do sistema"
+
+#: src/components/call_dialog.rs:254
+msgid "Microphone"
+msgstr "Microfone"
+
+#: src/components/call_dialog.rs:255
+msgid "Speaker"
+msgstr "Alto-falante"
+
+#: src/components/call_dialog.rs:403
+msgid "Not joined yet"
+msgstr "Ainda não entrou"
+
+#: src/components/call_dialog.rs:405
+msgid "Camera on"
+msgstr "Câmera ligada"
+
+#: src/components/call_dialog.rs:418
+msgid "Calling…"
+msgstr "Chamando…"
+
+#: src/components/call_dialog.rs:419
+msgid "Ringing…"
+msgstr "Tocando…"
+
+#: src/components/call_dialog.rs:424
+#, rust-format
+msgid "{} is inviting you to a video call"
+msgstr "{} está convidando você para uma videochamada"
+
+#: src/components/call_dialog.rs:426
+#, rust-format
+msgid "{} is inviting you to a voice call"
+msgstr "{} está convidando você para uma chamada de voz"
+
+#: src/components/call_dialog.rs:438
+#, rust-format
+msgid "{} in call"
+msgstr "{} na chamada"
+
+#: src/components/call_dialog.rs:443
+msgid "Call Ended"
+msgstr "Chamada encerrada"
+
+#: src/components/call_dialog.rs:444
+msgid "Call Failed"
+msgstr "Falha na chamada"
+
+#: src/components/chat_picker.blp:39
+msgid "Search chats"
+msgstr "Pesquisar conversas"
+
+#: src/components/chat_picker.blp:65 src/components/message_row.rs:809
+#: src/pages/calls/info.rs:142 src/pages/conversation/page.blp:386
+msgid "Message"
+msgstr "Mensagem"
+
+#: src/components/chat_picker.blp:71
+msgid "Remove “Forwarded” Label"
+msgstr "Remover rótulo \"Encaminhada\""
+
+#: src/components/chat_picker.rs:96
+msgid "Forward To"
+msgstr "Encaminhar para"
+
+#: src/components/chat_picker.rs:96
+msgid "_Forward"
+msgstr "_Encaminhar"
+
+#: src/components/chat_picker.rs:104
+msgid "Broadcast Message"
+msgstr "Mensagem de transmissão"
+
+#: src/components/chat_picker.rs:116 src/pages/chat_info/dialog.blp:182
+#: src/pages/preferences/dialog.blp:69
+msgid "None"
+msgstr "Nenhum"
+
+#: src/components/chat_picker.rs:119
+msgid "Saved List"
+msgstr "Lista salva"
+
+#: src/components/chat_picker.rs:124
+msgid "Delete This List"
+msgstr "Excluir esta lista"
+
+#: src/components/chat_picker.rs:163
+msgid "Save Recipients as List…"
+msgstr "Salvar destinatários como lista…"
+
+#: src/components/chat_picker.rs:177
+msgid "Save List"
+msgstr "Salvar lista"
+
+#: src/components/chat_picker.rs:179 src/pages/chat_info/dialog.rs:319
+#: src/pages/chat_info/dialog.rs:786 src/pages/chat_info/dialog.rs:841
+#: src/pages/preferences/dialog.blp:516 src/pages/preferences/dialog.blp:529
+#: src/pages/sticker_packs.rs:178
+msgid "Name"
+msgstr "Nome"
+
+#: src/components/chat_picker.rs:186 src/pages/chat_info/dialog.rs:327
+#: src/pages/chat_info/dialog.rs:797 src/pages/chat_info/dialog.rs:853
+#: src/pages/updates/privacy.rs:119
+msgid "_Save"
+msgstr "_Salvar"
+
+#: src/components/chat_picker.rs:201
+msgid "List saved"
+msgstr "Lista salva"
+
+#: src/components/chat_row.blp:43 src/pages/chat_info/dialog.blp:152
+msgid "Muted"
+msgstr "Silenciadas"
+
+#: src/components/chat_row.blp:53
+msgid "Pinned"
+msgstr "Fixadas"
+
+#: src/components/chat_row.blp:99
+msgid "Online"
+msgstr "Online"
+
+#: src/components/chat_row.rs:134 src/pages/chats/page.blp:81
+msgid "Unread"
+msgstr "Não lidas"
+
+#: src/components/donate.blp:5 src/components/donate.blp:35
+msgid "Support Conversations"
+msgstr "Apoie o Conversas"
+
+#: src/components/donate.blp:42
+msgid ""
+"Conversations is made and maintained by a student in their free time. If you "
+"enjoy it, please consider donating, it really helps keep the app going."
+msgstr "O Conversas é feito e mantido por um estudante no tempo livre. Se você gosta dele, considere fazer uma doação — isso realmente ajuda a manter o aplicativo funcionando."
+
+#: src/components/donate.blp:68
+msgid "Maybe Later"
+msgstr "Talvez depois"
+
+#: src/components/media_viewer.blp:16 src/pages/updates/viewer.blp:74
+msgid "Save As…"
+msgstr "Salvar como…"
+
+#: src/components/media_viewer.blp:23
+msgid "Forward…"
+msgstr "Encaminhar…"
+
+#: src/components/media_viewer.blp:30
+msgid "Open With Another App"
+msgstr "Abrir com outro aplicativo"
+
+#: src/components/media_viewer.blp:37 src/components/message_row.rs:1719
+#: src/pages/conversation/page.blp:490
+msgid "Copy"
+msgstr "Copiar"
+
+#: src/components/media_viewer.blp:71 src/pages/updates/viewer.blp:146
+msgid "Previous"
+msgstr "Anterior"
+
+#: src/components/media_viewer.blp:81 src/pages/updates/viewer.blp:161
+msgid "Next"
+msgstr "Próximo"
+
+#: src/components/media_viewer.blp:114
+msgid "Zoom Out"
+msgstr "Diminuir zoom"
+
+#: src/components/media_viewer.blp:124
+msgid "Zoom In"
+msgstr "Aumentar zoom"
+
+#: src/components/media_viewer.blp:136
+msgid "Toggle Zoom"
+msgstr "Alternar zoom"
+
+#: src/components/media_viewer.blp:146
+msgid "Rotate"
+msgstr "Girar"
+
+#: src/components/media_viewer.rs:331 src/components/message_row.rs:500
+#: src/components/message_row.rs:506 src/components/message_row.rs:1982
+#: src/components/message_row.rs:2052 src/integrations/summary.rs:162
+#: src/pages/chat_info/members.rs:46 src/pages/conversation/page.rs:378
+#: src/pages/conversation/page.rs:1139 src/pages/conversation/page.rs:1858
+msgid "You"
+msgstr "Você"
+
+#: src/components/media_viewer.rs:377
+msgid "Original Size"
+msgstr "Tamanho original"
+
+#: src/components/media_viewer.rs:377
+msgid "Best Fit"
+msgstr "Melhor ajuste"
+
+#: src/components/media_viewer.rs:396
+msgid "Only on Your Phone"
+msgstr "Apenas no seu telefone"
+
+#: src/components/media_viewer.rs:502 src/components/message_row.rs:1724
+#: src/pages/conversation/page.rs:387 src/pages/conversation/page.rs:1149
+msgid "Copied"
+msgstr "Copiado"
+
+#: src/components/message_info.rs:12
+msgid "Message Info"
+msgstr "Dados da mensagem"
+
+#: src/components/message_row.blp:70 src/components/message_row.rs:492
+msgid "Forwarded"
+msgstr "Encaminhada"
+
+#: src/components/message_row.blp:355 src/components/message_row.rs:746
+#: src/components/message_row.rs:943 src/components/message_row.rs:1847
+#: src/components/video_player.rs:49 src/components/video_player.rs:105
+#: src/pages/updates/viewer.rs:620
+msgid "Play"
+msgstr "Reproduzir"
+
+#: src/components/message_row.blp:387
+msgid "Playback Speed"
+msgstr "Velocidade de reprodução"
+
+#: src/components/message_row.blp:421
+msgid "<a href=\"read-more\">Read more</a>"
+msgstr "<a href=\"read-more\">Ler mais</a>"
+
+#: src/components/message_row.blp:455
+msgid "Starred"
+msgstr "Favoritas"
+
+#: src/components/message_row.blp:464 src/pages/updates/page.rs:335
+#: src/pages/updates/viewer.rs:396
+msgid "Deleted by sender"
+msgstr "Apagada pelo remetente"
+
+#: src/components/message_row.blp:473 src/components/message_row.rs:1009
+#: src/components/message_row.rs:1013
+msgid "View once"
+msgstr "Visualização única"
+
+#: src/components/message_row.blp:482
+msgid "Kept"
+msgstr "Mantida"
+
+#: src/components/message_row.blp:490
+msgid "Edited"
+msgstr "Editada"
+
+#: src/components/message_row.rs:492
+msgid "Forwarded many times"
+msgstr "Encaminhada muitas vezes"
+
+#: src/components/message_row.rs:672
+msgid "Reveal"
+msgstr "Revelar"
+
+#: src/components/message_row.rs:712
+msgid "Photo"
+msgstr "Foto"
+
+#: src/components/message_row.rs:716 src/pages/calls/info.rs:151
+msgid "Video"
+msgstr "Vídeo"
+
+#: src/components/message_row.rs:764
+#, rust-format
+msgid "{} page"
+msgid_plural "{} pages"
+msgstr[0] "{} página"
+msgstr[1] "{} páginas"
+
+#: src/components/message_row.rs:784 src/pages/conversation/sharing.rs:45
+msgid "Location"
+msgstr "Localização"
+
+#: src/components/message_row.rs:789
+msgid "Sharing ended"
+msgstr "Compartilhamento encerrado"
+
+#: src/components/message_row.rs:791
+#, rust-format
+msgid "Updated {}"
+msgstr "Atualizado {}"
+
+#: src/components/message_row.rs:793
+msgid "Sharing live"
+msgstr "Compartilhando ao vivo"
+
+#: src/components/message_row.rs:798
+msgid "Live Location"
+msgstr "Localização ao vivo"
+
+#: src/components/message_row.rs:805
+msgid "Contact"
+msgstr "Contato"
+
+#: src/components/message_row.rs:813
+msgid "Waiting for this message. This may take a while."
+msgstr "Aguardando esta mensagem. Isso pode demorar um pouco."
+
+#: src/components/message_row.rs:815
+msgid "This message can’t be shown yet"
+msgstr "Esta mensagem ainda não pode ser exibida"
+
+#: src/components/message_row.rs:851 src/components/message_row.rs:853
+#, rust-format
+msgid "{} sticker"
+msgid_plural "{} stickers"
+msgstr[0] "{} figurinha"
+msgstr[1] "{} figurinhas"
+
+#: src/components/message_row.rs:858
+msgid "View Sticker Pack"
+msgstr "Ver pacote de figurinhas"
+
+#: src/components/message_row.rs:863
+msgid "You deleted this message"
+msgstr "Você apagou esta mensagem"
+
+#: src/components/message_row.rs:865
+msgid "This message was deleted"
+msgstr "Esta mensagem foi apagada"
+
+#: src/components/message_row.rs:870
+msgid "View once message. WhatsApp didn’t send it to this device."
+msgstr "Mensagem de visualização única. O WhatsApp não a enviou para este dispositivo."
+
+#: src/components/message_row.rs:872
+msgid "Sharing live location"
+msgstr "Compartilhando localização ao vivo"
+
+#: src/components/message_row.rs:874
+msgid "WhatsApp doesn’t send this kind of message to linked devices"
+msgstr "O WhatsApp não envia este tipo de mensagem para dispositivos vinculados"
+
+#: src/components/message_row.rs:912 src/components/message_row.rs:1844
+#: src/components/message_row.rs:1959
+msgid "Download"
+msgstr "Baixar"
+
+#: src/components/message_row.rs:918 src/components/message_row.rs:1945
+msgid "Only on your phone"
+msgstr "Apenas no seu telefone"
+
+#: src/components/message_row.rs:1011
+msgid "View once · Click to open"
+msgstr "Visualização única · Clique para abrir"
+
+#: src/components/message_row.rs:1019 src/components/message_row.rs:1956
+msgid "Open"
+msgstr "Abrir"
+
+#: src/components/message_row.rs:1041
+msgid "Open in Maps"
+msgstr "Abrir no Mapas"
+
+#: src/components/message_row.rs:1345
+msgid "Select one or more"
+msgstr "Selecione uma ou mais opções"
+
+#: src/components/message_row.rs:1345
+msgid "Select one"
+msgstr "Selecione uma opção"
+
+#: src/components/message_row.rs:1404
+#, rust-format
+msgid "View Votes ({})"
+msgid_plural "View Votes ({})"
+msgstr[0] "Ver votos ({})"
+msgstr[1] "Ver votos ({})"
+
+#: src/components/message_row.rs:1406
+msgid "View Votes"
+msgstr "Ver votos"
+
+#: src/components/message_row.rs:1467
+msgid "Canceled"
+msgstr "Cancelado"
+
+#: src/components/message_row.rs:1472
+msgid "Cancel Event"
+msgstr "Cancelar evento"
+
+#: src/components/message_row.rs:1501
+msgid "Join Call"
+msgstr "Entrar na chamada"
+
+#: src/components/message_row.rs:1508
+msgid "Add to Calendar"
+msgstr "Adicionar ao calendário"
+
+#: src/components/message_row.rs:1534
+#, rust-format
+msgid "{} going"
+msgid_plural "{} going"
+msgstr[0] "{} vai"
+msgstr[1] "{} vão"
+
+#: src/components/message_row.rs:1552
+msgid "Going"
+msgstr "Vou"
+
+#: src/components/message_row.rs:1553
+msgid "Maybe"
+msgstr "Talvez"
+
+#: src/components/message_row.rs:1554
+msgid "Can’t Go"
+msgstr "Não vou"
+
+#: src/components/message_row.rs:1605
+#, rust-format
+msgid "{} item"
+msgid_plural "{} items"
+msgstr[0] "{} item"
+msgstr[1] "{} itens"
+
+#: src/components/message_row.rs:1630
+msgid "View Product"
+msgstr "Ver produto"
+
+#: src/components/message_row.rs:1653
+msgid "WhatsApp group invite"
+msgstr "Convite para grupo do WhatsApp"
+
+#: src/components/message_row.rs:1669
+msgid "View Group"
+msgstr "Ver grupo"
+
+#: src/components/message_row.rs:1774
+msgid "Not available on linked devices"
+msgstr "Não disponível em dispositivos vinculados"
+
+#: src/components/message_row.rs:1784
+msgid "Part of this message isn’t available on linked devices"
+msgstr "Parte desta mensagem não está disponível em dispositivos vinculados"
+
+#: src/components/message_row.rs:1841 src/components/message_row.rs:1949
+#: src/pages/chat_info/media.rs:99
+msgid "Downloading…"
+msgstr "Baixando…"
+
+#: src/components/message_row.rs:1847 src/components/video_player.rs:105
+#: src/pages/updates/viewer.blp:88 src/pages/updates/viewer.rs:620
+msgid "Pause"
+msgstr "Pausar"
+
+#: src/components/message_row.rs:2002
+#, rust-format
+msgid "{name} reacted with {emoji}"
+msgstr "{name} reagiu com {emoji}"
+
+#: src/components/message_row.rs:2003
+#, rust-format
+msgid "{names} reacted with {emoji}"
+msgstr "{names} reagiram com {emoji}"
+
+#: src/components/message_row.rs:2164
+msgid "_Reply"
+msgstr "_Responder"
+
+#: src/components/message_row.rs:2167
+msgid "Reply _Privately"
+msgstr "Responder em _particular"
+
+#: src/components/message_row.rs:2169
+msgid "_Select"
+msgstr "_Selecionar"
+
+#: src/components/message_row.rs:2171
+msgid "_Copy Text"
+msgstr "_Copiar texto"
+
+#: src/components/message_row.rs:2177
+msgid "_Edit"
+msgstr "_Editar"
+
+#: src/components/message_row.rs:2181
+msgid "Edit _History"
+msgstr "_Histórico de edições"
+
+#: src/components/message_row.rs:2184
+msgid "_Save As…"
+msgstr "_Salvar como…"
+
+#: src/components/message_row.rs:2187
+msgid "Add Sticker to _Favorites"
+msgstr "Adicionar figurinha aos _favoritos"
+
+#: src/components/message_row.rs:2190
+msgid "_Forward…"
+msgstr "_Encaminhar…"
+
+#: src/components/message_row.rs:2193
+msgid "Uns_tar"
+msgstr "Remover dos _favoritos"
+
+#: src/components/message_row.rs:2193
+msgid "S_tar"
+msgstr "_Favoritar"
+
+#: src/components/message_row.rs:2195
+msgid "Un_pin"
+msgstr "Desa_fixar"
+
+#: src/components/message_row.rs:2195 src/pages/chats/page.rs:1018
+msgid "_Pin"
+msgstr "_Fixar"
+
+#: src/components/message_row.rs:2197
+msgid "Un_keep in Chat"
+msgstr "Não _manter na conversa"
+
+#: src/components/message_row.rs:2197
+msgid "_Keep in Chat"
+msgstr "_Manter na conversa"
+
+#: src/components/message_row.rs:2199
+msgid "_Info"
+msgstr "_Dados"
+
+#: src/components/message_row.rs:2204
+msgid "In 15 Minutes"
+msgstr "Em 15 minutos"
+
+#: src/components/message_row.rs:2205
+msgid "In 1 Hour"
+msgstr "Em 1 hora"
+
+#: src/components/message_row.rs:2206
+msgid "Tomorrow Morning"
+msgstr "Amanhã de manhã"
+
+#: src/components/message_row.rs:2212
+msgid "_Remind Me"
+msgstr "_Lembrar-me"
+
+#: src/components/message_row.rs:2217 src/pages/conversation/page.rs:1198
+msgid "Delete for _Everyone"
+msgstr "Apagar para _todos"
+
+#: src/components/message_row.rs:2219
+msgid "_Delete for Me"
+msgstr "Apagar para _mim"
+
+#: src/components/message_row.rs:2221 src/pages/chat_info/dialog.blp:302
+msgid "Re_port…"
+msgstr "De_nunciar…"
+
+#: src/components/message_row.rs:2263
+msgid "More Reactions"
+msgstr "Mais reações"
+
+#: src/components/picker.rs:167 src/pages/chats/page.blp:342
+msgid "_Make a Sticker…"
+msgstr "_Criar uma figurinha…"
+
+#: src/components/picker.rs:176
+msgid "_New Pack…"
+msgstr "_Novo pacote…"
+
+#: src/components/picker.rs:177
+msgid "Import _Signal Stickers…"
+msgstr "Importar figurinhas do _Signal…"
+
+#: src/components/picker.rs:178
+msgid "Import ._wastickers File…"
+msgstr "Importar arquivo ._wastickers…"
+
+#: src/components/picker.rs:179
+msgid "S_ync Favorite Stickers"
+msgstr "S_incronizar figurinhas favoritas"
+
+#: src/components/picker.rs:183
+msgid "Sticker Packs"
+msgstr "Pacotes de figurinhas"
+
+#: src/components/picker.rs:224 src/pages/preferences/dialog.blp:386
+#: src/pages/tools.rs:45
+msgid "Stickers"
+msgstr "Figurinhas"
+
+#: src/components/picker.rs:231
+msgid "Search GIPHY"
+msgstr "Pesquisar no GIPHY"
+
+#: src/components/picker.rs:286 src/pages/chats/page.rs:772
+msgid "GIFs"
+msgstr "GIFs"
+
+#: src/components/picker.rs:326
+msgid "Stickers and GIFs"
+msgstr "Figurinhas e GIFs"
+
+#: src/components/picture_editor.rs:85
+msgid "Edit Picture"
+msgstr "Editar imagem"
+
+#: src/components/picture_editor.rs:94
+msgid "_Done"
+msgstr "_Concluir"
+
+#: src/components/picture_editor.rs:113
+msgid "Rotate Left"
+msgstr "Girar para a esquerda"
+
+#: src/components/picture_editor.rs:115
+msgid "Rotate Right"
+msgstr "Girar para a direita"
+
+#: src/components/picture_editor.rs:116
+msgid "_Original"
+msgstr "_Original"
+
+#: src/components/picture_editor.rs:117
+msgid "_Square"
+msgstr "_Quadrado"
+
+#: src/components/shortcuts.blp:6 src/pages/preferences/dialog.blp:10
+msgid "General"
+msgstr "Geral"
+
+#: src/components/shortcuts.blp:9 src/pages/chats/page.blp:23
+msgid "Search"
+msgstr "Pesquisar"
+
+#: src/components/shortcuts.blp:14 src/pages/preferences/dialog.blp:145
+msgid "Lock Conversations"
+msgstr "Bloquear Conversas"
+
+#: src/components/shortcuts.blp:19
+msgid "Preferences"
+msgstr "Preferências"
+
+#: src/components/shortcuts.blp:24
+msgid "Show Shortcuts"
+msgstr "Mostrar atalhos"
+
+#: src/components/shortcuts.blp:29
+msgid "Close Window"
+msgstr "Fechar janela"
+
+#: src/components/shortcuts.blp:34
+msgid "Quit"
+msgstr "Sair"
+
+#: src/components/shortcuts.blp:40 src/components/window.blp:112
+#: src/pages/chats/page.blp:225
+msgid "Chats"
+msgstr "Conversas"
+
+#: src/components/shortcuts.blp:43
+msgid "Next Chat"
+msgstr "Próxima conversa"
+
+#: src/components/shortcuts.blp:48
+msgid "Previous Chat"
+msgstr "Conversa anterior"
+
+#: src/components/shortcuts.blp:53 src/pages/conversation/page.blp:56
+msgid "Search in Chat"
+msgstr "Pesquisar na conversa"
+
+#: src/components/shortcuts.blp:58
+msgid "Edit Last Message"
+msgstr "Editar última mensagem"
+
+#: src/components/shortcuts.blp:63 src/pages/conversation/page.rs:2478
+msgid "Attach Files"
+msgstr "Anexar arquivos"
+
+#: src/components/shortcuts.blp:68
+msgid "Send Message"
+msgstr "Enviar mensagem"
+
+#: src/components/shortcuts.blp:73
+msgid "New Line"
+msgstr "Nova linha"
+
+#: src/components/shortcuts.blp:78
+msgid "Cancel Reply or Edit"
+msgstr "Cancelar resposta ou edição"
+
+#: src/components/video_note_recorder.rs:39
+msgid "No camera is connected"
+msgstr "Nenhuma câmera está conectada"
+
+#: src/components/video_note_recorder.rs:92
+msgid "Video Message"
+msgstr "Mensagem de vídeo"
+
+#: src/components/video_note_recorder.rs:113
+#: src/pages/conversation/page.blp:404 src/pages/updates/composer/mod.rs:62
+#: src/pages/updates/viewer.blp:231
+msgid "Send"
+msgstr "Enviar"
+
+#: src/components/video_note_recorder.rs:132
+msgid "Camera Unavailable"
+msgstr "Câmera indisponível"
+
+#: src/components/window.blp:122 src/pages/updates/page.blp:9
+msgid "Updates"
+msgstr "Atualizações"
+
+#: src/components/window.blp:130 src/pages/communities/page.blp:9
+msgid "Communities"
+msgstr "Comunidades"
+
+#: src/components/window.blp:160 src/pages/conversation/page.rs:1326
+#: src/pages/tools.rs:28
+msgid "Chat"
+msgstr "Conversa"
+
+#: src/components/window.blp:191
+msgid "Conversations Is Locked"
+msgstr "O Conversas está bloqueado"
+
+#: src/components/window.blp:208 src/pages/chats/page.rs:651
+#: src/pages/preferences/dialog.rs:702 src/pages/preferences/dialog.rs:759
+msgid "Code"
+msgstr "Código"
+
+#: src/components/window.blp:221
+msgid "_Unlock"
+msgstr "_Desbloquear"
+
+#: src/components/window.blp:242
+msgid "Could Not Open Your Chats"
+msgstr "Não foi possível abrir suas conversas"
+
+#: src/components/window.blp:255
+msgid "_Try Again"
+msgstr "_Tentar novamente"
+
+#: src/components/window.blp:265
+msgid "_Start Over…"
+msgstr "_Recomeçar…"
+
+#: src/components/window.rs:98
+msgid "Wrong code"
+msgstr "Código incorreto"
+
+#: src/components/window.rs:105
+msgid "Start Over?"
+msgstr "Recomeçar?"
+
+#: src/components/window.rs:106
+msgid ""
+"Your saved chats cannot be unlocked. Starting over sets them aside, without "
+"deleting them, and lets you link Conversations again."
+msgstr "Suas conversas salvas não podem ser desbloqueadas. Recomeçar as coloca de lado, sem apagá-las, e permite vincular o Conversas novamente."
+
+#: src/components/window.rs:108
+msgid "_Start Over"
+msgstr "_Recomeçar"
+
+#: src/components/window.rs:443
+msgid "This computer was unlinked from WhatsApp"
+msgstr "Este computador foi desvinculado do WhatsApp"
+
+#: src/inline_reply.rs:72 src/inline_reply.rs:81
+msgid "Reply"
+msgstr "Responder"
+
+#: src/integrations/summary.rs:21 src/integrations/summary.rs:35
+#: src/integrations/summary.rs:62
+msgid "Yesterday"
+msgstr "Ontem"
+
+#: src/integrations/summary.rs:34 src/integrations/summary.rs:61
+msgid "Today"
+msgstr "Hoje"
+
+#: src/integrations/summary.rs:40
+#, rust-format
+msgid "{day}, {time}"
+msgstr "{day}, {time}"
+
+#: src/integrations/summary.rs:94
+msgid "Draft:"
+msgstr "Rascunho:"
+
+#: src/integrations/summary.rs:155 src/integrations/whatsapp.rs:2048
+msgid "Unknown"
+msgstr "Desconhecido"
+
+#: src/integrations/summary.rs:172
+msgid "you"
+msgstr "você"
+
+#: src/integrations/summary.rs:177
+#, rust-format
+msgid "{list} and {last}"
+msgstr "{list} e {last}"
+
+#: src/integrations/summary.rs:187
+#, rust-format
+msgid "{actor} created group “{subject}”"
+msgstr "{actor} criou o grupo “{subject}”"
+
+#: src/integrations/summary.rs:188
+#, rust-format
+msgid "Group “{subject}” was created"
+msgstr "O grupo “{subject}” foi criado"
+
+#: src/integrations/summary.rs:191
+#, rust-format
+msgid "{actor} added {people}"
+msgstr "{actor} adicionou {people}"
+
+#: src/integrations/summary.rs:191
+#, rust-format
+msgid "{people} was added"
+msgstr "{people} foi adicionado(a)"
+
+#: src/integrations/summary.rs:192
+#, rust-format
+msgid "{actor} removed {people}"
+msgstr "{actor} removeu {people}"
+
+#: src/integrations/summary.rs:192
+#, rust-format
+msgid "{people} was removed"
+msgstr "{people} foi removido(a)"
+
+#: src/integrations/summary.rs:195
+#, rust-format
+msgid "{people} left"
+msgstr "{people} saiu"
+
+#: src/integrations/summary.rs:198
+#, rust-format
+msgid "{actor} joined using this group’s invite link"
+msgstr "{actor} entrou usando o link de convite deste grupo"
+
+#: src/integrations/summary.rs:200
+#, rust-format
+msgid "{people} joined using this group’s invite link"
+msgstr "{people} entrou usando o link de convite deste grupo"
+
+#: src/integrations/summary.rs:203
+msgid "You’re now an admin"
+msgstr "Você agora é admin"
+
+#: src/integrations/summary.rs:205
+#, rust-format
+msgid "{people} is now an admin"
+msgstr "{people} agora é admin"
+
+#: src/integrations/summary.rs:207
+#, rust-format
+msgid "{people} is no longer an admin"
+msgstr "{people} não é mais admin"
+
+#: src/integrations/summary.rs:209
+#, rust-format
+msgid "{actor} changed the group name to “{subject}”"
+msgstr "{actor} alterou o nome do grupo para “{subject}”"
+
+#: src/integrations/summary.rs:210
+#, rust-format
+msgid "The group name changed to “{subject}”"
+msgstr "O nome do grupo mudou para “{subject}”"
+
+#: src/integrations/summary.rs:213
+#, rust-format
+msgid "{actor} changed the group description"
+msgstr "{actor} alterou a descrição do grupo"
+
+#: src/integrations/summary.rs:213
+msgid "The group description changed"
+msgstr "A descrição do grupo mudou"
+
+#: src/integrations/summary.rs:214
+#, rust-format
+msgid "{actor} changed this group’s icon"
+msgstr "{actor} alterou o ícone deste grupo"
+
+#: src/integrations/summary.rs:214
+msgid "The group icon changed"
+msgstr "O ícone do grupo mudou"
+
+#: src/integrations/summary.rs:216
+#, rust-format
+msgid ""
+"{actor} changed this group’s settings to allow only admins to edit this "
+"group’s info"
+msgstr "{actor} alterou as configurações deste grupo para permitir que apenas admins editem os dados do grupo"
+
+#: src/integrations/summary.rs:217
+msgid "Only admins can edit this group’s info"
+msgstr "Apenas admins podem editar os dados deste grupo"
+
+#: src/integrations/summary.rs:220
+#, rust-format
+msgid ""
+"{actor} changed this group’s settings to allow all members to edit this "
+"group’s info"
+msgstr "{actor} alterou as configurações deste grupo para permitir que todos os membros editem os dados do grupo"
+
+#: src/integrations/summary.rs:221
+msgid "All members can edit this group’s info"
+msgstr "Todos os membros podem editar os dados deste grupo"
+
+#: src/integrations/summary.rs:224
+#, rust-format
+msgid ""
+"{actor} changed this group’s settings to allow only admins to send messages "
+"to this group"
+msgstr "{actor} alterou as configurações deste grupo para permitir que apenas admins enviem mensagens"
+
+#: src/integrations/summary.rs:225
+msgid "Only admins can send messages to this group"
+msgstr "Apenas admins podem enviar mensagens neste grupo"
+
+#: src/integrations/summary.rs:228
+#, rust-format
+msgid ""
+"{actor} changed this group’s settings to allow all members to send messages "
+"to this group"
+msgstr "{actor} alterou as configurações deste grupo para permitir que todos os membros enviem mensagens"
+
+#: src/integrations/summary.rs:229
+msgid "All members can send messages to this group"
+msgstr "Todos os membros podem enviar mensagens neste grupo"
+
+#: src/integrations/summary.rs:231
+#, rust-format
+msgid "{actor} turned on admin approval to join this group"
+msgstr "{actor} ativou a aprovação de admins para entrar neste grupo"
+
+#: src/integrations/summary.rs:231
+msgid "Admin approval to join this group is on"
+msgstr "A aprovação de admins para entrar neste grupo está ativada"
+
+#: src/integrations/summary.rs:232
+#, rust-format
+msgid "{actor} turned off admin approval to join this group"
+msgstr "{actor} desativou a aprovação de admins para entrar neste grupo"
+
+#: src/integrations/summary.rs:232
+msgid "Admin approval to join this group is off"
+msgstr "A aprovação de admins para entrar neste grupo está desativada"
+
+#: src/integrations/summary.rs:233
+#, rust-format
+msgid "{actor} reset this group’s invite link"
+msgstr "{actor} redefiniu o link de convite deste grupo"
+
+#: src/integrations/summary.rs:233
+msgid "This group’s invite link was reset"
+msgstr "O link de convite deste grupo foi redefinido"
+
+#: src/integrations/summary.rs:234
+#, rust-format
+msgid "{people} changed their phone number"
+msgstr "{people} mudou o número de telefone"
+
+#: src/integrations/summary.rs:235
+#, rust-format
+msgid "Your security code with {people} changed"
+msgstr "Seu código de segurança com {people} mudou"
+
+#: src/integrations/summary.rs:280
+msgid "Sending"
+msgstr "Enviando"
+
+#: src/integrations/summary.rs:281
+msgid "Sent"
+msgstr "Enviada"
+
+#: src/integrations/summary.rs:282
+msgid "Delivered"
+msgstr "Entregue"
+
+#: src/integrations/summary.rs:283
+msgid "Read"
+msgstr "Lida"
+
+#: src/integrations/summary.rs:284
+msgid "Played"
+msgstr "Reproduzida"
+
+#: src/integrations/summary.rs:285
+msgid "Not sent"
+msgstr "Não enviada"
+
+#: src/integrations/whatsapp.rs:327
+msgid "Could not create the data folder"
+msgstr "Não foi possível criar a pasta de dados"
+
+#: src/integrations/whatsapp.rs:888
+#, rust-format
+msgid "Reminder: {}"
+msgstr "Lembrete: {}"
+
+#: src/integrations/whatsapp.rs:1404
+msgid "New Status Update"
+msgstr "Nova atualização de status"
+
+#: src/integrations/whatsapp.rs:1429
+msgid "Status posted"
+msgstr "Status publicado"
+
+#: src/integrations/whatsapp.rs:1432
+msgid "Could not post the status"
+msgstr "Não foi possível publicar o status"
+
+#: src/integrations/whatsapp.rs:1448
+#, rust-format
+msgid "{} deleted a message"
+msgstr "{} apagou uma mensagem"
+
+#: src/integrations/whatsapp.rs:1494
+#, rust-format
+msgid "{} is online"
+msgstr "{} está online"
+
+#: src/integrations/whatsapp.rs:1507
+msgid "Could not change the privacy setting"
+msgstr "Não foi possível alterar a configuração de privacidade"
+
+#: src/integrations/whatsapp.rs:1518
+msgid "Media cache cleared"
+msgstr "Cache de mídia limpo"
+
+#: src/integrations/whatsapp.rs:1542
+msgid "GIPHY refused the API key in Preferences"
+msgstr "O GIPHY recusou a chave de API nas Preferências"
+
+#: src/integrations/whatsapp.rs:1565
+#, rust-format
+msgid "Removed {} messages and freed {}"
+msgstr "{} mensagens removidas e {} liberados"
+
+#: src/integrations/whatsapp.rs:1568
+msgid "Cleanup failed"
+msgstr "Falha na limpeza"
+
+#: src/integrations/whatsapp.rs:1734
+msgid "Group created"
+msgstr "Grupo criado"
+
+#: src/integrations/whatsapp.rs:1764
+msgid "Could not join the group"
+msgstr "Não foi possível entrar no grupo"
+
+#: src/integrations/whatsapp.rs:1784
+#, rust-format
+msgid "Chat exported to {}"
+msgstr "Conversa exportada para {}"
+
+#: src/integrations/whatsapp.rs:1786
+msgid "Could not export the chat"
+msgstr "Não foi possível exportar a conversa"
+
+#: src/integrations/whatsapp.rs:1789
+msgid "The message could not be sent"
+msgstr "Não foi possível enviar a mensagem"
+
+#: src/integrations/whatsapp.rs:1852
+msgid "Connect to WhatsApp to change archived chats"
+msgstr "Conecte-se ao WhatsApp para alterar conversas arquivadas"
+
+#: src/integrations/whatsapp.rs:1853
+msgid "Could not archive the chat"
+msgstr "Não foi possível arquivar a conversa"
+
+#: src/integrations/whatsapp.rs:1854
+msgid "Could not unarchive the chat"
+msgstr "Não foi possível desarquivar a conversa"
+
+#: src/integrations/whatsapp.rs:1859
+#, rust-format
+msgid "You can only pin {} chats"
+msgstr "Você só pode fixar {} conversas"
+
+#: src/integrations/whatsapp.rs:1862
+#, rust-format
+msgid "You can forward up to {} messages at a time"
+msgstr "Você pode encaminhar até {} mensagens por vez"
+
+#: src/integrations/whatsapp.rs:1865
+msgid "Could not send the poll"
+msgstr "Não foi possível enviar a enquete"
+
+#: src/integrations/whatsapp.rs:1868
+msgid "Could not vote"
+msgstr "Não foi possível votar"
+
+#: src/integrations/whatsapp.rs:1871
+msgid "Could not handle the join request"
+msgstr "Não foi possível processar a solicitação de entrada"
+
+#: src/integrations/whatsapp.rs:1875
+msgid "Could not change some members"
+msgstr "Não foi possível alterar alguns membros"
+
+#: src/integrations/whatsapp.rs:2198
+#, rust-format
+msgid "{} is typing…"
+msgstr "{} está digitando…"
+
+#: src/integrations/whatsapp.rs:2200
+msgid "typing…"
+msgstr "digitando…"
+
+#: src/pages/calls/info.rs:31
+msgid "Missed video call"
+msgstr "Videochamada perdida"
+
+#: src/pages/calls/info.rs:32
+msgid "Missed voice call"
+msgstr "Chamada de voz perdida"
+
+#: src/pages/calls/info.rs:33
+msgid "Outgoing video call"
+msgstr "Videochamada realizada"
+
+#: src/pages/calls/info.rs:34
+msgid "Outgoing voice call"
+msgstr "Chamada de voz realizada"
+
+#: src/pages/calls/info.rs:35
+msgid "Incoming video call"
+msgstr "Videochamada recebida"
+
+#: src/pages/calls/info.rs:36
+msgid "Incoming voice call"
+msgstr "Chamada de voz recebida"
+
+#: src/pages/calls/info.rs:42
+msgid "Declined"
+msgstr "Recusada"
+
+#: src/pages/calls/info.rs:43
+msgid "Busy"
+msgstr "Ocupado"
+
+#: src/pages/calls/info.rs:44
+msgid "Failed"
+msgstr "Falhou"
+
+#: src/pages/calls/info.rs:45
+msgid "Answered on another device"
+msgstr "Atendida em outro dispositivo"
+
+#: src/pages/calls/info.rs:46
+msgid "Not answered"
+msgstr "Não atendida"
+
+#: src/pages/calls/info.rs:87
+#, rust-format
+msgid "{count} joined"
+msgstr "{count} entraram"
+
+#: src/pages/calls/info.rs:111
+msgid "Call Info"
+msgstr "Dados da chamada"
+
+#: src/pages/calls/info.rs:128 src/pages/chat_info/dialog.blp:10
+#: src/pages/conversation/page.blp:40
+msgid "Chat Info"
+msgstr "Dados da conversa"
+
+#: src/pages/calls/info.rs:151
+msgid "Voice"
+msgstr "Voz"
+
+#: src/pages/calls/info.rs:170
+msgid "Joined"
+msgstr "Entrou"
+
+#: src/pages/calls/page.blp:15 src/pages/calls/page.rs:191
+msgid "Create Call Link"
+msgstr "Criar link da chamada"
+
+#: src/pages/calls/page.blp:23 src/pages/chats/page.blp:16
+#: src/pages/communities/page.blp:16 src/pages/login/page.blp:31
+#: src/pages/updates/page.blp:16
+msgid "Main Menu"
+msgstr "Menu principal"
+
+#: src/pages/calls/page.blp:45 src/pages/new_chat/dialog.rs:206
+#: src/pages/new_chat/dialog.rs:266
+msgid "New Call"
+msgstr "Nova chamada"
+
+#: src/pages/calls/page.blp:61
+msgid "No Recent Calls"
+msgstr "Nenhuma chamada recente"
+
+#: src/pages/calls/page.blp:62
+msgid "Calls you make and receive show up here"
+msgstr "As chamadas que você faz e recebe aparecem aqui"
+
+#: src/pages/calls/page.blp:89 src/pages/chats/page.blp:354
+#: src/pages/communities/page.blp:94 src/pages/login/page.blp:611
+#: src/pages/updates/page.blp:218
+msgid "_Preferences"
+msgstr "_Preferências"
+
+#: src/pages/calls/page.blp:94 src/pages/chats/page.blp:359
+#: src/pages/communities/page.blp:99 src/pages/updates/page.blp:223
+msgid "_Keyboard Shortcuts"
+msgstr "Atalhos de _teclado"
+
+#: src/pages/calls/page.blp:99 src/pages/chats/page.blp:364
+#: src/pages/communities/page.blp:104 src/pages/updates/page.blp:228
+msgid "_Support Conversations"
+msgstr "_Apoiar o Conversas"
+
+#: src/pages/calls/page.blp:104 src/pages/chats/page.blp:369
+#: src/pages/communities/page.blp:109 src/pages/login/page.blp:616
+#: src/pages/updates/page.blp:233
+msgid "_About Conversations"
+msgstr "_Sobre o Conversas"
+
+#: src/pages/calls/page.blp:111 src/pages/chats/page.blp:376
+#: src/pages/communities/page.blp:116 src/pages/updates/page.blp:240
+msgid "_Quit"
+msgstr "_Sair"
+
+#: src/pages/calls/page.rs:167
+msgid "Outgoing"
+msgstr "Realizada"
+
+#: src/pages/calls/page.rs:169
+msgid "Missed"
+msgstr "Perdida"
+
+#: src/pages/calls/page.rs:171
+msgid "Incoming"
+msgstr "Recebida"
+
+#: src/pages/calls/page.rs:179
+msgid "Call Back"
+msgstr "Ligar de volta"
+
+#: src/pages/calls/page.rs:192
+msgid "Anyone on WhatsApp with the link can join the call."
+msgstr "Qualquer pessoa no WhatsApp com o link pode entrar na chamada."
+
+#: src/pages/calls/page.rs:194
+msgid "_Voice"
+msgstr "_Voz"
+
+#: src/pages/calls/page.rs:194
+msgid "Vi_deo"
+msgstr "Ví_deo"
+
+#: src/pages/calls/page.rs:236
+msgid "Call Link"
+msgstr "Link da chamada"
+
+#: src/pages/calls/page.rs:238 src/pages/chat_info/dialog.rs:288
+#: src/pages/preferences/dialog.rs:813
+msgid "_Close"
+msgstr "_Fechar"
+
+#: src/pages/calls/page.rs:238 src/pages/chat_info/invite.rs:30
+#: src/pages/preferences/dialog.rs:813
+msgid "_Copy Link"
+msgstr "_Copiar link"
+
+#: src/pages/calls/page.rs:238
+msgid "_Start Call"
+msgstr "_Iniciar chamada"
+
+#: src/pages/chat_info/admin.rs:18
+msgid "Members may:"
+msgstr "Os membros podem:"
+
+#: src/pages/chat_info/admin.rs:36 src/pages/chat_info/dialog.blp:240
+msgid "Group Permissions"
+msgstr "Permissões do grupo"
+
+#: src/pages/chat_info/admin.rs:45
+msgid "No Join Requests"
+msgstr "Nenhuma solicitação de entrada"
+
+#: src/pages/chat_info/admin.rs:101 src/pages/chat_info/dialog.blp:251
+msgid "Join Requests"
+msgstr "Solicitações de entrada"
+
+#: src/pages/chat_info/dialog.blp:67 src/pages/conversation/page.blp:66
+msgid "Voice Call"
+msgstr "Chamada de voz"
+
+#: src/pages/chat_info/dialog.blp:77 src/pages/conversation/page.blp:73
+msgid "Video Call"
+msgstr "Videochamada"
+
+#: src/pages/chat_info/dialog.blp:87 src/pages/chat_info/dialog.rs:836
+msgid "Edit Group Info"
+msgstr "Editar dados do grupo"
+
+#: src/pages/chat_info/dialog.blp:95
+msgid "Media, Files and Links"
+msgstr "Mídia, arquivos e links"
+
+#: src/pages/chat_info/dialog.blp:98 src/pages/chat_info/media.rs:17
+#: src/pages/chat_info/media.rs:65
+msgid "Media"
+msgstr "Mídia"
+
+#: src/pages/chat_info/dialog.blp:109 src/pages/chat_info/media.rs:72
+#: src/pages/chat_info/media.rs:104 src/pages/tools.rs:44
+msgid "Files"
+msgstr "Arquivos"
+
+#: src/pages/chat_info/dialog.blp:120 src/pages/chat_info/media.rs:111
+#: src/pages/chat_info/media.rs:128 src/pages/chats/page.rs:771
+msgid "Links"
+msgstr "Links"
+
+#: src/pages/chat_info/dialog.blp:131
+msgid "Encryption"
+msgstr "Criptografia"
+
+#: src/pages/chat_info/dialog.blp:132
+msgid "Verify the security code of this chat"
+msgstr "Verifique o código de segurança desta conversa"
+
+#: src/pages/chat_info/dialog.blp:149
+msgid "On"
+msgstr "Ativado"
+
+#: src/pages/chat_info/dialog.blp:150
+msgid "Muted for 8 Hours"
+msgstr "Silenciado por 8 horas"
+
+#: src/pages/chat_info/dialog.blp:151
+msgid "Muted for a Week"
+msgstr "Silenciado por uma semana"
+
+#: src/pages/chat_info/dialog.blp:160 src/pages/preferences/dialog.blp:124
+msgid "Disappearing Messages"
+msgstr "Mensagens temporárias"
+
+#: src/pages/chat_info/dialog.blp:164 src/pages/preferences/dialog.blp:132
+msgid "Off"
+msgstr "Desativado"
+
+#: src/pages/chat_info/dialog.blp:165 src/pages/preferences/dialog.blp:133
+msgid "24 Hours"
+msgstr "24 horas"
+
+#: src/pages/chat_info/dialog.blp:166 src/pages/preferences/dialog.blp:134
+msgid "7 Days"
+msgstr "7 dias"
+
+#: src/pages/chat_info/dialog.blp:167 src/pages/preferences/dialog.blp:135
+msgid "90 Days"
+msgstr "90 dias"
+
+#: src/pages/chat_info/dialog.blp:175 src/pages/preferences/dialog.rs:624
+msgid "Notification Sound"
+msgstr "Som de notificação"
+
+#: src/pages/chat_info/dialog.blp:179
+msgid "Default"
+msgstr "Padrão"
+
+#: src/pages/chat_info/dialog.blp:180 src/pages/preferences/dialog.blp:67
+msgid "Receive"
+msgstr "Receber"
+
+#: src/pages/chat_info/dialog.blp:181 src/pages/preferences/dialog.blp:68
+msgid "Alert"
+msgstr "Alerta"
+
+#: src/pages/chat_info/dialog.blp:195
+msgid "Watch Status Updates"
+msgstr "Acompanhar atualizações de status"
+
+#: src/pages/chat_info/dialog.blp:196
+msgid ""
+"Only watched contacts notify you about new status updates. With nobody "
+"watched, everyone does"
+msgstr "Apenas os contatos acompanhados notificam você sobre novas atualizações de status. Se ninguém for acompanhado, todos notificam"
+
+#: src/pages/chat_info/dialog.blp:201 src/pages/preferences/dialog.blp:91
+#: src/pages/preferences/dialog.blp:204
+msgid "Privacy"
+msgstr "Privacidade"
+
+#: src/pages/chat_info/dialog.blp:202
+msgid "What this chat may see of you"
+msgstr "O que esta conversa pode ver sobre você"
+
+#: src/pages/chat_info/dialog.blp:214
+msgid "Members"
+msgstr "Membros"
+
+#: src/pages/chat_info/dialog.blp:222 src/pages/chat_info/members.rs:227
+#: src/pages/new_chat/dialog.rs:294
+msgid "Add Members"
+msgstr "Adicionar membros"
+
+#: src/pages/chat_info/dialog.blp:229 src/pages/chat_info/invite.rs:101
+#: src/pages/new_chat/dialog.rs:413
+msgid "Invite Link"
+msgstr "Link de convite"
+
+#: src/pages/chat_info/dialog.blp:264
+msgid "_Save Contact…"
+msgstr "_Salvar contato…"
+
+#: src/pages/chat_info/dialog.blp:270
+msgid "_Delete Contact…"
+msgstr "_Excluir contato…"
+
+#: src/pages/chat_info/dialog.blp:276
+msgid "Save _All Media…"
+msgstr "Salvar _toda a mídia…"
+
+#: src/pages/chat_info/dialog.blp:282
+msgid "_Export Chat…"
+msgstr "_Exportar conversa…"
+
+#: src/pages/chat_info/dialog.blp:292
+msgid "_Clear Chat…"
+msgstr "_Limpar conversa…"
+
+#: src/pages/chat_info/dialog.blp:321 src/pages/chat_info/dialog.rs:641
+msgid "_Leave Group…"
+msgstr "_Sair do grupo…"
+
+#: src/pages/chat_info/dialog.blp:331 src/pages/chats/page.rs:1041
+msgid "_Delete Chat…"
+msgstr "_Excluir conversa…"
+
+#: src/pages/chat_info/dialog.rs:254
+msgid "Security Code"
+msgstr "Código de segurança"
+
+#: src/pages/chat_info/dialog.rs:255 src/pages/preferences/lists.rs:183
+#: src/pages/preferences/lists.rs:243
+msgid "Loading…"
+msgstr "Carregando…"
+
+#: src/pages/chat_info/dialog.rs:298
+msgid "Delete Contact"
+msgstr "Excluir contato"
+
+#: src/pages/chat_info/dialog.rs:299
+msgid "The contact stays in chats, but the name is forgotten"
+msgstr "O contato permanece nas conversas, mas o nome é esquecido"
+
+#: src/pages/chat_info/dialog.rs:301 src/pages/chat_info/dialog.rs:390
+#: src/pages/chat_info/dialog.rs:418 src/pages/chats/page.rs:989
+#: src/pages/conversation/page.rs:2602
+msgid "_Delete"
+msgstr "_Excluir"
+
+#: src/pages/chat_info/dialog.rs:314
+msgid "Save Contact"
+msgstr "Salvar contato"
+
+#: src/pages/chat_info/dialog.rs:323
+msgid "Also Save on the Phone"
+msgstr "Salvar também no telefone"
+
+#: src/pages/chat_info/dialog.rs:357
+msgid "Clear Chat?"
+msgstr "Limpar conversa?"
+
+#: src/pages/chat_info/dialog.rs:358
+msgid ""
+"All messages in this chat are removed from this computer. The chat stays in "
+"your list."
+msgstr "Todas as mensagens desta conversa serão removidas deste computador. A conversa permanecerá na sua lista."
+
+#: src/pages/chat_info/dialog.rs:359 src/pages/preferences/dialog.rs:202
+msgid "_Clear"
+msgstr "_Limpar"
+
+#: src/pages/chat_info/dialog.rs:374
+#, rust-format
+msgid "Block {}?"
+msgstr "Bloquear {}?"
+
+#: src/pages/chat_info/dialog.rs:375 src/pages/preferences/lists.rs:215
+msgid "Blocked contacts cannot call you or send you messages."
+msgstr "Contatos bloqueados não podem ligar para você nem enviar mensagens."
+
+#: src/pages/chat_info/dialog.rs:376
+msgid "_Block"
+msgstr "_Bloquear"
+
+#: src/pages/chat_info/dialog.rs:388
+#, rust-format
+msgid "Delete {}?"
+msgstr "Excluir {}?"
+
+#: src/pages/chat_info/dialog.rs:389
+msgid ""
+"The channel and its updates are deleted for all followers. This can’t be "
+"undone."
+msgstr "O canal e suas atualizações serão excluídos para todos os seguidores. Isso não pode ser desfeito."
+
+#: src/pages/chat_info/dialog.rs:397
+#, rust-format
+msgid "Unfollow {}?"
+msgstr "Deixar de seguir {}?"
+
+#: src/pages/chat_info/dialog.rs:399
+#, rust-format
+msgid "Leave {}?"
+msgstr "Sair de {}?"
+
+#: src/pages/chat_info/dialog.rs:402
+msgid "You will no longer get updates from this channel."
+msgstr "Você não receberá mais atualizações deste canal."
+
+#: src/pages/chat_info/dialog.rs:404
+msgid "You will no longer get messages from this group."
+msgstr "Você não receberá mais mensagens deste grupo."
+
+#: src/pages/chat_info/dialog.rs:406
+msgid "_Unfollow"
+msgstr "_Deixar de seguir"
+
+#: src/pages/chat_info/dialog.rs:406
+msgid "_Leave"
+msgstr "_Sair"
+
+#: src/pages/chat_info/dialog.rs:416 src/pages/chats/page.rs:986
+msgid "Delete Chat?"
+msgstr "Excluir conversa?"
+
+#: src/pages/chat_info/dialog.rs:417 src/pages/chats/page.rs:987
+msgid ""
+"The chat and its messages are removed from this computer and your phone."
+msgstr "A conversa e suas mensagens serão removidas deste computador e do seu telefone."
+
+#: src/pages/chat_info/dialog.rs:473
+msgid "View Photo"
+msgstr "Ver foto"
+
+#: src/pages/chat_info/dialog.rs:568
+#, rust-format
+msgid "Group · {} members"
+msgstr "Grupo · {} membros"
+
+#: src/pages/chat_info/dialog.rs:605
+#, rust-format
+msgid "Until {}"
+msgstr "Até {}"
+
+#: src/pages/chat_info/dialog.rs:637
+msgid "_Delete Channel…"
+msgstr "_Excluir canal…"
+
+#: src/pages/chat_info/dialog.rs:639
+msgid "_Unfollow Channel…"
+msgstr "_Deixar de seguir canal…"
+
+#: src/pages/chat_info/dialog.rs:652 src/pages/preferences/lists.rs:262
+msgid "_Unblock"
+msgstr "_Desbloquear"
+
+#: src/pages/chat_info/dialog.rs:652
+msgid "_Block…"
+msgstr "_Bloquear…"
+
+#: src/pages/chat_info/dialog.rs:680
+#, rust-format
+msgid "See All {} Members"
+msgstr "Ver todos os {} membros"
+
+#: src/pages/chat_info/dialog.rs:699
+msgid "Still listing this chat’s media. Try again in a moment."
+msgstr "Ainda listando a mídia desta conversa. Tente novamente em instantes."
+
+#: src/pages/chat_info/dialog.rs:714
+msgid "Save All Media"
+msgstr "Salvar toda a mídia"
+
+#: src/pages/chat_info/dialog.rs:729
+#, rust-format
+msgid "Saved {} files to {}"
+msgstr "{} arquivos salvos em {}"
+
+#: src/pages/chat_info/dialog.rs:733
+#, rust-format
+msgid "{} more are downloading; save again when they finish"
+msgstr "Mais {} estão sendo baixados; salve novamente quando terminarem"
+
+#: src/pages/chat_info/dialog.rs:737
+msgid "Could not save the media"
+msgstr "Não foi possível salvar a mídia"
+
+#: src/pages/chat_info/dialog.rs:752 src/pages/preferences/dialog.rs:650
+msgid "Pictures"
+msgstr "Imagens"
+
+#: src/pages/chat_info/dialog.rs:757
+msgid "Group Picture"
+msgstr "Imagem do grupo"
+
+#: src/pages/chat_info/dialog.rs:771 src/pages/preferences/dialog.rs:681
+msgid "Could not read that picture"
+msgstr "Não foi possível ler essa imagem"
+
+#: src/pages/chat_info/dialog.rs:781
+msgid "Edit Channel"
+msgstr "Editar canal"
+
+#: src/pages/chat_info/dialog.rs:790 src/pages/chat_info/dialog.rs:846
+#: src/pages/communities/page.rs:251 src/pages/conversation/sharing.rs:43
+msgid "Description"
+msgstr "Descrição"
+
+#: src/pages/chat_info/dialog.rs:796 src/pages/chat_info/dialog.rs:852
+msgid "Change _Picture…"
+msgstr "Alterar _imagem…"
+
+#: src/pages/chat_info/dialog.rs:882
+msgid "Export Chat"
+msgstr "Exportar conversa"
+
+#: src/pages/chat_info/dialog.rs:883
+msgid "Save the messages of this chat as a text file you can keep or share."
+msgstr "Salve as mensagens desta conversa como um arquivo de texto que você pode guardar ou compartilhar."
+
+#: src/pages/chat_info/dialog.rs:889
+msgid "Include Media"
+msgstr "Incluir mídia"
+
+#: src/pages/chat_info/dialog.rs:892
+msgid "_Export…"
+msgstr "_Exportar…"
+
+#: src/pages/chat_info/invite.rs:24
+msgid "Getting the link…"
+msgstr "Obtendo o link…"
+
+#: src/pages/chat_info/invite.rs:36
+msgid "_Reset Link…"
+msgstr "_Redefinir link…"
+
+#: src/pages/chat_info/media.rs:17
+msgid "No Media"
+msgstr "Nenhuma mídia"
+
+#: src/pages/chat_info/media.rs:72
+msgid "No Files"
+msgstr "Nenhum arquivo"
+
+#: src/pages/chat_info/media.rs:111
+msgid "No Links"
+msgstr "Nenhum link"
+
+#: src/pages/chat_info/members.rs:52
+msgid "Group Creator"
+msgstr "Criador do grupo"
+
+#: src/pages/chat_info/members.rs:54
+msgid "Admin"
+msgstr "Admin"
+
+#: src/pages/chat_info/members.rs:77
+msgid "_Dismiss as Admin"
+msgstr "_Remover como admin"
+
+#: src/pages/chat_info/members.rs:79
+msgid "_Make Admin"
+msgstr "_Tornar admin"
+
+#: src/pages/chat_info/members.rs:81
+msgid "_Remove From Group"
+msgstr "_Remover do grupo"
+
+#: src/pages/chat_info/members.rs:87
+msgid "Member Menu"
+msgstr "Menu de membros"
+
+#: src/pages/chat_info/members.rs:136
+msgid "Search members"
+msgstr "Pesquisar membros"
+
+#: src/pages/chat_info/members.rs:164
+#, rust-format
+msgid "{} Members"
+msgstr "{} membros"
+
+#: src/pages/chat_info/members.rs:175 src/pages/new_chat/dialog.rs:26
+#: src/pages/updates/privacy.rs:170
+msgid "Search contacts"
+msgstr "Pesquisar contatos"
+
+#: src/pages/chats/page.blp:37
+msgid "Search chats and messages"
+msgstr "Pesquisar conversas e mensagens"
+
+#: src/pages/chats/page.blp:76
+msgid "All"
+msgstr "Todas"
+
+#: src/pages/chats/page.blp:86
+msgid "Groups"
+msgstr "Grupos"
+
+#: src/pages/chats/page.blp:91
+msgid "Favorites"
+msgstr "Favoritas"
+
+#: src/pages/chats/page.blp:140 src/pages/chats/page.rs:47
+#: src/pages/chats/page.rs:686
+msgid "No Chats"
+msgstr "Nenhuma conversa"
+
+#: src/pages/chats/page.blp:181 src/pages/chats/page.rs:39
+msgid "Archived"
+msgstr "Arquivadas"
+
+#: src/pages/chats/page.blp:246 src/pages/preferences/dialog.blp:293
+msgid "Messages"
+msgstr "Mensagens"
+
+#: src/pages/chats/page.blp:273 src/pages/conversation/page.rs:1433
+msgid "No Results Found"
+msgstr "Nenhum resultado encontrado"
+
+#: src/pages/chats/page.blp:274
+msgid "Try a different search"
+msgstr "Tente uma pesquisa diferente"
+
+#: src/pages/chats/page.blp:285
+msgid "_New Chat…"
+msgstr "_Nova conversa…"
+
+#: src/pages/chats/page.blp:290
+msgid "Mark All as _Read"
+msgstr "Marcar todas como _lidas"
+
+#: src/pages/chats/page.blp:295
+msgid "_Archive All Chats"
+msgstr "_Arquivar todas as conversas"
+
+#: src/pages/chats/page.blp:300
+msgid "_Sort Chats"
+msgstr "_Ordenar conversas"
+
+#: src/pages/chats/page.blp:303
+msgid "Newest First"
+msgstr "Mais recentes primeiro"
+
+#: src/pages/chats/page.blp:309
+msgid "Oldest First"
+msgstr "Mais antigas primeiro"
+
+#: src/pages/chats/page.blp:315
+msgid "Alphabetical"
+msgstr "Alfabética"
+
+#: src/pages/chats/page.blp:322
+msgid "_Join Group by Link…"
+msgstr "_Entrar em grupo por link…"
+
+#: src/pages/chats/page.blp:327
+msgid "New _Broadcast…"
+msgstr "Nova _transmissão…"
+
+#: src/pages/chats/page.blp:332
+msgid "_Starred Messages"
+msgstr "Mensagens _favoritas"
+
+#: src/pages/chats/page.blp:337
+msgid "_Labels"
+msgstr "_Etiquetas"
+
+#: src/pages/chats/page.blp:347
+msgid "Loc_ked Chats"
+msgstr "Conversas _bloqueadas"
+
+#: src/pages/chats/page.rs:40 src/pages/chats/page.rs:646
+msgid "Locked Chats"
+msgstr "Conversas bloqueadas"
+
+#: src/pages/chats/page.rs:48
+msgid "No Archived Chats"
+msgstr "Nenhuma conversa arquivada"
+
+#: src/pages/chats/page.rs:49
+msgid "No Locked Chats"
+msgstr "Nenhuma conversa bloqueada"
+
+#: src/pages/chats/page.rs:50
+msgid "No Chats With This Label"
+msgstr "Nenhuma conversa com esta etiqueta"
+
+#: src/pages/chats/page.rs:646
+msgid "Enter your app lock code."
+msgstr "Digite o código de bloqueio do aplicativo."
+
+#: src/pages/chats/page.rs:655
+msgid "_Open"
+msgstr "_Abrir"
+
+#: src/pages/chats/page.rs:683
+msgid "No Favorites"
+msgstr "Nenhuma favorita"
+
+#: src/pages/chats/page.rs:684
+msgid "No Unread Chats"
+msgstr "Nenhuma conversa não lida"
+
+#: src/pages/chats/page.rs:685
+msgid "No Groups"
+msgstr "Nenhum grupo"
+
+#: src/pages/chats/page.rs:741
+msgid "Offline. Trying to reconnect…"
+msgstr "Offline. Tentando reconectar…"
+
+#: src/pages/chats/page.rs:745
+#, rust-format
+msgid "Syncing messages… {}%"
+msgstr "Sincronizando mensagens… {}%"
+
+#: src/pages/chats/page.rs:747
+msgid "Syncing messages…"
+msgstr "Sincronizando mensagens…"
+
+#: src/pages/chats/page.rs:769 src/pages/preferences/dialog.blp:370
+#: src/pages/tools.rs:41
+msgid "Photos"
+msgstr "Fotos"
+
+#: src/pages/chats/page.rs:770 src/pages/preferences/dialog.blp:378
+#: src/pages/tools.rs:42
+msgid "Videos"
+msgstr "Vídeos"
+
+#: src/pages/chats/page.rs:774
+msgid "Documents"
+msgstr "Documentos"
+
+#: src/pages/chats/page.rs:775
+msgid "Polls"
+msgstr "Enquetes"
+
+#: src/pages/chats/page.rs:1009
+msgid "Mark as _Read"
+msgstr "Marcar como _lida"
+
+#: src/pages/chats/page.rs:1009
+msgid "Mark as _Unread"
+msgstr "Marcar como _não lida"
+
+#: src/pages/chats/page.rs:1018
+msgid "_Unpin"
+msgstr "_Desafixar"
+
+#: src/pages/chats/page.rs:1020 src/pages/conversation/page.rs:1488
+msgid "Un_mute"
+msgstr "Rea_tivar som"
+
+#: src/pages/chats/page.rs:1020 src/pages/conversation/page.rs:1488
+#: src/pages/updates/page.rs:175
+msgid "_Mute"
+msgstr "_Silenciar"
+
+#: src/pages/chats/page.rs:1024
+msgid "Un_archive"
+msgstr "Des_arquivar"
+
+#: src/pages/chats/page.rs:1024
+msgid "_Archive"
+msgstr "_Arquivar"
+
+#: src/pages/chats/page.rs:1029
+msgid "Remove From _Favorites"
+msgstr "Remover dos _favoritos"
+
+#: src/pages/chats/page.rs:1029 src/pages/sticker_maker.rs:147
+msgid "Add to _Favorites"
+msgstr "Adicionar aos _favoritos"
+
+#: src/pages/chats/page.rs:1032 src/pages/conversation/page.rs:1477
+msgid "Chat _Info"
+msgstr "_Dados da conversa"
+
+#: src/pages/chats/page.rs:1033 src/pages/conversation/page.rs:1496
+msgid "_Labels…"
+msgstr "_Etiquetas…"
+
+#: src/pages/chats/page.rs:1035
+msgid "Un_lock Chat"
+msgstr "Des_bloquear conversa"
+
+#: src/pages/chats/page.rs:1035
+msgid "Loc_k Chat"
+msgstr "Blo_quear conversa"
+
+#: src/pages/chats/page.rs:1038 src/pages/conversation/page.rs:1498
+msgid "_Privacy…"
+msgstr "_Privacidade…"
+
+#: src/pages/communities/page.blp:38 src/pages/communities/page.rs:242
+msgid "New Community"
+msgstr "Nova comunidade"
+
+#: src/pages/communities/page.blp:65 src/pages/communities/page.rs:172
+msgid "No Communities"
+msgstr "Nenhuma comunidade"
+
+#: src/pages/communities/page.blp:66 src/pages/communities/page.rs:173
+msgid "Communities bring related groups together. Ones you join show up here"
+msgstr "Comunidades reúnem grupos relacionados. As que você entrar aparecerão aqui"
+
+#: src/pages/communities/page.rs:160
+msgid "Not Connected"
+msgstr "Não conectado"
+
+#: src/pages/communities/page.rs:161
+msgid "Communities show up once Conversations connects to WhatsApp"
+msgstr "As comunidades aparecem quando o Conversas se conecta ao WhatsApp"
+
+#: src/pages/communities/page.rs:167
+msgid "Could Not List Communities"
+msgstr "Não foi possível listar as comunidades"
+
+#: src/pages/communities/page.rs:243
+msgid "Bring related groups together and send announcements to everyone"
+msgstr "Reúna grupos relacionados e envie avisos para todos"
+
+#: src/pages/communities/page.rs:249
+msgid "Community Name"
+msgstr "Nome da comunidade"
+
+#: src/pages/communities/page.rs:255 src/pages/conversation/sharing.rs:75
+#: src/pages/sticker_maker.rs:90 src/pages/sticker_packs.rs:182
+msgid "_Create"
+msgstr "_Criar"
+
+#: src/pages/communities/page.rs:295 src/pages/communities/page.rs:386
+#, rust-format
+msgid "{} group"
+msgid_plural "{} groups"
+msgstr[0] "{} grupo"
+msgstr[1] "{} grupos"
+
+#: src/pages/communities/page.rs:303
+msgid "Announcements"
+msgstr "Avisos"
+
+#: src/pages/communities/page.rs:330
+#, rust-format
+msgid "{} member"
+msgid_plural "{} members"
+msgstr[0] "{} membro"
+msgstr[1] "{} membros"
+
+#: src/pages/communities/page.rs:337
+msgid "_Join"
+msgstr "_Entrar"
+
+#: src/pages/communities/page.rs:362
+msgid "Community Info"
+msgstr "Dados da comunidade"
+
+#: src/pages/communities/page.rs:385
+msgid "Community"
+msgstr "Comunidade"
+
+#: src/pages/communities/page.rs:396
+msgid "Groups You’re In"
+msgstr "Grupos em que você está"
+
+#: src/pages/communities/page.rs:396
+msgid "Groups You Can Join"
+msgstr "Grupos em que você pode entrar"
+
+#: src/pages/conversation/page.blp:49
+msgid "Chat Menu"
+msgstr "Menu da conversa"
+
+#: src/pages/conversation/page.blp:89
+msgid "Search messages"
+msgstr "Pesquisar mensagens"
+
+#: src/pages/conversation/page.blp:98
+msgid "_Show"
+msgstr "_Mostrar"
+
+#: src/pages/conversation/page.blp:110
+msgid "No Chat Selected"
+msgstr "Nenhuma conversa selecionada"
+
+#: src/pages/conversation/page.blp:111
+msgid "Pick a chat to read and reply"
+msgstr "Escolha uma conversa para ler e responder"
+
+#: src/pages/conversation/page.blp:163
+msgid "Scroll to Newest"
+msgstr "Rolar para a mais recente"
+
+#: src/pages/conversation/page.blp:241
+msgid "Remove Preview"
+msgstr "Remover prévia"
+
+#: src/pages/conversation/page.blp:316
+msgid "Cancel"
+msgstr "Cancelar"
+
+#: src/pages/conversation/page.blp:339
+msgid "Attach"
+msgstr "Anexar"
+
+#: src/pages/conversation/page.blp:346
+msgid "Insert Emoji"
+msgstr "Inserir emoji"
+
+#: src/pages/conversation/page.blp:356
+msgid "Formatting"
+msgstr "Formatação"
+
+#: src/pages/conversation/page.blp:417
+msgid "Record Voice Message"
+msgstr "Gravar mensagem de voz"
+
+#: src/pages/conversation/page.blp:442
+msgid "Discard"
+msgstr "Descartar"
+
+#: src/pages/conversation/page.blp:475
+msgid "Send Voice Message"
+msgstr "Enviar mensagem de voz"
+
+#: src/pages/conversation/page.blp:497 src/pages/conversation/page.rs:1121
+msgid "Star"
+msgstr "Favoritar"
+
+#: src/pages/conversation/page.blp:508
+msgid "Delete"
+msgstr "Excluir"
+
+#: src/pages/conversation/page.blp:515
+msgid "Forward"
+msgstr "Encaminhar"
+
+#: src/pages/conversation/page.blp:541
+msgid "_Bold"
+msgstr "_Negrito"
+
+#: src/pages/conversation/page.blp:546
+msgid "_Italic"
+msgstr "_Itálico"
+
+#: src/pages/conversation/page.blp:551
+msgid "_Strikethrough"
+msgstr "_Tachado"
+
+#: src/pages/conversation/page.blp:556
+msgid "M_onospace"
+msgstr "M_onoespaçado"
+
+#: src/pages/conversation/page.blp:561
+msgid "S_poiler"
+msgstr "_Spoiler"
+
+#: src/pages/conversation/page.blp:570
+msgid "_Photos and Videos…"
+msgstr "_Fotos e vídeos…"
+
+#: src/pages/conversation/page.blp:575
+msgid "_Files…"
+msgstr "_Arquivos…"
+
+#: src/pages/conversation/page.blp:580
+msgid "_Video Message…"
+msgstr "Mensagem de _vídeo…"
+
+#: src/pages/conversation/page.blp:587
+msgid "P_oll…"
+msgstr "_Enquete…"
+
+#: src/pages/conversation/page.blp:592
+msgid "_Location…"
+msgstr "_Localização…"
+
+#: src/pages/conversation/page.blp:597
+msgid "_Event…"
+msgstr "_Evento…"
+
+#: src/pages/conversation/page.blp:602
+msgid "_Contact…"
+msgstr "_Contato…"
+
+#: src/pages/conversation/page.rs:360
+msgid "This person can’t be messaged privately from here"
+msgstr "Não é possível enviar mensagens privadas para esta pessoa por aqui"
+
+#: src/pages/conversation/page.rs:397
+msgid "Edit History"
+msgstr "Histórico de edições"
+
+#: src/pages/conversation/page.rs:409
+msgid "Now"
+msgstr "Agora"
+
+#: src/pages/conversation/page.rs:507
+msgid "Poll Votes"
+msgstr "Votos da enquete"
+
+#: src/pages/conversation/page.rs:556
+msgid "Added to your favorite stickers"
+msgstr "Adicionada às suas figurinhas favoritas"
+
+#: src/pages/conversation/page.rs:583
+msgid "Asking your phone for this chat’s history"
+msgstr "Pedindo ao seu telefone o histórico desta conversa"
+
+#: src/pages/conversation/page.rs:1107
+msgid "1 Selected"
+msgstr "1 selecionada"
+
+#: src/pages/conversation/page.rs:1109
+#, rust-format
+msgid "{} Selected"
+msgstr "{} selecionadas"
+
+#: src/pages/conversation/page.rs:1121
+msgid "Unstar"
+msgstr "Remover dos favoritos"
+
+#: src/pages/conversation/page.rs:1191
+msgid "Delete Message?"
+msgstr "Apagar mensagem?"
+
+#: src/pages/conversation/page.rs:1193
+#, rust-format
+msgid "Delete {} Messages?"
+msgstr "Apagar {} mensagens?"
+
+#: src/pages/conversation/page.rs:1201
+msgid "Delete for _Me"
+msgstr "Apagar para _mim"
+
+#: src/pages/conversation/page.rs:1253
+#, rust-format
+msgid "Sending… {}%"
+msgstr "Enviando… {}%"
+
+#: src/pages/conversation/page.rs:1256
+#, rust-format
+msgid "{} min left"
+msgstr "{} min restantes"
+
+#: src/pages/conversation/page.rs:1258
+#, rust-format
+msgid "{} s left"
+msgstr "{} s restantes"
+
+#: src/pages/conversation/page.rs:1276
+msgid "Cancel Sending"
+msgstr "Cancelar envio"
+
+#: src/pages/conversation/page.rs:1449
+#, rust-format
+msgid "{} members"
+msgstr "{} membros"
+
+#: src/pages/conversation/page.rs:1451
+msgid "online"
+msgstr "online"
+
+#: src/pages/conversation/page.rs:1453
+#, rust-format
+msgid "last seen {}"
+msgstr "visto(a) por último {}"
+
+#: src/pages/conversation/page.rs:1470
+msgid "You are no longer in this group"
+msgstr "Você não faz mais parte deste grupo"
+
+#: src/pages/conversation/page.rs:1472
+msgid "Only admins can send messages"
+msgstr "Apenas admins podem enviar mensagens"
+
+#: src/pages/conversation/page.rs:1479 src/pages/new_chat/dialog.rs:207
+msgid "_Voice Call"
+msgstr "Chamada de _voz"
+
+#: src/pages/conversation/page.rs:1480 src/pages/new_chat/dialog.rs:208
+msgid "Vi_deo Call"
+msgstr "Video_chamada"
+
+#: src/pages/conversation/page.rs:1484
+msgid "_Unpin Chat"
+msgstr "_Desafixar conversa"
+
+#: src/pages/conversation/page.rs:1484
+msgid "_Pin Chat"
+msgstr "_Fixar conversa"
+
+#: src/pages/conversation/page.rs:1492
+msgid "Un_archive Chat"
+msgstr "Des_arquivar conversa"
+
+#: src/pages/conversation/page.rs:1492
+msgid "_Archive Chat"
+msgstr "_Arquivar conversa"
+
+#: src/pages/conversation/page.rs:1497
+msgid "_Reload History"
+msgstr "_Recarregar histórico"
+
+#: src/pages/conversation/page.rs:1850
+#, rust-format
+msgid "Replying privately to {} in {}"
+msgstr "Respondendo em particular a {} em {}"
+
+#: src/pages/conversation/page.rs:1878
+msgid "Edit Message"
+msgstr "Editar mensagem"
+
+#: src/pages/conversation/page.rs:2178
+msgid "Hold on a little longer to record a voice message"
+msgstr "Segure um pouco mais para gravar uma mensagem de voz"
+
+#: src/pages/conversation/page.rs:2182
+msgid "Could not record"
+msgstr "Não foi possível gravar"
+
+#: src/pages/conversation/page.rs:2205
+msgid "Send Voice Message?"
+msgstr "Enviar mensagem de voz?"
+
+#: src/pages/conversation/page.rs:2208
+msgid "_Discard"
+msgstr "_Descartar"
+
+#: src/pages/conversation/page.rs:2238
+msgid "Send Sticker?"
+msgstr "Enviar figurinha?"
+
+#: src/pages/conversation/page.rs:2250
+msgid "New Poll"
+msgstr "Nova enquete"
+
+#: src/pages/conversation/page.rs:2256
+msgid "Question"
+msgstr "Pergunta"
+
+#: src/pages/conversation/page.rs:2281
+msgid "_Add Option"
+msgstr "_Adicionar opção"
+
+#: src/pages/conversation/page.rs:2291
+msgid "Allow Multiple Answers"
+msgstr "Permitir várias respostas"
+
+#: src/pages/conversation/page.rs:2294
+msgid "Make This a Quiz"
+msgstr "Transformar em quiz"
+
+#: src/pages/conversation/page.rs:2295
+msgid "Mark one answer as correct and reveal it after voting"
+msgstr "Marque uma resposta como correta e revele-a após a votação"
+
+#: src/pages/conversation/page.rs:2298
+msgid "Correct Answer"
+msgstr "Resposta correta"
+
+#: src/pages/conversation/page.rs:2375
+msgid "Send Location"
+msgstr "Enviar localização"
+
+#: src/pages/conversation/page.rs:2376
+msgid "Paste coordinates or a link to a place on a map"
+msgstr "Cole coordenadas ou um link para um lugar no mapa"
+
+#: src/pages/conversation/page.rs:2382
+msgid "Place"
+msgstr "Local"
+
+#: src/pages/conversation/page.rs:2424 src/pages/conversation/page.rs:2430
+#: src/pages/updates/composer/media_status.rs:178 src/pages/updates/page.rs:346
+msgid "Photos and Videos"
+msgstr "Fotos e vídeos"
+
+#: src/pages/conversation/page.rs:2599
+msgid "Delete for Everyone?"
+msgstr "Apagar para todos?"
+
+#: src/pages/conversation/page.rs:2600
+msgid ""
+"The message will be replaced with “This message was deleted” for everyone in "
+"the chat."
+msgstr "A mensagem será substituída por “Esta mensagem foi apagada” para todos na conversa."
+
+#: src/pages/conversation/sharing.rs:34
+msgid "New Event"
+msgstr "Novo evento"
+
+#: src/pages/conversation/sharing.rs:41
+msgid "Event Name"
+msgstr "Nome do evento"
+
+#: src/pages/conversation/sharing.rs:52
+msgid "When"
+msgstr "Quando"
+
+#: src/pages/conversation/sharing.rs:61
+msgid "Starts"
+msgstr "Início"
+
+#: src/pages/conversation/sharing.rs:64
+msgid "End Time"
+msgstr "Horário de término"
+
+#: src/pages/conversation/sharing.rs:66
+msgid "Ends"
+msgstr "Término"
+
+#: src/pages/conversation/sharing.rs:71
+msgid "A voice or video call instead of a meeting"
+msgstr "Uma chamada de voz ou vídeo em vez de uma reunião"
+
+#: src/pages/conversation/sharing.rs:120
+msgid "Share Contacts"
+msgstr "Compartilhar contatos"
+
+#: src/pages/labels.rs:29
+msgid "New Label"
+msgstr "Nova etiqueta"
+
+#: src/pages/labels.rs:46 src/pages/labels.rs:97
+msgid "Labels"
+msgstr "Etiquetas"
+
+#: src/pages/login/page.blp:78
+msgid "Steps to Link"
+msgstr "Passos para vincular"
+
+#: src/pages/login/page.blp:104 src/pages/login/page.blp:448
+msgid "Open WhatsApp on your phone"
+msgstr "Abra o WhatsApp no seu telefone"
+
+#: src/pages/login/page.blp:133 src/pages/login/page.blp:477
+msgid "On Android tap Menu, on iPhone tap Settings"
+msgstr "No Android, toque em Menu; no iPhone, toque em Configurações"
+
+#: src/pages/login/page.blp:162 src/pages/login/page.blp:506
+msgid "Tap Linked Devices, then Link a Device"
+msgstr "Toque em Aparelhos conectados e depois em Conectar um aparelho"
+
+#: src/pages/login/page.blp:191
+msgid "Point your phone at this screen to scan the code"
+msgstr "Aponte seu telefone para esta tela para escanear o código"
+
+#: src/pages/login/page.blp:231
+msgid "QR code to link this computer"
+msgstr "Código QR para vincular este computador"
+
+#: src/pages/login/page.blp:244
+msgid "Link With _Phone Number"
+msgstr "Vincular com _número de telefone"
+
+#: src/pages/login/page.blp:271
+msgid "Enter Phone Number"
+msgstr "Digite o número de telefone"
+
+#: src/pages/login/page.blp:277
+msgid "Enter your phone number with its country code"
+msgstr "Digite seu número de telefone com o código do país"
+
+#: src/pages/login/page.blp:291 src/pages/preferences/dialog.blp:557
+msgid "Phone Number"
+msgstr "Número de telefone"
+
+#: src/pages/login/page.blp:319 src/pages/new_chat/dialog.rs:280
+msgid "_Next"
+msgstr "_Avançar"
+
+#: src/pages/login/page.blp:330 src/pages/login/page.blp:554
+msgid "Link With _QR Code"
+msgstr "Vincular com código _QR"
+
+#: src/pages/login/page.blp:358
+msgid "Enter Code on Phone"
+msgstr "Digite o código no telefone"
+
+#: src/pages/login/page.blp:379
+msgid "Change Phone Number"
+msgstr "Alterar número de telefone"
+
+#: src/pages/login/page.blp:535
+msgid "Tap Link With Phone Number Instead and enter this code"
+msgstr "Toque em Conectar com número de telefone e digite este código"
+
+#: src/pages/login/page.blp:586
+msgid "Your personal messages are end-to-end encrypted"
+msgstr "Suas mensagens pessoais são protegidas com criptografia de ponta a ponta"
+
+#: src/pages/login/page.blp:597
+msgid "Conversations is not affiliated with WhatsApp or Meta"
+msgstr "O Conversas não é afiliado ao WhatsApp nem à Meta"
+
+#: src/pages/new_chat/dialog.rs:31
+msgid "No contacts found"
+msgstr "Nenhum contato encontrado"
+
+#: src/pages/new_chat/dialog.rs:118
+msgid "New Group"
+msgstr "Novo grupo"
+
+#: src/pages/new_chat/dialog.rs:119
+msgid "Join Group by Link"
+msgstr "Entrar em grupo por link"
+
+#: src/pages/new_chat/dialog.rs:120 src/pages/new_chat/dialog.rs:369
+msgid "New Channel"
+msgstr "Novo canal"
+
+#: src/pages/new_chat/dialog.rs:122
+msgid "Message Yourself"
+msgstr "Mensagem para você mesmo"
+
+#: src/pages/new_chat/dialog.rs:370
+msgid ""
+"Anyone can find and follow a channel. Followers don’t see your phone number."
+msgstr "Qualquer pessoa pode encontrar e seguir um canal. Os seguidores não veem seu número de telefone."
+
+#: src/pages/new_chat/dialog.rs:376
+msgid "Channel Name"
+msgstr "Nome do canal"
+
+#: src/pages/new_chat/dialog.rs:379
+msgid "Description (Optional)"
+msgstr "Descrição (opcional)"
+
+#: src/pages/new_chat/dialog.rs:384
+msgid "C_reate"
+msgstr "C_riar"
+
+#: src/pages/new_chat/dialog.rs:406
+msgid "Join by Link"
+msgstr "Entrar por link"
+
+#: src/pages/new_chat/dialog.rs:407
+msgid "Paste a group invite link or a channel link"
+msgstr "Cole um link de convite de grupo ou um link de canal"
+
+#: src/pages/new_chat/dialog.rs:417
+msgid "_Continue"
+msgstr "_Continuar"
+
+#: src/pages/new_chat/dialog.rs:430
+msgid "That is not a channel link"
+msgstr "Isso não é um link de canal"
+
+#: src/pages/new_chat/dialog.rs:446
+msgid "That is not a group invite link"
+msgstr "Isso não é um link de convite de grupo"
+
+#: src/pages/preferences/dialog.blp:14
+msgid "Behavior"
+msgstr "Comportamento"
+
+#: src/pages/preferences/dialog.blp:17
+msgid "Run in Background"
+msgstr "Executar em segundo plano"
+
+#: src/pages/preferences/dialog.blp:18
+msgid "Keep receiving messages after closing the window"
+msgstr "Continue recebendo mensagens após fechar a janela"
+
+#: src/pages/preferences/dialog.blp:22
+msgid "Run on Startup"
+msgstr "Executar ao iniciar"
+
+#: src/pages/preferences/dialog.blp:23
+msgid "Start in the background when you log in"
+msgstr "Inicia em segundo plano quando você entra na sessão"
+
+#: src/pages/preferences/dialog.blp:28
+msgid "Send With Enter"
+msgstr "Enviar com Enter"
+
+#: src/pages/preferences/dialog.blp:29
+msgid "Use Shift+Enter for a new line. When off, Ctrl+Enter sends"
+msgstr "Use Shift+Enter para uma nova linha. Quando desativado, Ctrl+Enter envia"
+
+#: src/pages/preferences/dialog.blp:33
+msgid "GIPHY API Key for GIF Search"
+msgstr "Chave de API do GIPHY para busca de GIFs"
+
+#: src/pages/preferences/dialog.blp:39
+msgid "Keep Chats Archived"
+msgstr "Manter conversas arquivadas"
+
+#: src/pages/preferences/dialog.blp:40
+msgid ""
+"New messages leave archived chats archived. Shared with your other devices"
+msgstr "Novas mensagens mantêm as conversas arquivadas. Compartilhado com seus outros dispositivos"
+
+#: src/pages/preferences/dialog.blp:44
+msgid "Get Older Messages"
+msgstr "Obter mensagens antigas"
+
+#: src/pages/preferences/dialog.blp:45
+msgid "Fills in history in the background, starting with the open chat"
+msgstr "Preenche o histórico em segundo plano, começando pela conversa aberta"
+
+#: src/pages/preferences/dialog.blp:49
+msgid "Download Media Automatically"
+msgstr "Baixar mídia automaticamente"
+
+#: src/pages/preferences/dialog.blp:50
+msgid "Following the rules on the Storage page"
+msgstr "Seguindo as regras da página Armazenamento"
+
+#: src/pages/preferences/dialog.blp:59
+msgid "Notify about new messages in chats that are not muted"
+msgstr "Notifica sobre novas mensagens em conversas que não estão silenciadas"
+
+#: src/pages/preferences/dialog.blp:63
+msgid "Sound"
+msgstr "Som"
+
+#: src/pages/preferences/dialog.blp:70
+msgid "Custom…"
+msgstr "Personalizado…"
+
+#: src/pages/preferences/dialog.blp:76
+msgid "Show Message Previews"
+msgstr "Mostrar prévia das mensagens"
+
+#: src/pages/preferences/dialog.blp:77
+msgid "Show who wrote and what in notifications"
+msgstr "Mostra quem escreveu e o quê nas notificações"
+
+#: src/pages/preferences/dialog.blp:82
+msgid "Reaction Notifications"
+msgstr "Notificações de reações"
+
+#: src/pages/preferences/dialog.blp:83
+msgid "Notify when someone reacts to your messages"
+msgstr "Notifica quando alguém reage às suas mensagens"
+
+#: src/pages/preferences/dialog.blp:95
+msgid "These apply to this computer only"
+msgstr "Estas configurações se aplicam apenas a este computador"
+
+#: src/pages/preferences/dialog.blp:98
+msgid "Read Receipts"
+msgstr "Confirmações de leitura"
+
+#: src/pages/preferences/dialog.blp:99
+msgid "Let people see when you have read their messages"
+msgstr "Permite que as pessoas vejam quando você leu as mensagens delas"
+
+#: src/pages/preferences/dialog.blp:103
+msgid "Typing Indicator"
+msgstr "Indicador de digitação"
+
+#: src/pages/preferences/dialog.blp:104
+msgid "Let people see when you are typing"
+msgstr "Permite que as pessoas vejam quando você está digitando"
+
+#: src/pages/preferences/dialog.blp:108
+msgid "Map Previews"
+msgstr "Pré-visualizações de mapa"
+
+#: src/pages/preferences/dialog.blp:109
+msgid "Show a map for shared locations. Loads map pictures from OpenStreetMap"
+msgstr "Mostra um mapa para locais compartilhados. Carrega imagens de mapa do OpenStreetMap"
+
+#: src/pages/preferences/dialog.blp:113
+msgid "Link Previews"
+msgstr "Pré-visualizações de links"
+
+#: src/pages/preferences/dialog.blp:114
+msgid "Attach a preview when you share a link. Shared with your other devices"
+msgstr "Anexa uma prévia quando você compartilha um link. Compartilhado com seus outros dispositivos"
+
+#: src/pages/preferences/dialog.blp:119
+msgid "Who Can See"
+msgstr "Quem pode ver"
+
+#: src/pages/preferences/dialog.blp:120
+msgid "Your WhatsApp account settings, shared with your other devices"
+msgstr "As configurações da sua conta do WhatsApp, compartilhadas com seus outros dispositivos"
+
+#: src/pages/preferences/dialog.blp:127
+msgid "Default Message Timer"
+msgstr "Temporizador padrão de mensagens"
+
+#: src/pages/preferences/dialog.blp:128
+msgid "New chats you start will disappear after this time"
+msgstr "Novas conversas que você iniciar desaparecerão após este tempo"
+
+#: src/pages/preferences/dialog.blp:142
+msgid "App Lock"
+msgstr "Bloqueio do aplicativo"
+
+#: src/pages/preferences/dialog.blp:146
+msgid "Ask for a PIN or password to open the app"
+msgstr "Pede um PIN ou senha para abrir o aplicativo"
+
+#: src/pages/preferences/dialog.blp:150
+msgid "Lock After"
+msgstr "Bloquear após"
+
+#: src/pages/preferences/dialog.blp:155
+msgid "Only When Started"
+msgstr "Apenas ao iniciar"
+
+#: src/pages/preferences/dialog.blp:156
+msgid "1 Minute Away"
+msgstr "1 minuto ausente"
+
+#: src/pages/preferences/dialog.blp:157
+msgid "5 Minutes Away"
+msgstr "5 minutos ausente"
+
+#: src/pages/preferences/dialog.blp:158
+msgid "15 Minutes Away"
+msgstr "15 minutos ausente"
+
+#: src/pages/preferences/dialog.blp:159
+msgid "30 Minutes Away"
+msgstr "30 minutos ausente"
+
+#: src/pages/preferences/dialog.blp:160
+msgid "1 Hour Away"
+msgstr "1 hora ausente"
+
+#: src/pages/preferences/dialog.blp:166
+msgid "Lock Now"
+msgstr "Bloquear agora"
+
+#: src/pages/preferences/dialog.blp:175 src/pages/preferences/lists.rs:175
+msgid "Kept Messages"
+msgstr "Mensagens mantidas"
+
+#: src/pages/preferences/dialog.blp:186 src/pages/preferences/lists.rs:235
+msgid "Blocked Contacts"
+msgstr "Contatos bloqueados"
+
+#: src/pages/preferences/dialog.blp:200
+msgid "Extras"
+msgstr "Extras"
+
+#: src/pages/preferences/dialog.blp:205
+msgid "Hide what WhatsApp would otherwise tell people about you"
+msgstr "Oculta o que o WhatsApp normalmente contaria às pessoas sobre você"
+
+#: src/pages/preferences/dialog.blp:209
+msgid ""
+"Freeze last seen, hide typing, and send no read or status receipts. Delivery "
+"receipts still go out, as on every WhatsApp client"
+msgstr "Congela o \"visto por último\", oculta a digitação e não envia confirmações de leitura nem de status. As confirmações de entrega ainda são enviadas, como em qualquer cliente do WhatsApp"
+
+#: src/pages/preferences/dialog.blp:213
+msgid "Freeze Last Seen"
+msgstr "Congelar \"visto por último\""
+
+#: src/pages/preferences/dialog.blp:214
+msgid "Do not show as online"
+msgstr "Não aparecer como online"
+
+#: src/pages/preferences/dialog.blp:218
+msgid "Read Receipts After Replying"
+msgstr "Confirmação de leitura após responder"
+
+#: src/pages/preferences/dialog.blp:219
+msgid "Only mark a chat read once you reply to it"
+msgstr "Marca uma conversa como lida apenas depois que você responder"
+
+#: src/pages/preferences/dialog.blp:223
+msgid "Do Not Disturb"
+msgstr "Não perturbe"
+
+#: src/pages/preferences/dialog.blp:224
+msgid "Disconnect and silence notifications. Chats stay readable"
+msgstr "Desconecta e silencia notificações. As conversas continuam legíveis"
+
+#: src/pages/preferences/dialog.blp:229
+msgid "Deleted Messages and View Once"
+msgstr "Mensagens apagadas e visualização única"
+
+#: src/pages/preferences/dialog.blp:232
+msgid "Keep Deleted Messages"
+msgstr "Manter mensagens apagadas"
+
+#: src/pages/preferences/dialog.blp:233
+msgid "Keep messages their senders deleted, marked as deleted"
+msgstr "Mantém mensagens que os remetentes apagaram, marcadas como apagadas"
+
+#: src/pages/preferences/dialog.blp:237
+msgid "Keep Deleted Statuses"
+msgstr "Manter status apagados"
+
+#: src/pages/preferences/dialog.blp:241
+msgid "View Statuses Anonymously"
+msgstr "Ver status anonimamente"
+
+#: src/pages/preferences/dialog.blp:242
+msgid "Send no view receipts for statuses"
+msgstr "Não envia confirmação de visualização de status"
+
+#: src/pages/preferences/dialog.blp:247
+msgid "Save view once photos, videos and voice messages when they arrive"
+msgstr "Salva fotos, vídeos e mensagens de voz de visualização única quando chegarem"
+
+#: src/pages/preferences/dialog.blp:251
+msgid "Hide View Once Until Clicked"
+msgstr "Ocultar visualização única até clicar"
+
+#: src/pages/preferences/dialog.blp:260
+msgid "Hide Sender"
+msgstr "Ocultar remetente"
+
+#: src/pages/preferences/dialog.blp:264
+msgid "Hide Message Text"
+msgstr "Ocultar texto da mensagem"
+
+#: src/pages/preferences/dialog.blp:268
+msgid "Hide Caller"
+msgstr "Ocultar quem liga"
+
+#: src/pages/preferences/dialog.blp:272
+msgid "New Status Alerts"
+msgstr "Alertas de novo status"
+
+#: src/pages/preferences/dialog.blp:280
+msgid "Reject Calls From Unknown Numbers"
+msgstr "Rejeitar chamadas de números desconhecidos"
+
+#: src/pages/preferences/dialog.blp:284
+msgid "Ask Before Calling"
+msgstr "Perguntar antes de ligar"
+
+#: src/pages/preferences/dialog.blp:288
+msgid "Hide Call Buttons"
+msgstr "Ocultar botões de chamada"
+
+#: src/pages/preferences/dialog.blp:296
+msgid "Alert When Messages Are Deleted"
+msgstr "Alertar quando mensagens forem apagadas"
+
+#: src/pages/preferences/dialog.blp:297
+msgid "With Keep Deleted Messages, say who deleted what"
+msgstr "Com \"Manter mensagens apagadas\", mostra quem apagou o quê"
+
+#: src/pages/preferences/dialog.blp:301
+msgid "Quick Reactions"
+msgstr "Reações rápidas"
+
+#: src/pages/preferences/dialog.blp:307
+msgid "Copy With Time and Sender"
+msgstr "Copiar com horário e remetente"
+
+#: src/pages/preferences/dialog.blp:311
+msgid "Forward Without “Forwarded” Label"
+msgstr "Encaminhar sem o rótulo \"Encaminhada\""
+
+#: src/pages/preferences/dialog.blp:315
+msgid "Forward Audio as Voice Messages"
+msgstr "Encaminhar áudio como mensagens de voz"
+
+#: src/pages/preferences/dialog.blp:319
+msgid "Send Photos in HD"
+msgstr "Enviar fotos em HD"
+
+#: src/pages/preferences/dialog.blp:323 src/pages/preferences/lists.rs:91
+msgid "Quick Replies"
+msgstr "Respostas rápidas"
+
+#: src/pages/preferences/dialog.blp:324
+msgid "Type /shortcut and a space to insert a saved text"
+msgstr "Digite /atalho e um espaço para inserir um texto salvo"
+
+#: src/pages/preferences/dialog.blp:335 src/pages/preferences/lists.rs:123
+msgid "Reminders"
+msgstr "Lembretes"
+
+#: src/pages/preferences/dialog.blp:347
+msgid "Chat List"
+msgstr "Lista de conversas"
+
+#: src/pages/preferences/dialog.blp:350
+msgid "Filter Tabs"
+msgstr "Abas de filtro"
+
+#: src/pages/preferences/dialog.blp:351
+msgid "All, Unread, Groups and Favorites above the chats"
+msgstr "Tudo, Não lidas, Grupos e Favoritas acima das conversas"
+
+#: src/pages/preferences/dialog.blp:355
+msgid "Unlimited Pins"
+msgstr "Fixações ilimitadas"
+
+#: src/pages/preferences/dialog.blp:356
+msgid "Pin any number of chats on this computer"
+msgstr "Fixa qualquer quantidade de conversas neste computador"
+
+#: src/pages/preferences/dialog.blp:363
+msgid "Storage"
+msgstr "Armazenamento"
+
+#: src/pages/preferences/dialog.blp:367
+msgid "Media on This Computer"
+msgstr "Mídia neste computador"
+
+#: src/pages/preferences/dialog.blp:394
+msgid "Other Files"
+msgstr "Outros arquivos"
+
+#: src/pages/preferences/dialog.blp:406
+msgid "_Clear Media Cache…"
+msgstr "_Limpar cache de mídia…"
+
+#: src/pages/preferences/dialog.blp:412
+msgid "Clean _Up Old Messages…"
+msgstr "L_impar mensagens antigas…"
+
+#: src/pages/preferences/dialog.blp:419 src/pages/tools.rs:158
+msgid "Downloads"
+msgstr "Downloads"
+
+#: src/pages/preferences/dialog.blp:422 src/pages/preferences/dialog.rs:213
+msgid "Download Folder"
+msgstr "Pasta de downloads"
+
+#: src/pages/preferences/dialog.blp:433
+msgid "Download Photos Automatically"
+msgstr "Baixar fotos automaticamente"
+
+#: src/pages/preferences/dialog.blp:437
+msgid "Download Voice Messages and Audio Automatically"
+msgstr "Baixar mensagens de voz e áudios automaticamente"
+
+#: src/pages/preferences/dialog.blp:441
+msgid "Download Videos Automatically"
+msgstr "Baixar vídeos automaticamente"
+
+#: src/pages/preferences/dialog.blp:445
+msgid "Download Files Automatically"
+msgstr "Baixar arquivos automaticamente"
+
+#: src/pages/preferences/dialog.blp:449
+msgid "Download Stickers Automatically"
+msgstr "Baixar figurinhas automaticamente"
+
+#: src/pages/preferences/dialog.blp:453
+msgid "Largest Automatic Download (MB)"
+msgstr "Maior download automático (MB)"
+
+#: src/pages/preferences/dialog.blp:463
+msgid "Downloads at Once"
+msgstr "Downloads simultâneos"
+
+#: src/pages/preferences/dialog.blp:473
+msgid "Download Queue"
+msgstr "Fila de downloads"
+
+#: src/pages/preferences/dialog.blp:487
+msgid "Account"
+msgstr "Conta"
+
+#: src/pages/preferences/dialog.blp:507
+msgid "_Change Picture…"
+msgstr "_Alterar imagem…"
+
+#: src/pages/preferences/dialog.blp:522
+msgid "About"
+msgstr "Sobre"
+
+#: src/pages/preferences/dialog.blp:538
+msgid "Username"
+msgstr "Nome de usuário"
+
+#: src/pages/preferences/dialog.blp:572
+msgid "Show QR Code"
+msgstr "Mostrar código QR"
+
+#: src/pages/preferences/dialog.blp:584
+msgid "_Unlink This Computer"
+msgstr "_Desvincular este computador"
+
+#: src/pages/preferences/dialog.rs:199
+msgid "Clear Media Cache?"
+msgstr "Limpar cache de mídia?"
+
+#: src/pages/preferences/dialog.rs:200
+msgid ""
+"Downloaded photos, videos and files are removed from this computer. They "
+"download again when you open them."
+msgstr "Fotos, vídeos e arquivos baixados serão removidos deste computador. Eles serão baixados novamente quando você os abrir."
+
+#: src/pages/preferences/dialog.rs:448
+msgid "The app’s own folder"
+msgstr "A própria pasta do aplicativo"
+
+#: src/pages/preferences/dialog.rs:619
+msgid "Sounds"
+msgstr "Sons"
+
+#: src/pages/preferences/dialog.rs:655
+msgid "Profile Picture"
+msgstr "Foto do perfil"
+
+#: src/pages/preferences/dialog.rs:692
+msgid "Set Lock Code"
+msgstr "Definir código de bloqueio"
+
+#: src/pages/preferences/dialog.rs:693
+msgid "Use a PIN of 4 to 8 digits, or a password of at least 4 characters."
+msgstr "Use um PIN de 4 a 8 dígitos ou uma senha de pelo menos 4 caracteres."
+
+#: src/pages/preferences/dialog.rs:699
+msgid "Kind"
+msgstr "Tipo"
+
+#: src/pages/preferences/dialog.rs:700
+msgid "PIN"
+msgstr "PIN"
+
+#: src/pages/preferences/dialog.rs:700
+msgid "Password"
+msgstr "Senha"
+
+#: src/pages/preferences/dialog.rs:704
+msgid "Repeat Code"
+msgstr "Repita o código"
+
+#: src/pages/preferences/dialog.rs:709
+msgid "_Set Code"
+msgstr "_Definir código"
+
+#: src/pages/preferences/dialog.rs:754
+msgid "Turn Off App Lock?"
+msgstr "Desativar bloqueio do aplicativo?"
+
+#: src/pages/preferences/dialog.rs:754
+msgid "Enter the current code."
+msgstr "Digite o código atual."
+
+#: src/pages/preferences/dialog.rs:762
+msgid "_Turn Off"
+msgstr "_Desativar"
+
+#: src/pages/preferences/dialog.rs:809
+msgid "My QR Code"
+msgstr "Meu código QR"
+
+#: src/pages/preferences/dialog.rs:810
+msgid "Anyone who scans this can start a chat with you"
+msgstr "Qualquer pessoa que escanear isto pode iniciar uma conversa com você"
+
+#: src/pages/preferences/dialog.rs:831
+msgid "Unlink This Computer?"
+msgstr "Desvincular este computador?"
+
+#: src/pages/preferences/dialog.rs:832
+msgid ""
+"Your chats will be removed from this computer. They stay on your phone, and "
+"you can link again at any time."
+msgstr "Suas conversas serão removidas deste computador. Elas permanecem no seu telefone e você pode vincular novamente a qualquer momento."
+
+#: src/pages/preferences/dialog.rs:834
+msgid "_Unlink"
+msgstr "_Desvincular"
+
+#: src/pages/preferences/lists.rs:51
+msgid ""
+"Type a shortcut such as /hello and a space in a chat to insert its text."
+msgstr "Digite um atalho como /ola e um espaço em uma conversa para inserir o texto."
+
+#: src/pages/preferences/lists.rs:53
+msgid "Shortcut"
+msgstr "Atalho"
+
+#: src/pages/preferences/lists.rs:55
+msgid "Text"
+msgstr "Texto"
+
+#: src/pages/preferences/lists.rs:59
+msgid "_Add Quick Reply"
+msgstr "_Adicionar resposta rápida"
+
+#: src/pages/preferences/lists.rs:65
+msgid "Saved"
+msgstr "Salvo"
+
+#: src/pages/preferences/lists.rs:102
+msgid "Delete Quick Reply"
+msgstr "Excluir resposta rápida"
+
+#: src/pages/preferences/lists.rs:120
+msgid "Set a reminder from a message’s menu."
+msgstr "Defina um lembrete pelo menu de uma mensagem."
+
+#: src/pages/preferences/lists.rs:137
+msgid "Cancel Reminder"
+msgstr "Cancelar lembrete"
+
+#: src/pages/preferences/lists.rs:155
+msgid "Messages kept from disappearing chats."
+msgstr "Mensagens mantidas de conversas temporárias."
+
+#: src/pages/preferences/lists.rs:189
+msgid "No kept messages"
+msgstr "Nenhuma mensagem mantida"
+
+#: src/pages/preferences/lists.rs:249
+msgid "No blocked contacts"
+msgstr "Nenhum contato bloqueado"
+
+#: src/pages/starred.rs:13 src/pages/tools.rs:62
+msgid "Starred Messages"
+msgstr "Mensagens favoritas"
+
+#: src/pages/starred.rs:21
+msgid "No Starred Messages"
+msgstr "Nenhuma mensagem favorita"
+
+#: src/pages/starred.rs:22
+msgid "Star messages from their menu to find them here"
+msgstr "Favorite mensagens pelo menu para encontrá-las aqui"
+
+#: src/pages/sticker_maker.rs:47
+msgid "Pictures, GIFs and Videos"
+msgstr "Imagens, GIFs e vídeos"
+
+#: src/pages/sticker_maker.rs:53 src/pages/sticker_maker.rs:85
+msgid "Make a Sticker"
+msgstr "Criar uma figurinha"
+
+#: src/pages/sticker_maker.rs:73
+msgid "Could not use that file"
+msgstr "Não foi possível usar esse arquivo"
+
+#: src/pages/sticker_maker.rs:116
+msgid "Start (Seconds)"
+msgstr "Início (segundos)"
+
+#: src/pages/sticker_maker.rs:119
+msgid "Length (Seconds)"
+msgstr "Duração (segundos)"
+
+#: src/pages/sticker_maker.rs:123
+msgid "Keep the Sound"
+msgstr "Manter o som"
+
+#: src/pages/sticker_maker.rs:132
+msgid "Pack Name"
+msgstr "Nome do pacote"
+
+#: src/pages/sticker_maker.rs:136 src/pages/updates/composer/text_status.rs:78
+msgid "Emoji"
+msgstr "Emoji"
+
+#: src/pages/sticker_maker.rs:143
+msgid "_Send to Chat"
+msgstr "_Enviar para a conversa"
+
+#: src/pages/sticker_packs.rs:41
+msgid "Sticker Pack"
+msgstr "Pacote de figurinhas"
+
+#: src/pages/sticker_packs.rs:46
+msgid "_Add Pack"
+msgstr "_Adicionar pacote"
+
+#: src/pages/sticker_packs.rs:66
+msgid "Could Not Open the Pack"
+msgstr "Não foi possível abrir o pacote"
+
+#: src/pages/sticker_packs.rs:148
+msgid "Import Signal Stickers"
+msgstr "Importar figurinhas do Signal"
+
+#: src/pages/sticker_packs.rs:149
+msgid "Paste a signal.art sticker pack link"
+msgstr "Cole um link de pacote de figurinhas do signal.art"
+
+#: src/pages/sticker_packs.rs:155
+msgid "Link"
+msgstr "Link"
+
+#: src/pages/sticker_packs.rs:159
+msgid "_Import"
+msgstr "_Importar"
+
+#: src/pages/sticker_packs.rs:173
+msgid "New Sticker Pack"
+msgstr "Novo pacote de figurinhas"
+
+#: src/pages/tools.rs:18
+msgid "Clean Up Messages"
+msgstr "Limpar mensagens"
+
+#: src/pages/tools.rs:21
+msgid "Removes messages from this computer only. Your phone keeps them."
+msgstr "Remove mensagens apenas deste computador. Seu telefone as mantém."
+
+#: src/pages/tools.rs:26
+msgid "All Chats"
+msgstr "Todas as conversas"
+
+#: src/pages/tools.rs:33
+msgid "Older Than (Days)"
+msgstr "Mais antigas que (dias)"
+
+#: src/pages/tools.rs:39
+msgid "What"
+msgstr "O quê"
+
+#: src/pages/tools.rs:43
+msgid "Voice Messages and Audio"
+msgstr "Mensagens de voz e áudios"
+
+#: src/pages/tools.rs:46
+msgid "Text Messages"
+msgstr "Mensagens de texto"
+
+#: src/pages/tools.rs:60
+msgid "Keep"
+msgstr "Manter"
+
+#: src/pages/tools.rs:65
+msgid "Pinned Messages"
+msgstr "Mensagens fixadas"
+
+#: src/pages/tools.rs:68
+msgid "Also Delete Downloaded Files"
+msgstr "Excluir também arquivos baixados"
+
+#: src/pages/tools.rs:77
+msgid "Nothing checked yet"
+msgstr "Nada verificado ainda"
+
+#: src/pages/tools.rs:80
+msgid "_Check What Would Go"
+msgstr "_Verificar o que seria removido"
+
+#: src/pages/tools.rs:84
+msgid "_Clean Up…"
+msgstr "_Limpar…"
+
+#: src/pages/tools.rs:162
+msgid "Pause Automatic Downloads"
+msgstr "Pausar downloads automáticos"
+
+#: src/pages/tools.rs:163
+msgid "Downloads you click still start"
+msgstr "Os downloads em que você clicar ainda iniciam"
+
+#: src/pages/updates/composer/media_status.rs:114
+#, rust-format
+msgid "Item {}"
+msgstr "Item {}"
+
+#: src/pages/updates/composer/media_status.rs:127
+msgid "Add Photos or Videos"
+msgstr "Adicionar fotos ou vídeos"
+
+#: src/pages/updates/composer/media_status.rs:140
+msgid "Remove This Item"
+msgstr "Remover este item"
+
+#: src/pages/updates/composer/media_status.rs:184
+#: src/pages/updates/composer/media_status.rs:258 src/pages/updates/page.blp:53
+#: src/pages/updates/page.rs:352
+msgid "Photo or Video Status"
+msgstr "Status de foto ou vídeo"
+
+#: src/pages/updates/composer/media_status.rs:224
+msgid "Draw"
+msgstr "Desenhar"
+
+#: src/pages/updates/composer/media_status.rs:229
+#: src/pages/updates/composer/media_status.rs:317
+msgid "Add Text"
+msgstr "Adicionar texto"
+
+#: src/pages/updates/composer/media_status.rs:230
+msgid "Undo"
+msgstr "Desfazer"
+
+#: src/pages/updates/composer/media_status.rs:235
+msgid "Send in HD"
+msgstr "Enviar em HD"
+
+#: src/pages/updates/composer/media_status.rs:239
+msgid "Add a caption"
+msgstr "Adicionar uma legenda"
+
+#: src/pages/updates/composer/mod.rs:69
+msgid "Status (Contacts)"
+msgstr "Status (contatos)"
+
+#: src/pages/updates/composer/mod.rs:73
+msgid "Who Can See My Status"
+msgstr "Quem pode ver meu status"
+
+#: src/pages/updates/composer/text_status.rs:53
+msgid "Type a status"
+msgstr "Digite um status"
+
+#: src/pages/updates/composer/text_status.rs:99
+msgid "Font"
+msgstr "Fonte"
+
+#: src/pages/updates/composer/text_status.rs:104
+msgid "Background Colour"
+msgstr "Cor de fundo"
+
+#: src/pages/updates/composer/text_status.rs:116 src/pages/updates/page.blp:41
+msgid "Text Status"
+msgstr "Status de texto"
+
+#: src/pages/updates/page.blp:69
+msgid "Status"
+msgstr "Status"
+
+#: src/pages/updates/page.blp:90
+msgid "Recent Updates"
+msgstr "Atualizações recentes"
+
+#: src/pages/updates/page.blp:111
+msgid "Viewed Updates"
+msgstr "Atualizações vistas"
+
+#: src/pages/updates/page.blp:136
+msgid "Muted Updates"
+msgstr "Atualizações silenciadas"
+
+#: src/pages/updates/page.blp:159 src/pages/updates/page.blp:171
+msgid "Channels"
+msgstr "Canais"
+
+#: src/pages/updates/page.blp:188
+msgid ""
+"Stay updated on topics that matter to you. Channels you follow show up here."
+msgstr "Fique por dentro de assuntos que importam para você. Os canais que você segue aparecem aqui."
+
+#: src/pages/updates/page.blp:211
+msgid "Status _Privacy"
+msgstr "_Privacidade do status"
+
+#: src/pages/updates/page.blp:249
+msgid "_Create Channel…"
+msgstr "_Criar canal…"
+
+#: src/pages/updates/page.blp:254
+msgid "_Follow by Link…"
+msgstr "_Seguir por link…"
+
+#: src/pages/updates/page.rs:276
+msgid "Add a status update"
+msgstr "Adicionar uma atualização de status"
+
+#: src/pages/updates/page.rs:281 src/pages/updates/viewer.rs:383
+msgid "My Status"
+msgstr "Meu status"
+
+#: src/pages/updates/privacy.rs:27 src/pages/updates/privacy.rs:136
+msgid "Status Privacy"
+msgstr "Privacidade do status"
+
+#: src/pages/updates/privacy.rs:35
+msgid "Who can see my status updates"
+msgstr "Quem pode ver minhas atualizações de status"
+
+#: src/pages/updates/privacy.rs:36
+msgid "Changes don’t affect status updates you’ve already sent."
+msgstr "As alterações não afetam as atualizações de status que você já enviou."
+
+#: src/pages/updates/privacy.rs:41
+msgid "My Contacts"
+msgstr "Meus contatos"
+
+#: src/pages/updates/privacy.rs:42
+msgid "My Contacts Except…"
+msgstr "Meus contatos, exceto…"
+
+#: src/pages/updates/privacy.rs:43
+msgid "Only Share With…"
+msgstr "Compartilhar apenas com…"
+
+#: src/pages/updates/privacy.rs:238
+msgid "Hide Status From…"
+msgstr "Ocultar status de…"
+
+#: src/pages/updates/privacy.rs:240
+msgid "Share Status With…"
+msgstr "Compartilhar status com…"
+
+#: src/pages/updates/viewer.blp:196 src/pages/updates/viewer.rs:525
+#: src/pages/updates/viewer.rs:547
+msgid "No Views Yet"
+msgstr "Nenhuma visualização ainda"
+
+#: src/pages/updates/viewer.blp:220
+msgid "Reply…"
+msgstr "Responder…"
+
+#: src/pages/updates/viewer.rs:478
+msgid "This status has not downloaded yet"
+msgstr "Este status ainda não foi baixado"
+
+#: src/pages/updates/viewer.rs:526
+#, rust-format
+msgid "{} View"
+msgid_plural "{} Views"
+msgstr[0] "{} visualização"
+msgstr[1] "{} visualizações"
+
+#: src/pages/updates/viewer.rs:539
+msgid "Viewed By"
+msgstr "Visto por"
+
+#: src/pages/updates/viewer.rs:548
+msgid ""
+"People who see this update appear here. Those who turned off read receipts "
+"are not shown."
+msgstr "As pessoas que virem esta atualização aparecem aqui. Quem desativou as confirmações de leitura não é exibido."
+
+#: src/pages/updates/viewer.rs:635
+msgid "Unmute"
+msgstr "Reativar som"
+
+#: src/pages/updates/viewer.rs:728
+#, rust-format
+msgid "React with {}"
+msgstr "Reagir com {}"
+
+#: src/pages/updates/viewer.rs:752
+msgid "Reply sent"
+msgstr "Resposta enviada"
+
+#: src/integrations/whatsapp/util.rs
+msgid "24 hours"
+msgstr "24 horas"
+
+
+#: src/integrations/whatsapp/util.rs
+msgid "7 days"
+msgstr "7 dias"
+
+
+#: src/integrations/whatsapp/util.rs
+msgid "90 days"
+msgstr "90 dias"
+
+
+#: src/integrations/whatsapp/new_group.rs
+msgid "A group name can have at most {count} characters."
+msgstr "O nome de um grupo pode ter no máximo {count} caracteres."
+
+
+#: src/integrations/whatsapp/group_admin.rs
+msgid "Add other members"
+msgstr "Adicionar outros membros"
+
+
+#: src/integrations/whatsapp/group_admin.rs
+msgid "Add people to the group."
+msgstr "Adicionar pessoas ao grupo."
+
+
+#: src/integrations/whatsapp/settings.rs
+msgid "After 1 hour"
+msgstr "Após 1 hora"
+
+
+#: src/integrations/whatsapp/settings.rs
+msgid "After 1 minute"
+msgstr "Após 1 minuto"
+
+
+#: src/integrations/whatsapp/settings.rs
+msgid "After 15 minutes"
+msgstr "Após 15 minutos"
+
+
+#: src/integrations/whatsapp/settings.rs
+msgid "After 30 minutes"
+msgstr "Após 30 minutos"
+
+
+#: src/integrations/whatsapp/settings.rs
+msgid "After 5 minutes"
+msgstr "Após 5 minutos"
+
+
+#: src/integrations/whatsapp/group_admin.rs
+msgid "Approve new members"
+msgstr "Aprovar novos membros"
+
+
+#: src/integrations/whatsapp/util.rs
+msgid "April"
+msgstr "Abril"
+
+
+#: src/integrations/whatsapp/util.rs
+msgid "August"
+msgstr "Agosto"
+
+
+#: src/integrations/whatsapp/group_admin.rs
+msgid "Change the group's name, photo, description and disappearing messages."
+msgstr "Altera o nome, a foto, a descrição e as mensagens temporárias do grupo."
+
+
+#: src/integrations/whatsapp/new_group.rs
+msgid "Choose at least one person for the group."
+msgstr "Escolha pelo menos uma pessoa para o grupo."
+
+
+#: src/integrations/whatsapp/blocking.rs
+msgid "Connect to WhatsApp to block or unblock contacts."
+msgstr "Conecte-se ao WhatsApp para bloquear ou desbloquear contatos."
+
+
+#: src/integrations/whatsapp/group_admin.rs
+msgid "Connect to WhatsApp to change the group."
+msgstr "Conecte-se ao WhatsApp para alterar o grupo."
+
+
+#: src/integrations/whatsapp/new_group.rs
+msgid "Connect to WhatsApp to create a group."
+msgstr "Conecte-se ao WhatsApp para criar um grupo."
+
+
+#: src/integrations/whatsapp/group_admin.rs
+msgid "Connect to WhatsApp to see the invite link."
+msgstr "Conecte-se ao WhatsApp para ver o link de convite."
+
+
+#: src/integrations/whatsapp/group_admin.rs
+msgid "Could not change the group. Try again."
+msgstr "Não foi possível alterar o grupo. Tente novamente."
+
+
+#: src/integrations/whatsapp/blocking.rs
+msgid "Could not change this contact's block. Try again, or use WhatsApp on your phone."
+msgstr "Não foi possível alterar o bloqueio deste contato. Tente novamente ou use o WhatsApp no seu telefone."
+
+
+#: src/integrations/whatsapp/new_group.rs
+msgid "Could not create the group. Try again."
+msgstr "Não foi possível criar o grupo. Tente novamente."
+
+
+#: src/integrations/whatsapp/group_admin.rs
+msgid "Could not get the invite link."
+msgstr "Não foi possível obter o link de convite."
+
+
+#: src/integrations/whatsapp/util.rs
+msgid "December"
+msgstr "Dezembro"
+
+
+#: src/integrations/whatsapp/settings.rs
+msgid "Direct messages"
+msgstr "Mensagens diretas"
+
+
+#: src/integrations/whatsapp/settings.rs
+msgid "Direct messages and groups"
+msgstr "Mensagens diretas e grupos"
+
+
+#: src/integrations/whatsapp/model.rs
+msgid "Disappearing messages"
+msgstr "Mensagens temporárias"
+
+
+#: src/integrations/whatsapp/model.rs
+msgid "Document"
+msgstr "Documento"
+
+
+#: src/integrations/whatsapp/group_admin.rs
+msgid "Edit group settings"
+msgstr "Editar configurações do grupo"
+
+
+#: src/integrations/whatsapp/new_group.rs
+msgid "Enter a name for the group."
+msgstr "Digite um nome para o grupo."
+
+
+#: src/integrations/whatsapp/privacy.rs
+msgid "Everyone"
+msgstr "Todos"
+
+
+#: src/integrations/whatsapp/util.rs
+msgid "February"
+msgstr "Fevereiro"
+
+
+#: src/integrations/whatsapp/privacy.rs
+msgid "For your whole account. Groups always send them."
+msgstr "Para toda a sua conta. Grupos sempre enviam."
+
+
+#: src/integrations/whatsapp/util.rs
+msgid "Friday"
+msgstr "Sexta-feira"
+
+
+#: src/integrations/whatsapp/model.rs
+msgid "GIF"
+msgstr "GIF"
+
+
+#: src/integrations/whatsapp/util.rs
+msgid "January"
+msgstr "Janeiro"
+
+
+#: src/integrations/whatsapp/util.rs
+msgid "July"
+msgstr "Julho"
+
+
+#: src/integrations/whatsapp/util.rs
+msgid "June"
+msgstr "Junho"
+
+
+#: src/integrations/whatsapp/privacy.rs
+msgid "Last seen"
+msgstr "Visto por último"
+
+
+#: src/integrations/whatsapp/model.rs
+msgid "Live location"
+msgstr "Localização ao vivo"
+
+
+#: src/integrations/whatsapp/model.rs
+msgid "Live location ended"
+msgstr "Localização ao vivo encerrada"
+
+
+#: src/integrations/whatsapp/util.rs
+msgid "March"
+msgstr "Março"
+
+
+#: src/integrations/whatsapp/util.rs
+msgid "May"
+msgstr "Maio"
+
+
+#: src/integrations/whatsapp/util.rs
+msgid "Monday"
+msgstr "Segunda-feira"
+
+
+#: src/integrations/whatsapp/privacy.rs
+msgid "My contacts"
+msgstr "Meus contatos"
+
+
+#: src/integrations/whatsapp/privacy.rs
+msgid "My contacts except…"
+msgstr "Meus contatos, exceto…"
+
+
+#: src/integrations/whatsapp/privacy.rs
+msgid "Nobody"
+msgstr "Ninguém"
+
+
+#: src/integrations/whatsapp/model.rs
+msgid "Not delivered to linked devices"
+msgstr "Não entregue em dispositivos vinculados"
+
+
+#: src/integrations/whatsapp/util.rs
+msgid "November"
+msgstr "Novembro"
+
+
+#: src/integrations/whatsapp/util.rs
+msgid "October"
+msgstr "Outubro"
+
+
+#: src/integrations/whatsapp/group_admin.rs
+msgid "Only group admins can do that."
+msgstr "Apenas admins do grupo podem fazer isso."
+
+
+#: src/integrations/whatsapp/group_admin.rs
+msgid "Only group admins can see the invite link."
+msgstr "Apenas admins do grupo podem ver o link de convite."
+
+
+#: src/integrations/whatsapp/model.rs
+msgid "Poll"
+msgstr "Enquete"
+
+
+#: src/integrations/whatsapp/model.rs
+msgid "Private"
+msgstr "Privado"
+
+
+#: src/integrations/whatsapp/privacy.rs
+msgid "Profile photo"
+msgstr "Foto do perfil"
+
+
+#: src/integrations/whatsapp/privacy.rs
+msgid "Same as last seen"
+msgstr "Igual a visto por último"
+
+
+#: src/integrations/whatsapp/util.rs
+msgid "Saturday"
+msgstr "Sábado"
+
+
+#: src/integrations/whatsapp/group_admin.rs
+msgid "Send new messages"
+msgstr "Enviar novas mensagens"
+
+
+#: src/integrations/whatsapp/util.rs
+msgid "September"
+msgstr "Setembro"
+
+
+#: src/integrations/whatsapp/privacy.rs
+msgid "Silence unknown callers"
+msgstr "Silenciar chamadas de desconhecidos"
+
+
+#: src/integrations/whatsapp/model.rs
+msgid "Sticker"
+msgstr "Figurinha"
+
+
+#: src/integrations/whatsapp/model.rs
+msgid "Sticker pack"
+msgstr "Pacote de figurinhas"
+
+
+#: src/integrations/whatsapp/util.rs
+msgid "Sunday"
+msgstr "Domingo"
+
+
+#: src/integrations/whatsapp/group_admin.rs
+msgid "The group is full. {names} could not be added."
+msgstr "O grupo está cheio. {names} não pôde(m) ser adicionado(s)."
+
+
+#: src/integrations/whatsapp/util.rs
+msgid "Thursday"
+msgstr "Quinta-feira"
+
+
+#: src/integrations/whatsapp/group_admin.rs
+msgid "Too many changes at once. Try again later."
+msgstr "Muitas alterações de uma vez. Tente novamente mais tarde."
+
+
+#: src/integrations/whatsapp/util.rs
+msgid "Tuesday"
+msgstr "Terça-feira"
+
+
+#: src/integrations/whatsapp/blocking.rs
+msgid "Unblock this contact to call them."
+msgstr "Desbloqueie este contato para ligar para ele(a)."
+
+
+#: src/integrations/whatsapp/blocking.rs
+msgid "Unblock this contact to send messages."
+msgstr "Desbloqueie este contato para enviar mensagens."
+
+
+#: src/integrations/whatsapp/model.rs
+msgid "Unsupported message"
+msgstr "Mensagem não compatível"
+
+
+#: src/integrations/whatsapp/model.rs
+msgid "Video call"
+msgstr "Videochamada"
+
+
+#: src/integrations/whatsapp/model.rs
+msgid "Video message"
+msgstr "Mensagem de vídeo"
+
+
+#: src/integrations/whatsapp/model.rs
+msgid "View once audio"
+msgstr "Áudio de visualização única"
+
+
+#: src/integrations/whatsapp/model.rs
+msgid "View once message"
+msgstr "Mensagem de visualização única"
+
+
+#: src/integrations/whatsapp/model.rs
+msgid "View once photo"
+msgstr "Foto de visualização única"
+
+
+#: src/integrations/whatsapp/model.rs
+msgid "View once video"
+msgstr "Vídeo de visualização única"
+
+
+#: src/integrations/whatsapp/model.rs
+msgid "View once voice message"
+msgstr "Mensagem de voz de visualização única"
+
+
+#: src/integrations/whatsapp/model.rs
+msgid "Voice call"
+msgstr "Chamada de voz"
+
+
+#: src/integrations/whatsapp/model.rs
+msgid "Voice message"
+msgstr "Mensagem de voz"
+
+
+#: src/integrations/whatsapp/model.rs
+msgid "Waiting for this message"
+msgstr "Aguardando esta mensagem"
+
+
+#: src/integrations/whatsapp/util.rs
+msgid "Wednesday"
+msgstr "Quarta-feira"
+
+
+#: src/integrations/whatsapp/new_group.rs
+msgid "WhatsApp did not accept this group's name or members."
+msgstr "O WhatsApp não aceitou o nome ou os membros deste grupo."
+
+
+#: src/integrations/whatsapp/new_group.rs
+msgid "WhatsApp did not answer in time. If the group does not appear shortly, try again."
+msgstr "O WhatsApp não respondeu a tempo. Se o grupo não aparecer em breve, tente novamente."
+
+
+#: src/integrations/whatsapp/group_admin.rs
+msgid "WhatsApp did not answer in time. Try again."
+msgstr "O WhatsApp não respondeu a tempo. Tente novamente."
+
+
+#: src/integrations/whatsapp/new_group.rs
+msgid "WhatsApp does not allow this account to create groups right now."
+msgstr "O WhatsApp não permite que esta conta crie grupos agora."
+
+
+#: src/integrations/whatsapp/group_admin.rs
+msgid "When turned on, admins must approve anyone who wants to join."
+msgstr "Quando ativado, admins devem aprovar quem quiser entrar."
+
+
+#: src/integrations/whatsapp/privacy.rs
+msgid "Who can add you to groups."
+msgstr "Quem pode adicionar você a grupos."
+
+
+#: src/integrations/whatsapp/group_admin.rs
+msgid "Write in the group."
+msgstr "Escrever no grupo."
+
+
+#: src/integrations/whatsapp/util.rs
+msgid "Yesterday at {time}"
+msgstr "Ontem às {time}"
+
+
+#: src/integrations/whatsapp/new_group.rs
+msgid "You have created too many groups recently. Try again later."
+msgstr "Você criou muitos grupos recentemente. Tente novamente mais tarde."
+
+
+#: src/integrations/whatsapp/mentions.rs
+msgid "all"
+msgstr "todos"
+
+
+#: src/integrations/whatsapp/util.rs
+msgid "last seen today at {time}"
+msgstr "visto(a) hoje às {time}"
+
+
+#: src/integrations/whatsapp/util.rs
+msgid "last seen yesterday at {time}"
+msgstr "visto(a) por último ontem às {time}"
+
+
+#: src/integrations/whatsapp/util.rs
+msgid "last seen {date}"
+msgstr "visto(a) por último em {date}"
+
+
+#: src/integrations/whatsapp/util.rs
+msgid "last seen {weekday} at {time}"
+msgstr "visto(a) por último {weekday} às {time}"
+
+
+#: src/integrations/whatsapp/util.rs
+msgid "{date} at {time}"
+msgstr "{date} às {time}"
+
+
+#: src/integrations/whatsapp/util.rs
+msgid "{hours} h"
+msgstr "{hours} h"
+
+
+#: src/integrations/whatsapp/util.rs
+msgid "{hours} h {minutes} min"
+msgstr "{hours} h {minutes} min"
+
+
+#: src/integrations/whatsapp/util.rs
+msgid "{minutes} min"
+msgstr "{minutes} min"
+
+
+#: src/integrations/whatsapp/util.rs
+msgid "{minutes} min {seconds} s"
+msgstr "{minutes} min {seconds} s"
+
+
+#: src/integrations/whatsapp/group_admin.rs
+msgid "{names} could not be added to the group."
+msgstr "{names} não pôde(m) ser adicionado(s) ao grupo."
+
+
+#: src/integrations/whatsapp/new_group.rs
+msgid "{names} could not be added to the group. Their privacy settings may not allow it."
+msgstr "{names} não pôde(m) ser adicionado(s) ao grupo. As configurações de privacidade deles podem não permitir."
+
+
+#: src/integrations/whatsapp/group_admin.rs
+msgid "{names} could not be added to the group. Their privacy settings may not allow it. You can send them the invite link."
+msgstr "{names} não pôde(m) ser adicionado(s) ao grupo. As configurações de privacidade deles podem não permitir. Você pode enviar o link de convite a eles."
+
+
+#: src/integrations/whatsapp/group_admin.rs
+msgid "{names} left the group recently and cannot be added back yet."
+msgstr "{names} saiu(ram) do grupo recentemente e ainda não pode(m) ser adicionado(s) de volta."
+
+
+#: src/integrations/whatsapp/util.rs
+msgid "{name} changed the disappearing messages setting to {duration}"
+msgstr "{name} alterou a configuração de mensagens temporárias para {duration}"
+
+
+#: src/integrations/whatsapp/group_admin.rs
+msgid "{name} is no longer a group admin."
+msgstr "{name} não é mais admin do grupo."
+
+
+#: src/integrations/whatsapp/group_admin.rs
+msgid "{name} is now a group admin."
+msgstr "{name} agora é admin do grupo."
+
+
+#: src/integrations/whatsapp/util.rs
+msgid "{name} turned off disappearing messages"
+msgstr "{name} desativou as mensagens temporárias"
+
+
+#: src/integrations/whatsapp/group_admin.rs
+msgid "{name} was removed from the group."
+msgstr "{name} foi removido(a) do grupo."
+
+
+#: src/integrations/whatsapp/util.rs
+msgid "{seconds} s"
+msgstr "{seconds} s"
+
+
+#: src/integrations/whatsapp/util.rs
+msgid "{weekday} at {time}"
+msgstr "{weekday} às {time}"
+
+
+#: src/pages/tools.rs
+msgid "About {} freed"
+msgstr "Cerca de {} liberados"
+
+#: src/components/picker.rs
+msgid "Add a GIPHY API key in Preferences to search GIFs"
+msgstr "Adicione uma chave de API do GIPHY nas Preferências para pesquisar GIFs"
+
+#: src/pages/chat_info/admin.rs
+msgid "Approve"
+msgstr "Aprovar"
+
+#: src/pages/tools.rs
+msgid "Clean Up Messages?"
+msgstr "Limpar mensagens?"
+
+#: src/pages/sticker_packs.rs
+msgid "Click a sticker to send it"
+msgstr "Clique em uma figurinha para enviá-la"
+
+#: src/components/media_viewer.rs
+msgid "Could Not Show This Picture"
+msgstr "Não foi possível mostrar esta imagem"
+
+#: src/components/picture_editor.rs
+msgid "Could not edit the picture"
+msgstr "Não foi possível editar a imagem"
+
+#: src/pages/chat_info/invite.rs
+msgid "Could not get the link"
+msgstr "Não foi possível obter o link"
+
+#: src/application.rs
+msgid "Could not look up @{}"
+msgstr "Não foi possível encontrar @{}"
+
+#: src/pages/sticker_maker.rs
+msgid "Could not make the sticker"
+msgstr "Não foi possível criar a figurinha"
+
+#: src/pages/conversation/page.rs
+msgid "Could not paste the picture"
+msgstr "Não foi possível colar a imagem"
+
+#: src/pages/conversation/page.rs
+msgid "Could not save the file"
+msgstr "Não foi possível salvar o arquivo"
+
+#: src/components/picker.rs
+msgid "Delete Pack"
+msgstr "Excluir pacote"
+
+#: src/pages/new_chat/dialog.rs
+msgid "Group Name"
+msgstr "Nome do grupo"
+
+#: src/pages/labels.rs
+msgid "Labels stay on this computer. Make one below."
+msgstr "As etiquetas ficam neste computador. Crie uma abaixo."
+
+#: src/pages/chat_info/invite.rs
+msgid "Link copied"
+msgstr "Link copiado"
+
+#: src/components/chat_picker.rs
+msgid "List deleted"
+msgstr "Lista excluída"
+
+#: src/components/message_row.rs
+msgid "Map data © OpenStreetMap contributors"
+msgstr "Dados de mapa © colaboradores do OpenStreetMap"
+
+#: src/components/media_viewer.rs
+msgid "No Profile Photo"
+msgstr "Sem foto de perfil"
+
+#: src/components/picker.rs
+msgid "No Stickers"
+msgstr "Nenhuma figurinha"
+
+#: src/pages/labels.rs
+msgid "No labels yet. Labels stay on this computer."
+msgstr "Nenhuma etiqueta ainda. As etiquetas ficam neste computador."
+
+#: src/application.rs
+msgid "No one on WhatsApp has the username @{}"
+msgstr "Ninguém no WhatsApp tem o nome de usuário @{}"
+
+#: src/pages/tools.rs
+msgid "Nothing is downloading"
+msgstr "Nada está sendo baixado"
+
+#: src/pages/conversation/page.rs
+msgid "Option {}"
+msgstr "Opção {}"
+
+#: src/pages/conversation/page.rs
+msgid "Paste the full link, not a short one"
+msgstr "Cole o link completo, não um encurtado"
+
+#: src/components/picker.rs
+msgid "Recent"
+msgstr "Recentes"
+
+#: src/pages/updates/composer/text_status.rs
+msgid "Record Voice Status"
+msgstr "Gravar status de voz"
+
+#: src/components/video_note_recorder.rs
+msgid "Recording video messages needs GStreamer's VP8, Opus and PipeWire plugins"
+msgstr "Gravar mensagens de vídeo requer os plugins VP8, Opus e PipeWire do GStreamer"
+
+#: src/pages/labels.rs
+msgid "Rename"
+msgstr "Renomear"
+
+#: src/pages/labels.rs
+msgid "Rename Label"
+msgstr "Renomear etiqueta"
+
+#: src/pages/chat_info/invite.rs
+msgid "Reset Invite Link?"
+msgstr "Redefinir link de convite?"
+
+#: src/components/picker.rs
+msgid "Send Pack"
+msgstr "Enviar pacote"
+
+#: src/pages/updates/composer/text_status.rs
+msgid "Send Voice Status"
+msgstr "Enviar status de voz"
+
+#: src/components/attachments.rs
+msgid "Send {} Files"
+msgstr "Enviar {} arquivo"
+
+#: src/components/picker.rs
+msgid "Stickers you send, receive or save show up here"
+msgstr "Figurinhas que você envia, recebe ou salva aparecem aqui"
+
+#: src/components/video_note_recorder.rs
+msgid "The camera could not be opened"
+msgstr "Não foi possível abrir a câmera"
+
+#: src/pages/chat_info/invite.rs
+msgid "The current link stops working. Anyone with it can no longer join."
+msgstr "O link atual deixará de funcionar. Quem o tiver não poderá mais entrar."
+
+#: src/pages/tools.rs
+msgid "The messages are removed from this computer and cannot be brought back."
+msgstr "As mensagens serão removidas deste computador e não podem ser recuperadas."
+
+#: src/pages/updates/viewer.rs
+msgid "This photo can’t be shown"
+msgstr "Esta foto não pode ser exibida"
+
+#: src/pages/updates/viewer.rs
+msgid "This video can’t be played"
+msgstr "Este vídeo não pode ser reproduzido"
+
+#: src/components/message_info.rs
+msgid "Waiting"
+msgstr "Aguardando"
+
+#: src/pages/tools.rs
+msgid "_Clean Up"
+msgstr "_Limpar"
+
+#: src/pages/new_chat/dialog.rs
+msgid "_Join Group"
+msgstr "_Entrar no grupo"
+
+#: src/pages/labels.rs
+msgid "_Rename"
+msgstr "_Renomear"
+
+#: src/pages/chat_info/invite.rs
+msgid "_Reset"
+msgstr "_Redefinir"
+
+#: src/pages/updates/viewer.rs
+msgid "{} Views"
+msgstr "{} visualização"
+
+#: src/pages/updates/privacy.rs
+msgid "{} contact"
+msgstr "{} contato"
+
+#: src/pages/updates/privacy.rs
+msgid "{} contacts"
+msgstr "{} contato"
+
+#: src/pages/communities/page.rs
+msgid "{} groups"
+msgstr "{} grupo"
+
+#: src/components/message_row.rs
+msgid "{} items"
+msgstr "{} item"
+
+#: src/pages/tools.rs
+msgid "{} messages, {} files"
+msgstr "{} mensagens, {} arquivos"
+
+#: src/components/message_row.rs
+msgid "{} pages"
+msgstr "{} página"
+
+#: src/pages/new_chat/dialog.rs
+msgid "{} selected"
+msgstr "{} selecionado"
+
+#: src/components/message_row.rs
+msgid "{} stickers"
+msgstr "{} figurinha"
+
+#: src/application.rs
+msgid "{} unread chats"
+msgstr "{} conversa não lida"
+
+#: src/pages/conversation/page.rs
+msgid "{} vote"
+msgstr "{} voto"
+
+#: src/pages/conversation/page.rs
+msgid "{} votes"
+msgstr "{} voto"
