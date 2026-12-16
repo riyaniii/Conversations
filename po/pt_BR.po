@@ -22,7 +22,7 @@ msgstr ""
 #: src/components/window.blp:100 src/components/window.blp:105
 #: src/pages/chats/page.blp:9 src/pages/chats/page.rs:38
 msgid "Conversations"
-msgstr "Conversas"
+msgstr "Conversations"
 
 #: data/io.github.riyaniii.Conversations.desktop.in:7
 #: data/io.github.riyaniii.Conversations.metainfo.xml.in:8
@@ -267,7 +267,7 @@ msgid ""
 "Conversations is an unofficial WhatsApp client for GNOME. It links to your "
 "phone like WhatsApp Web, and keeps your chats in an encrypted archive on "
 "your computer."
-msgstr "O Conversas é um cliente não oficial do WhatsApp para GNOME. Ele se vincula ao seu telefone como o WhatsApp Web e mantém suas conversas em um arquivo criptografado no seu computador."
+msgstr "O Conversations é um cliente não oficial do WhatsApp para GNOME. Ele se vincula ao seu telefone como o WhatsApp Web e mantém suas conversas em um arquivo criptografado no seu computador."
 
 #: data/io.github.riyaniii.Conversations.metainfo.xml.in:12
 msgid "A libadwaita interface that works on desktops, tablets and phones"
@@ -299,7 +299,7 @@ msgstr "Notificações, mesmo quando a janela estiver fechada"
 
 #: data/io.github.riyaniii.Conversations.metainfo.xml.in:20
 msgid "Conversations is not made by or affiliated with WhatsApp or Meta."
-msgstr "O Conversas não é feito nem afiliado ao WhatsApp ou à Meta."
+msgstr "O Conversations não é feito nem afiliado ao WhatsApp ou à Meta."
 
 #: data/io.github.riyaniii.Conversations.metainfo.xml.in:56
 msgid "First release."
@@ -818,13 +818,13 @@ msgstr "Não lidas"
 
 #: src/components/donate.blp:5 src/components/donate.blp:35
 msgid "Support Conversations"
-msgstr "Apoie o Conversas"
+msgstr "Apoie o Conversations"
 
 #: src/components/donate.blp:42
 msgid ""
 "Conversations is made and maintained by a student in their free time. If you "
 "enjoy it, please consider donating, it really helps keep the app going."
-msgstr "O Conversas é feito e mantido por um estudante no tempo livre. Se você gosta dele, considere fazer uma doação — isso realmente ajuda a manter o aplicativo funcionando."
+msgstr "O Conversations é feito e mantido por um estudante no tempo livre. Se você gosta dele, considere fazer uma doação — isso realmente ajuda a manter o aplicativo funcionando."
 
 #: src/components/donate.blp:68
 msgid "Maybe Later"
@@ -1321,7 +1321,7 @@ msgstr "Pesquisar"
 
 #: src/components/shortcuts.blp:14 src/pages/preferences/dialog.blp:145
 msgid "Lock Conversations"
-msgstr "Bloquear Conversas"
+msgstr "Bloquear Conversations"
 
 #: src/components/shortcuts.blp:19
 msgid "Preferences"
@@ -1409,7 +1409,7 @@ msgstr "Conversa"
 
 #: src/components/window.blp:191
 msgid "Conversations Is Locked"
-msgstr "O Conversas está bloqueado"
+msgstr "O Conversations está bloqueado"
 
 #: src/components/window.blp:208 src/pages/chats/page.rs:651
 #: src/pages/preferences/dialog.rs:702 src/pages/preferences/dialog.rs:759
@@ -1444,7 +1444,7 @@ msgstr "Recomeçar?"
 msgid ""
 "Your saved chats cannot be unlocked. Starting over sets them aside, without "
 "deleting them, and lets you link Conversations again."
-msgstr "Suas conversas salvas não podem ser desbloqueadas. Recomeçar as coloca de lado, sem apagá-las, e permite vincular o Conversas novamente."
+msgstr "Suas conversas salvas não podem ser desbloqueadas. Recomeçar as coloca de lado, sem apagá-las, e permite vincular o Conversations novamente."
 
 #: src/components/window.rs:108
 msgid "_Start Over"
@@ -1904,13 +1904,13 @@ msgstr "Atalhos de _teclado"
 #: src/pages/calls/page.blp:99 src/pages/chats/page.blp:364
 #: src/pages/communities/page.blp:104 src/pages/updates/page.blp:228
 msgid "_Support Conversations"
-msgstr "_Apoiar o Conversas"
+msgstr "_Apoiar o Conversations"
 
 #: src/pages/calls/page.blp:104 src/pages/chats/page.blp:369
 #: src/pages/communities/page.blp:109 src/pages/login/page.blp:616
 #: src/pages/updates/page.blp:233
 msgid "_About Conversations"
-msgstr "_Sobre o Conversas"
+msgstr "_Sobre o Conversations"
 
 #: src/pages/calls/page.blp:111 src/pages/chats/page.blp:376
 #: src/pages/communities/page.blp:116 src/pages/updates/page.blp:240
@@ -2614,7 +2614,7 @@ msgstr "Não conectado"
 
 #: src/pages/communities/page.rs:161
 msgid "Communities show up once Conversations connects to WhatsApp"
-msgstr "As comunidades aparecem quando o Conversas se conecta ao WhatsApp"
+msgstr "As comunidades aparecem quando o Conversations se conecta ao WhatsApp"
 
 #: src/pages/communities/page.rs:167
 msgid "Could Not List Communities"
@@ -3096,7 +3096,7 @@ msgstr "Suas mensagens pessoais são protegidas com criptografia de ponta a pont
 
 #: src/pages/login/page.blp:597
 msgid "Conversations is not affiliated with WhatsApp or Meta"
-msgstr "O Conversas não é afiliado ao WhatsApp nem à Meta"
+msgstr "O Conversations não é afiliado ao WhatsApp nem à Meta"
 
 #: src/pages/new_chat/dialog.rs:31
 msgid "No contacts found"
