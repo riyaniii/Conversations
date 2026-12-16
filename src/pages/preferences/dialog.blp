@@ -587,4 +587,27 @@ template $ConversationsPreferencesDialog: Adw.PreferencesDialog {
       }
     }
   }
+
+  Adw.PreferencesPage {
+    name: "accessibility";
+    title: _("Accessibility");
+    icon-name: "preferences-desktop-accessibility-symbolic";
+
+    Adw.PreferencesGroup {
+      title: _("Display");
+
+      Adw.SpinRow text_scale_row {
+        title: _("Text Size (%)");
+        subtitle: _("Scale text across the app. 100% is the default");
+        digits: 0;
+
+        adjustment: Gtk.Adjustment {
+          lower: 75;
+          upper: 200;
+          step-increment: 5;
+          page-increment: 25;
+        };
+      }
+    }
+  }
 }

@@ -137,5 +137,11 @@
       <summary>Donation reminder last shown</summary>
       <description>When the donation dialog was last shown, in seconds since 1970. It is shown again after 30 days.</description>
     </key>
+    <key name="text-scale" type="i">
+      <range min="75" max="200"/>
+      <default>100</default>
+      <summary>Text size</summary>
+      <description>Scale text across the app as a percentage. 100% is the default.</description>
+    </key>
   </schema>
 </schemalist>
