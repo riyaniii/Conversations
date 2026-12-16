@@ -11,6 +11,7 @@ mod launcher;
 mod pages;
 mod portal;
 mod search_provider;
+mod theme;
 
 use gettextrs::{bind_textdomain_codeset, bindtextdomain, setlocale, textdomain, LocaleCategory};
 use gtk::{gio, glib};

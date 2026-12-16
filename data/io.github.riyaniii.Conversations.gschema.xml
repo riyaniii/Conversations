@@ -13,6 +13,34 @@
       <default>false</default>
       <summary>Window maximized</summary>
     </key>
+    <key name="theme" type="s">
+      <choices>
+        <choice value="system"/>
+        <choice value="light"/>
+        <choice value="dark"/>
+        <choice value="amoled"/>
+      </choices>
+      <default>'system'</default>
+      <summary>Theme</summary>
+      <description>Follow the system theme, force light or dark, or use a pure black AMOLED theme.</description>
+    </key>
+    <key name="accent-color" type="s">
+      <choices>
+        <choice value="default"/>
+        <choice value="blue"/>
+        <choice value="teal"/>
+        <choice value="green"/>
+        <choice value="yellow"/>
+        <choice value="orange"/>
+        <choice value="red"/>
+        <choice value="pink"/>
+        <choice value="purple"/>
+        <choice value="slate"/>
+      </choices>
+      <default>'default'</default>
+      <summary>Accent color</summary>
+      <description>The color used for buttons, selections and outgoing messages. Default follows the system accent color.</description>
+    </key>
     <key name="run-in-background" type="b">
       <default>true</default>
       <summary>Run in the background</summary>
