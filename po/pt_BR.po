@@ -1321,7 +1321,7 @@ msgstr "Pesquisar"
 
 #: src/components/shortcuts.blp:14 src/pages/preferences/dialog.blp:145
 msgid "Lock Conversations"
-msgstr "Bloquear Conversations"
+msgstr "Bloquear conversas"
 
 #: src/components/shortcuts.blp:19
 msgid "Preferences"
@@ -1409,7 +1409,7 @@ msgstr "Conversa"
 
 #: src/components/window.blp:191
 msgid "Conversations Is Locked"
-msgstr "O Conversations está bloqueado"
+msgstr "Conversas bloqueadas"
 
 #: src/components/window.blp:208 src/pages/chats/page.rs:651
 #: src/pages/preferences/dialog.rs:702 src/pages/preferences/dialog.rs:759
