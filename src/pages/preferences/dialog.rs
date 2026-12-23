@@ -16,6 +16,10 @@ mod imp {
     #[template(resource = "/io/github/riyaniii/Conversations/pages/preferences/dialog.ui")]
     pub struct PreferencesDialog {
         #[template_child]
+        pub theme_row: TemplateChild<adw::ComboRow>,
+        #[template_child]
+        pub accent_row: TemplateChild<adw::ComboRow>,
+        #[template_child]
         pub background_row: TemplateChild<adw::SwitchRow>,
         #[template_child]
         pub startup_row: TemplateChild<adw::SwitchRow>,
@@ -280,6 +284,20 @@ mod imp {
             let bind = |key: &str, row: &adw::SwitchRow| {
                 settings.bind(key, row, "active").build();
             };
+            self.theme_row.set_selected(crate::theme::theme_index(&settings.string("theme")));
+            self.theme_row.connect_selected_notify(|row| {
+                let key = crate::theme::THEME_KEYS
+                    .get(row.selected() as usize)
+                    .copied()
+                    .unwrap_or("system");
+                let _ = ConversationsApplication::instance().settings().set_string("theme", key);
+            });
+            self.accent_row.set_selected(crate::theme::accent_index(&settings.string("accent-color")));
+            self.accent_row.connect_selected_notify(|row| {
+                let _ = ConversationsApplication::instance()
+                    .settings()
+                    .set_string("accent-color", crate::theme::accent_key(row.selected()));
+            });
             bind("run-in-background", &self.background_row);
             bind("run-on-startup", &self.startup_row);
             bind("enter-sends", &self.enter_row);

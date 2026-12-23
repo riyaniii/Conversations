@@ -2149,7 +2149,7 @@ impl ConversationPage {
         let gap = 2.0;
         let fits = (f64::from(width) / (bar + gap)) as usize;
         let shown = &levels[levels.len().saturating_sub(fits)..];
-        let color = adw::StyleManager::default().accent_color_rgba();
+        let color = crate::theme::accent_rgba();
         cairo.set_source_rgba(
             f64::from(color.red()),
             f64::from(color.green()),

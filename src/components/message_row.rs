@@ -1913,7 +1913,7 @@ impl MessageRow {
             (f64::from(bars[at.min(bars.len() - 1)]) / 100.0).clamp(0.12, 1.0)
         };
         let fg = area.color();
-        let accent = adw::StyleManager::default().accent_color_rgba();
+        let accent = crate::theme::accent_rgba();
         let step = f64::from(width) / count as f64;
         let bar = (step * 0.6).max(1.5);
         for index in 0..count {

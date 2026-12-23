@@ -88,6 +88,7 @@ mod imp {
     impl ApplicationImpl for ConversationsApplication {
         fn startup(&self) {
             self.parent_startup();
+            crate::theme::install(&self.obj().settings());
             self.client.start();
             let app = self.obj();
             app.update_background();

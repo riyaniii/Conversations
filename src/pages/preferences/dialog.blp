@@ -6,6 +6,50 @@ template $ConversationsPreferencesDialog: Adw.PreferencesDialog {
   search-enabled: true;
 
   Adw.PreferencesPage {
+    name: "appearance";
+    title: _("Appearance");
+    icon-name: "preferences-desktop-appearance-symbolic";
+
+    Adw.PreferencesGroup {
+      title: _("Style");
+
+      Adw.ComboRow theme_row {
+        title: _("Theme");
+        subtitle: _("AMOLED Black uses pure black backgrounds in dark mode");
+
+        model: Gtk.StringList {
+          strings [
+            _("Follow System"),
+            _("Light"),
+            _("Dark"),
+            _("AMOLED Black"),
+          ]
+        };
+      }
+
+      Adw.ComboRow accent_row {
+        title: _("Accent Color");
+        subtitle: _("Used for buttons, selections and outgoing messages");
+
+        model: Gtk.StringList {
+          strings [
+            _("Default"),
+            _("Blue"),
+            _("Teal"),
+            _("Green"),
+            _("Yellow"),
+            _("Orange"),
+            _("Red"),
+            _("Pink"),
+            _("Purple"),
+            _("Slate"),
+          ]
+        };
+      }
+    }
+  }
+
+  Adw.PreferencesPage {
     name: "general";
     title: _("General");
     icon-name: "preferences-system-symbolic";

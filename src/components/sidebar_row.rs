@@ -68,7 +68,7 @@ pub fn status_avatar(avatar: &adw::Avatar, total: usize, unseen: usize) -> gtk::
     ring.set_draw_func(move |area, cairo, width, height| {
         let (cx, cy) = (width as f64 / 2.0, height as f64 / 2.0);
         let radius = cx.min(cy) - 1.5;
-        let accent = adw::StyleManager::default().accent_color_rgba();
+        let accent = crate::theme::accent_rgba();
         let seen = area.color();
         cairo.set_line_width(2.0);
         let count = total.max(1);
