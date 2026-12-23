@@ -144,6 +144,8 @@ mod imp {
         pub number_row: TemplateChild<adw::ActionRow>,
         #[template_child]
         pub unlink_row: TemplateChild<adw::ButtonRow>,
+        #[template_child]
+        pub text_scale_row: TemplateChild<adw::SpinRow>,
     }
 
     #[glib::object_subclass]
@@ -427,6 +429,13 @@ mod imp {
                 .map(|digits| whatsapp::util::phone(digits.split(':').next().unwrap_or(digits)))
                 .unwrap_or_else(|| "—".to_owned());
             self.number_row.set_subtitle(&number);
+
+            self.text_scale_row.set_value(f64::from(settings.int("text-scale")));
+            self.text_scale_row.connect_value_notify(|row| {
+                let _ = ConversationsApplication::instance()
+                    .settings()
+                    .set_int("text-scale", row.value().round() as i32);
+            });
         }
     }
 

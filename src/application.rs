@@ -101,6 +101,7 @@ mod imp {
                 app.withdraw_notification(&chat);
             });
             app.update_status();
+            app.install_text_scale();
         }
 
         fn activate(&self) {
@@ -199,6 +200,23 @@ impl ConversationsApplication {
         } else {
             self.imp().hold.take();
         }
+    }
+
+    fn install_text_scale(&self) {
+        let Some(gtk_settings) = gtk::Settings::default() else {
+            return;
+        };
+        let base = gtk_settings.property::<i32>("gtk-xft-dpi");
+        let base = if base <= 0 { 96 * 1024 } else { base };
+        apply_text_scale(&self.imp().settings, &gtk_settings, base);
+        self.imp().settings.connect_changed(
+            Some("text-scale"),
+            glib::clone!(
+                #[weak]
+                gtk_settings,
+                move |settings, _| apply_text_scale(settings, &gtk_settings, base)
+            ),
+        );
     }
 
     fn setup_actions(&self) {
@@ -690,4 +708,10 @@ impl ConversationsApplication {
         );
         dialog.present(self.active_window().as_ref());
     }
+}
+
+fn apply_text_scale(settings: &gio::Settings, gtk_settings: &gtk::Settings, base: i32) {
+    let percent = f64::from(settings.int("text-scale").clamp(75, 200));
+    let dpi = (f64::from(base) * percent / 100.0).round() as i32;
+    gtk_settings.set_property("gtk-xft-dpi", dpi);
 }
